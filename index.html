@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بكرات القرآن من الولاء — إنشاء ريل</title>
+  <style>
+    :root {
+      --bg-dark: #073b22;
+      --bg-mid: #0c5030;
+      --gold: #d4af37;
+      --gold-light: #f3d97e;
+      --cream: #faf6e9;
+      --text-dark: #0b2b1b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: linear-gradient(180deg, var(--bg-dark), var(--bg-mid));
+      color: var(--cream);
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .app {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .header {
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 14px;
+      background: rgba(7, 59, 34, 0.85);
+      text-align: center;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--gold-light);
+    }
+    .header p {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+    .card {
+      background: var(--cream);
+      color: var(--text-dark);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    label {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    select, input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #b5942a;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text-dark);
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--text-dark);
+    }
+    .preview {
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 16px;
+      background: #062b19;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+    }
+    .arabic {
+      font-size: 1.35rem;
+      line-height: 2;
+      color: var(--gold-light);
+    }
+    .translation {
+      font-size: 0.95rem;
+      color: var(--cream);
+      direction: ltr;
+    }
+    .status {
+      font-size: 0.85rem;
+      color: var(--gold-light);
+      text-align: center;
+    }
+    audio { width: 100%; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="header">
+      <h1>إنشاء ريل — الولاء والانتماء</h1>
+      <p>المرحلة 1: إعداد الآيات + API + كاش محلي</p>
+    </section>
+
+    <section class="card">
+      <label for="reciter">اختر القارئ</label>
+      <select id="reciter">
+        <option value="ar.alafasy">مشاري راشد العفاسي</option>
+        <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد</option>
+        <option value="ar.sudais">عبد الرحمن السديس</option>
+      </select>
+
+      <label for="surah">اختر السورة</label>
+      <select id="surah"></select>
+
+      <div class="row">
+        <div>
+          <label for="startAyah">آية البداية</label>
+          <input id="startAyah" type="number" min="1" value="1" />
+        </div>
+        <div>
+          <label for="ayahCount">عدد الآيات</label>
+          <input id="ayahCount" type="number" min="1" max="10" value="1" />
+        </div>
+      </div>
+
+      <label for="translation">لغة الترجمة</label>
+      <select id="translation">
+        <option value="en.sahih">English (Sahih International)</option>
+        <option value="fr.hamidullah">Français</option>
+        <option value="ur.jalandhry">اردو</option>
+      </select>
+
+      <button id="loadBtn" class="btn" type="button">جلب الآيات والتلاوة</button>
+    </section>
+
+    <section class="preview">
+      <div id="status" class="status">اختر السورة ثم اضغط جلب الآيات</div>
+      <div id="arabicText" class="arabic"></div>
+      <div id="translationText" class="translation"></div>
+      <audio id="player" controls preload="none"></audio>
+    </section>
+  </main>
+
+  <script>
+    const surahSelect = document.getElementById("surah");
+    const reciterSelect = document.getElementById("reciter");
+    const translationSelect = document.getElementById("translation");
+    const startAyahInput = document.getElementById("startAyah");
+    const ayahCountInput = document.getElementById("ayahCount");
+    const loadBtn = document.getElementById("loadBtn");
+    const statusEl = document.getElementById("status");
+    const arabicEl = document.getElementById("arabicText");
+    const translationEl = document.getElementById("translationText");
+    const player = document.getElementById("player");
+
+    const CACHE_PREFIX = "alwalaa_reels_v1_";
+
+    async function loadSurahs() {
+      const cacheKey = CACHE_PREFIX + "surahs";
+      const cached = localStorage.getItem(cacheKey);
+      let surahs = cached ? JSON.parse(cached) : null;
+
+      if (!surahs) {
+        const res = await fetch("https://api.alquran.cloud/v1/surah");
+        const data = await res.json();
+        surahs = data.data || [];
+        localStorage.setItem(cacheKey, JSON.stringify(surahs));
+      }
+
+      surahSelect.innerHTML = surahs
+        .map(s => `<option value="${s.number}" data-count="${s.numberOfAyahs}">${s.number}. ${s.name} (${s.englishName})</option>`)
+        .join("");
+    }
+
+    async function fetchVerses() {
+      const surah = Number(surahSelect.value || 1);
+      const reciter = reciterSelect.value;
+      const tr = translationSelect.value;
+      const start = Math.max(1, Number(startAyahInput.value || 1));
+      const count = Math.max(1, Math.min(15, Number(ayahCountInput.value || 1)));
+
+      const cacheKey = `${CACHE_PREFIX}${surah}_${reciter}_${tr}_${start}_${count}`;
+      statusEl.textContent = "جاري التحميل...";
+
+      try {
+        let payload = localStorage.getItem(cacheKey) ? JSON.parse(localStorage.getItem(cacheKey)) : null;
+
+        if (!payload) {
+          const [arRes, trRes, auRes] = await Promise.all([
+            fetch(`https://api.alquran.cloud/v1/surah/${surah}/quran-uthmani`),
+            fetch(`https://api.alquran.cloud/v1/surah/${surah}/${tr}`),
+            fetch(`https://api.alquran.cloud/v1/surah/${surah}/${reciter}`)
+          ]);
+          const [arData, trData, auData] = await Promise.all([arRes.json(), trRes.json(), auRes.json()]);
+
+          const sliceIdx = (arr) => arr.slice(start - 1, start - 1 + count);
+          payload = {
+            arabic: sliceIdx(arData.data.ayahs).map(a => a.text),
+            translation: sliceIdx(trData.data.ayahs).map(a => a.text),
+            audio: sliceIdx(auData.data.ayahs).map(a => a.audio).filter(Boolean)
+          };
+          localStorage.setItem(cacheKey, JSON.stringify(payload));
+        }
+
+        arabicEl.textContent = payload.arabic.join(" ﴿*﴾ ");
+        translationEl.textContent = payload.translation.join(" ");
+        if (payload.audio[0]) {
+          player.src = payload.audio[0];
+        }
+        statusEl.textContent = "تم التحميل وحفظه في الكاش المحلي";
+      } catch (err) {
+        statusEl.textContent = "تعذر التحميل، تحقق من الاتصال أو جرّب نطاقاً آخر.";
+      }
+    }
+
+    loadBtn.addEventListener("click", fetchVerses);
+    loadSurahs().then(fetchVerses);
+  </script>
+</body>
+</html>
