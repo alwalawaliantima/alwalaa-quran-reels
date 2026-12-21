@@ -1,5 +1,10 @@
-const CACHE_NAME = "alwalaa-reels-pwa-v2";
-const ASSETS = ["./", "./index.html", "./manifest.json"];
+const CACHE_NAME = "alwalaa-reels-pwa-v4";
+const ASSETS = [
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./logo.png"
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
