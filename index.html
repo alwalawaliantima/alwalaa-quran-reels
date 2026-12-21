@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إنشاء ريل — الولاء والانتماء | صانع الريلز القرآنية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald-950: #042415;
+      --emerald-900: #073b22;
+      --emerald-800: #0c5030;
+      --emerald-700: #12683f;
+      --cream: #faf6e9;
+      --cream-2: #f1e6c6;
+      --ink: #123322;
+      --gold-1: #8c6414;
+      --gold-2: #d4af37;
+      --gold-3: #fff0a8;
+      --gold-4: #c69a28;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Cairo", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.16), transparent 45%),
+        linear-gradient(180deg, var(--emerald-950) 0%, var(--emerald-900) 45%, #052918 100%);
+      color: var(--cream);
+      display: flex;
+      justify-content: center;
+      padding: 12px 10px 28px;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 460px;
+      border-radius: 30px;
+      border: 3px solid var(--gold-2);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(255, 240, 168, 0.35);
+      overflow: hidden;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          rgba(212, 175, 55, 0.04) 0px,
+          rgba(212, 175, 55, 0.04) 2px,
+          transparent 2px,
+          transparent 14px
+        ),
+        linear-gradient(180deg, #094429 0%, #06321d 55%, #042214 100%);
+    }
+
+    .gold-card {
+      background: linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 100%);
+      color: var(--ink);
+      border-radius: 16px;
+      border: 2px solid var(--gold-2);
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.28),
+        inset 0 0 0 2px rgba(255, 240, 168, 0.75);
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: linear-gradient(180deg, rgba(4, 31, 18, 0.95), rgba(10, 66, 40, 0.92));
+      border-bottom: 2px solid var(--gold-2);
+    }
+
+    .info-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-2);
+      background: linear-gradient(135deg, var(--gold-2), var(--gold-3), var(--gold-1));
+      color: var(--emerald-950);
+      font-weight: 900;
+      font-family: "Amiri", serif;
+      font-size: 1.25rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .brand-meta {
+      text-align: right;
+      line-height: 1.2;
+      flex: 1;
+    }
+
+    .brand-meta .title {
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: var(--gold-3);
+    }
+
+    .brand-meta .org {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+
+    .brand-meta .sub {
+      font-size: 0.75rem;
+      color: var(--cream-2);
+      opacity: 0.9;
+    }
+
+    .brand-logo-slot {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 2.5px solid var(--gold-2);
+      background: #fff;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      flex-shrink: 0;
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.45);
+    }
+
+    .brand-logo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-logo-placeholder {
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--emerald-900);
+      text-align: center;
+      padding: 4px;
+    }
+
+    /* Medallions row: Jouri - Bismillah - Hoor */
+    .medallions-section {
+      padding: 14px 12px 8px;
+      position: relative;
+    }
+
+    .medallions-row {
+      display: grid;
+      grid-template-columns: 1fr 1.22fr 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kid-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .kid-ring {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--gold-3), var(--gold-2), var(--gold-1), var(--gold-3));
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+
+    .kid-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--emerald-800);
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--emerald-950);
+    }
+
+    .kid-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .kid-placeholder {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--gold-3);
+      text-align: center;
+      line-height: 1.2;
+      padding: 4px;
+    }
+
+    .kid-ribbon {
+      margin-top: -10px;
+      z-index: 2;
+      padding: 2px 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold-1), var(--gold-3), var(--gold-2), var(--gold-1));
+      color: var(--emerald-950);
+      font-weight: 900;
+      font-size: 0.85rem;
+      border: 1px solid #fff3bd;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .bismillah-ring {
+      width: 116px;
+      height: 116px;
+      margin: 0 auto;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(145deg, var(--gold-3), var(--gold-2), var(--gold-1), var(--gold-3));
+      box-shadow: 0 0 24px rgba(243, 217, 126, 0.42);
+    }
+
+    .bismillah-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 25%, #166b42, #073b22 72%);
+      border: 2px solid #fff0a8;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 8px;
+    }
+
+    .bismillah-text {
+      font-family: "Amiri", serif;
+      font-size: 1.22rem;
+      line-height: 1.35;
+      color: var(--gold-3);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+    }
+
+    .hero-subtitle {
+      text-align: center;
+      margin: 10px 0 6px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--cream);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .content {
+      padding: 4px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .field-card {
+      padding: 10px 14px;
+    }
+
+    .field-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #3d5c4a;
+      margin-bottom: 2px;
+    }
+
+    .field-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    select {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: "Cairo", sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .badge-num {
+      min-width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold-2), var(--gold-1));
+      color: #fff;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .range-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .ayah-total-pill {
+      background: var(--emerald-900);
+      color: var(--gold-3);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-2);
+    }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-top: 1px solid rgba(18, 51, 34, 0.14);
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1.5px solid var(--gold-1);
+      background: linear-gradient(180deg, var(--gold-3), var(--gold-2));
+      color: var(--emerald-950);
+      font-size: 1.2rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .step-val {
+      min-width: 46px;
+      text-align: center;
+      background: #fff;
+      border: 1.5px solid var(--gold-2);
+      border-radius: 9px;
+      padding: 4px 8px;
+      font-weight: 900;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    /* Backgrounds strip */
+    .bg-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-top: 6px;
+      padding-bottom: 2px;
+    }
+
+    .bg-tile {
+      min-width: 96px;
+      height: 62px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+      padding: 5px;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+      flex-shrink: 0;
+    }
+
+    .bg-tile.active {
+      border-color: var(--gold-1);
+      box-shadow: 0 0 0 2px var(--gold-3);
+    }
+
+    .cta-btn {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 2px solid var(--gold-3);
+      background: linear-gradient(180deg, #f7e297 0%, #d4af37 52%, #9a7019 100%);
+      color: var(--emerald-950);
+      font-family: "Cairo", sans-serif;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.25;
+    }
+
+    .cta-btn .main {
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+
+    .cta-btn .sub {
+      font-size: 0.8rem;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    .footer-verse {
+      text-align: center;
+      padding: 4px 10px 14px;
+      font-family: "Amiri", serif;
+      font-size: 1.15rem;
+      color: var(--gold-3);
+      border-top: 1px solid rgba(212, 175, 55, 0.35);
+      margin: 2px 12px 0;
+    }
+
+    /* Preview & Audio Box */
+    .preview-box {
+      margin: 0 12px 14px;
+      border-radius: 18px;
+      border: 2px solid var(--gold-2);
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #0b4a2d, #052617);
+    }
+
+    .status-line {
+      font-size: 0.82rem;
+      color: var(--gold-3);
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .reel-canvas {
+      aspect-ratio: 9 / 16;
+      max-height: 430px;
+      width: 100%;
+      border-radius: 14px;
+      border: 1.5px solid rgba(243, 217, 126, 0.65);
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .reel-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(4, 24, 15, 0.62), rgba(4, 24, 15, 0.82));
+      z-index: 0;
+    }
+
+    .reel-content {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .reel-surah {
+      font-weight: 800;
+      color: var(--gold-3);
+      font-size: 0.95rem;
+    }
+
+    .reel-arabic {
+      font-family: "Amiri", serif;
+      font-size: 1.55rem;
+      line-height: 2;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+    }
+
+    .reel-translation {
+      font-size: 0.9rem;
+      color: var(--cream-2);
+      direction: ltr;
+    }
+
+    .audio-wrap {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    audio { width: 100%; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      padding: 18px;
+      text-align: right;
+    }
+
+    .modal-card h3 { margin: 0 0 8px; color: var(--emerald-900); }
+    .modal-card p { margin: 0 0 14px; font-size: 0.9rem; line-height: 1.6; }
+
+    .small-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gold-1);
+      background: linear-gradient(180deg, var(--gold-3), var(--gold-2));
+      color: var(--emerald-950);
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <header class="topbar">
+      <button id="infoBtn" class="info-btn" type="button" title="معلومات">i</button>
+      <div class="brand-meta">
+        <div class="title">إنشاء ريل</div>
+        <div class="org">الولاء والانتماء</div>
+        <div class="sub">صانع الريلز القرآنية</div>
+      </div>
+      <label class="brand-logo-slot" title="اختر شعار المنظمة محلياً">
+        <img id="logoImg" alt="شعار المنظمة" style="display:none" />
+        <span id="logoPlaceholder" class="brand-logo-placeholder">شعار<br/>الولاء</span>
+        <input id="logoInput" type="file" accept="image/*" hidden />
+      </label>
+    </header>
+
+    <section class="medallions-section">
+      <div class="medallions-row">
+        <label class="kid-box" title="اضغط لرفع صورة جوري محلياً">
+          <div class="kid-ring">
+            <div class="kid-inner">
+              <img id="jouriImg" alt="جوري" style="display:none" />
+              <span id="jouriPlaceholder" class="kid-placeholder">إضافة<br/>صورة</span>
+            </div>
+          </div>
+          <span class="kid-ribbon">جوري</span>
+          <input id="jouriInput" type="file" accept="image/*" hidden />
+        </label>
+
+        <div class="bismillah-ring">
+          <div class="bismillah-inner">
+            <div class="bismillah-text">بِسْمِ اللَّهِ<br/>الرَّحْمَنِ<br/>الرَّحِيمِ</div>
+          </div>
+        </div>
+
+        <label class="kid-box" title="اضغط لرفع صورة حور محلياً">
+          <div class="kid-ring">
+            <div class="kid-inner">
+              <img id="hoorImg" alt="حور" style="display:none" />
+              <span id="hoorPlaceholder" class="kid-placeholder">إضافة<br/>صورة</span>
+            </div>
+          </div>
+          <span class="kid-ribbon">حور</span>
+          <input id="hoorInput" type="file" accept="image/*" hidden />
+        </label>
+      </div>
+      <div class="hero-subtitle">صناعة ريلز التلاوة المباركة</div>
+    </section>
+
+    <main class="content">
+      <div class="gold-card field-card">
+        <div class="field-label">اختر القارئ</div>
+        <div class="field-select-wrap">
+          <select id="reciter">
+            <option value="ar.alafasy">مشاري راشد العفاسي</option>
+            <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد</option>
+            <option value="ar.sudais">عبد الرحمن السديس</option>
+            <option value="ar.husary">محمود خليل الحصري</option>
+            <option value="ar.minshawi">محمد صديق المنشاوي</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="gold-card field-card">
+        <div class="field-label">اختر السورة</div>
+        <div class="field-select-wrap">
+          <span id="surahBadge" class="badge-num">1</span>
+          <select id="surah"></select>
+        </div>
+      </div>
+
+      <div class="gold-card field-card">
+        <div class="range-header">
+          <div class="field-label" style="margin:0">نطاق الآيات</div>
+          <span id="ayahTotalPill" class="ayah-total-pill">7 آيات</span>
+        </div>
+        <div class="range-row">
+          <span style="font-weight:800">آية البداية</span>
+          <div class="stepper">
+            <button id="startMinus" class="step-btn" type="button">-</button>
+            <span id="startVal" class="step-val">1</span>
+            <button id="startPlus" class="step-btn" type="button">+</button>
+          </div>
+        </div>
+        <div class="range-row">
+          <span style="font-weight:800">عدد الآيات</span>
+          <div class="stepper">
+            <button id="countMinus" class="step-btn" type="button">-</button>
+            <span id="countVal" class="step-val">1</span>
+            <button id="countPlus" class="step-btn" type="button">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gold-card field-card">
+        <div class="field-label">لغة الترجمة</div>
+        <div class="field-select-wrap">
+          <select id="translation">
+            <option value="en.sahih">English (الإنجليزية)</option>
+            <option value="fr.hamidullah">Français (الفرنسية)</option>
+            <option value="ur.jalandhry">اردو (الأردية)</option>
+            <option value="id.indonesian">Bahasa Indonesia</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="gold-card field-card">
+        <div class="range-header">
+          <div class="field-label" style="margin:0">خلفية الفيديو</div>
+          <label class="small-btn" style="padding:3px 10px;font-size:0.75rem">
+            معرض الهاتف
+            <input id="bgUpload" type="file" accept="image/*" hidden />
+          </label>
+        </div>
+        <div id="bgStrip" class="bg-strip"></div>
+      </div>
+
+      <button id="generateBtn" class="cta-btn" type="button">
+        <span class="main">إنشاء ريل الفيديو</span>
+        <span class="sub">توليد ومعاينة المقطع</span>
+      </button>
+    </main>
+
+    <section class="preview-box">
+      <div id="status" class="status-line">جاهز — اضغط «إنشاء ريل الفيديو»</div>
+      <div id="reelCanvas" class="reel-canvas">
+        <div class="reel-overlay"></div>
+        <div class="reel-content">
+          <div id="reelSurah" class="reel-surah">سورة الفاتحة</div>
+          <div id="reelArabic" class="reel-arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+          <div id="reelTranslation" class="reel-translation">In the name of Allah, the Entirely Merciful, the Especially Merciful.</div>
+        </div>
+      </div>
+      <div class="audio-wrap">
+        <audio id="player" controls preload="none"></audio>
+      </div>
+    </section>
+
+    <div class="footer-verse">﴿ وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ ﴾</div>
+  </div>
+
+  <div id="infoModal" class="modal-backdrop">
+    <div class="gold-card modal-card">
+      <h3>الولاء والانتماء — صانع الريلز</h3>
+      <p>
+        صور الشعار وحور وجوري تُحفظ محلياً في متصفحك فقط (<code>localStorage</code>) ولا تُرفع تلقائياً إلى GitHub.
+        الآيات والتلاوات تُجلب عبر AlQuran Cloud API مع كاش محلي لتقليل الاستهلاك.
+      </p>
+      <button id="closeModal" class="small-btn" type="button">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    const CACHE_PREFIX = "alwalaa_reels_v2_";
+    const PRESET_BGS = [
+      { name: "زمردي ذهبي", css: "linear-gradient(160deg, #0b4a2d, #052617)" },
+      { name: "شروق ذهبي", css: "linear-gradient(160deg, #6b4c14, #1b3826)" },
+      { name: "ليل قرآني", css: "linear-gradient(160deg, #072118, #0f3b2c)" },
+      { name: "نخيل وزرع", css: "linear-gradient(160deg, #1b5e38, #0b2e1b)" }
+    ];
+
+    const surahSelect = document.getElementById("surah");
+    const surahBadge = document.getElementById("surahBadge");
+    const ayahTotalPill = document.getElementById("ayahTotalPill");
+    const reciterSelect = document.getElementById("reciter");
+    const translationSelect = document.getElementById("translation");
+    const startValEl = document.getElementById("startVal");
+    const countValEl = document.getElementById("countVal");
+    const bgStrip = document.getElementById("bgStrip");
+    const reelCanvas = document.getElementById("reelCanvas");
+    const reelSurah = document.getElementById("reelSurah");
+    const reelArabic = document.getElementById("reelArabic");
+    const reelTranslation = document.getElementById("reelTranslation");
+    const statusEl = document.getElementById("status");
+    const player = document.getElementById("player");
+
+    let startAyah = 1;
+    let ayahCount = 1;
+    let surahsData = [];
+
+    function bindLocalImage(inputId, imgId, placeholderId, storageKey) {
+      const input = document.getElementById(inputId);
+      const img = document.getElementById(imgId);
+      const ph = document.getElementById(placeholderId);
+
+      const saved = localStorage.getItem(storageKey);
+      if (saved) {
+        img.src = saved;
+        img.style.display = "block";
+        if (ph) ph.style.display = "none";
+      }
+
+      input.addEventListener("change", () => {
+        const file = input.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = String(reader.result || "");
+          img.src = dataUrl;
+          img.style.display = "block";
+          if (ph) ph.style.display = "none";
+          try { localStorage.setItem(storageKey, dataUrl); } catch (_) {}
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    bindLocalImage("logoInput", "logoImg", "logoPlaceholder", CACHE_PREFIX + "logo");
+    bindLocalImage("jouriInput", "jouriImg", "jouriPlaceholder", CACHE_PREFIX + "jouri");
+    bindLocalImage("hoorInput", "hoorImg", "hoorPlaceholder", CACHE_PREFIX + "hoor");
+
+    function renderBgStrip() {
+      bgStrip.innerHTML = "";
+      PRESET_BGS.forEach((bg, idx) => {
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = "bg-tile" + (idx === 0 ? " active" : "");
+        tile.style.background = bg.css;
+        tile.textContent = bg.name;
+        tile.addEventListener("click", () => {
+          document.querySelectorAll(".bg-tile").forEach(el => el.classList.remove("active"));
+          tile.classList.add("active");
+          reelCanvas.style.backgroundImage = "none";
+          reelCanvas.style.background = bg.css;
+        });
+        bgStrip.appendChild(tile);
+      });
+      reelCanvas.style.background = PRESET_BGS[0].css;
+    }
+
+    document.getElementById("bgUpload").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const url = String(reader.result || "");
+        document.querySelectorAll(".bg-tile").forEach(el => el.classList.remove("active"));
+        reelCanvas.style.background = `center / cover no-repeat url("${url}")`;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function currentSurahObj() {
+      const num = Number(surahSelect.value || 1);
+      return surahsData.find(s => s.number === num) || { number: 1, name: "الفاتحة", englishName: "Al-Fatiha", numberOfAyahs: 7 };
+    }
+
+    function syncStepUI() {
+      const s = currentSurahObj();
+      surahBadge.textContent = String(s.number);
+      ayahTotalPill.textContent = `${s.numberOfAyahs} آيات`;
+      startAyah = Math.min(Math.max(1, startAyah), s.numberOfAyahs);
+      const maxCount = Math.max(1, s.numberOfAyahs - startAyah + 1);
+      ayahCount = Math.min(Math.max(1, ayahCount), maxCount);
+      startValEl.textContent = String(startAyah);
+      countValEl.textContent = String(ayahCount);
+    }
+
+    document.getElementById("startMinus").onclick = () => { startAyah--; syncStepUI(); };
+    document.getElementById("startPlus").onclick = () => { startAyah++; syncStepUI(); };
+    document.getElementById("countMinus").onclick = () => { ayahCount--; syncStepUI(); };
+    document.getElementById("countPlus").onclick = () => { ayahCount++; syncStepUI(); };
+
+    async function loadSurahs() {
+      const key = CACHE_PREFIX + "surahs";
+      const cached = localStorage.getItem(key);
+      if (cached) {
+        surahsData = JSON.parse(cached);
+      } else {
+        const res = await fetch("https://api.alquran.cloud/v1/surah");
+        const data = await res.json();
+        surahsData = data.data || [];
+        localStorage.setItem(key, JSON.stringify(surahsData));
+      }
+
+      surahSelect.innerHTML = surahsData
+        .map(s => `<option value="${s.number}">${s.number}. ${s.name} (${s.englishName})</option>`)
+        .join("");
+      syncStepUI();
+    }
+
+    surahSelect.addEventListener("change", () => {
+      startAyah = 1;
+      ayahCount = 1;
+      syncStepUI();
+    });
+
+    async function generateReel() {
+      syncStepUI();
+      const s = currentSurahObj();
+      const reciter = reciterSelect.value;
+      const tr = translationSelect.value;
+      const key = `${CACHE_PREFIX}${s.number}_${reciter}_${tr}_${startAyah}_${ayahCount}`;
+
+      statusEl.textContent = "جاري جلب التلاوة والآيات...";
+      reelSurah.textContent = `${s.name} (${s.englishName})`;
+
+      try {
+        let payload = localStorage.getItem(key) ? JSON.parse(localStorage.getItem(key)) : null;
+        if (!payload) {
+          const [arRes, trRes, auRes] = await Promise.all([
+            fetch(`https://api.alquran.cloud/v1/surah/${s.number}/quran-uthmani`),
+            fetch(`https://api.alquran.cloud/v1/surah/${s.number}/${tr}`),
+            fetch(`https://api.alquran.cloud/v1/surah/${s.number}/${reciter}`)
+          ]);
+          const [arData, trData, auData] = await Promise.all([arRes.json(), trRes.json(), auRes.json()]);
+          const slice = arr => arr.slice(startAyah - 1, startAyah - 1 + ayahCount);
+          payload = {
+            arabic: slice(arData.data.ayahs).map(a => a.text),
+            translation: slice(trData.data.ayahs).map(a => a.text),
+            audio: slice(auData.data.ayahs).map(a => a.audio).filter(Boolean)
+          };
+          localStorage.setItem(key, JSON.stringify(payload));
+        }
+
+        reelArabic.textContent = payload.arabic.join(" ﴿*﴾ ");
+        reelTranslation.textContent = payload.translation.join(" ");
+        if (payload.audio[0]) {
+          player.src = payload.audio[0];
+        }
+        statusEl.textContent = "تم تجهيز المعاينة وحفظها في الكاش المحلي";
+      } catch (e) {
+        statusEl.textContent = "تعذر التحميل حالياً — تحقق من الاتصال وأعد المحاولة.";
+      }
+    }
+
+    document.getElementById("generateBtn").addEventListener("click", generateReel);
+    document.getElementById("infoBtn").onclick = () => document.getElementById("infoModal").classList.add("open");
+    document.getElementById("closeModal").onclick = () => document.getElementById("infoModal").classList.remove("open");
+
+    renderBgStrip();
+    loadSurahs().then(generateReel);
+  </script>
+</body>
+</html>
