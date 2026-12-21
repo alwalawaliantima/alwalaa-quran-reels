@@ -20,10 +20,7 @@
       --border: rgba(212, 175, 55, 0.45);
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
@@ -35,11 +32,11 @@
     }
 
     .app-shell {
-      max-width: 540px;
+      max-width: 560px;
       margin: 0 auto;
       border: 1.5px solid var(--border);
       border-radius: 20px;
-      background: rgba(4, 36, 21, 0.92);
+      background: rgba(4, 36, 21, 0.94);
       padding: 14px;
       display: flex;
       flex-direction: column;
@@ -58,269 +55,104 @@
       padding: 10px 12px;
     }
 
-    .brand-info {
-      flex: 1;
-      min-width: 0;
-    }
+    .kicker { font-size: 12px; color: var(--gold-light); margin-bottom: 2px; }
+    .company-name { font-size: 13.5px; font-weight: 700; line-height: 1.3; color: #ffffff; }
 
-    .kicker {
-      font-size: 12px;
-      color: var(--gold-light);
-      margin-bottom: 2px;
-    }
-
-    .company-name {
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.25;
-      color: #ffffff;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .logo-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-
+    .logo-box { display: flex; flex-direction: column; align-items: center; gap: 5px; flex-shrink: 0; }
     .logo-circle {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      border: 2px solid var(--gold);
-      overflow: hidden;
-      background: var(--bg-panel);
-      display: grid;
-      place-items: center;
+      width: 62px; height: 62px; border-radius: 50%; border: 2px solid var(--gold);
+      overflow: hidden; background: var(--bg-panel); display: grid; place-items: center;
     }
-
-    .logo-circle img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .mini-actions {
-      display: flex;
-      gap: 4px;
-    }
+    .logo-circle img { width: 100%; height: 100%; object-fit: cover; }
+    .mini-actions { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
 
     .leadership {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px;
-      font-size: 12.5px;
-      text-align: center;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 10px; font-size: 12.5px; text-align: center;
     }
-
-    .leadership .role {
-      color: var(--muted);
-      font-size: 11px;
-      margin-bottom: 2px;
-    }
-
-    .leadership .name {
-      color: var(--gold-light);
-      font-weight: 700;
-    }
-
-    .leadership .phone {
-      color: var(--text);
-      direction: ltr;
-      font-size: 12px;
-      margin-top: 2px;
-    }
+    .leadership .role { color: var(--muted); font-size: 11px; }
+    .leadership .name { color: var(--gold-light); font-weight: 700; }
+    .leadership .phone { direction: ltr; font-size: 12px; margin-top: 2px; }
 
     .portraits {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 8px;
-      text-align: center;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px 8px; text-align: center;
     }
-
-    .portrait-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-
+    .portrait-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
     .avatar {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      border: 2px solid var(--gold);
-      overflow: hidden;
-      background: var(--bg-panel);
-      display: grid;
-      place-items: center;
-      font-size: 12px;
-      color: var(--gold-light);
+      width: 74px; height: 74px; border-radius: 50%; border: 2px solid var(--gold);
+      overflow: hidden; background: var(--bg-panel); display: grid; place-items: center;
+      font-size: 12px; color: var(--gold-light);
     }
-
-    .avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
     .basmala {
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
-      border: 1.5px solid var(--gold);
-      background: rgba(212, 175, 55, 0.12);
-      display: grid;
-      place-items: center;
-      color: var(--gold-light);
-      font-weight: 700;
-      font-size: 15px;
-      line-height: 1.25;
-      padding: 6px;
+      width: 80px; height: 80px; border-radius: 50%; border: 1.5px solid var(--gold);
+      background: rgba(212, 175, 55, 0.12); display: grid; place-items: center;
+      color: var(--gold-light); font-weight: 700; font-size: 14.5px; line-height: 1.25;
     }
+
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .tab-btn { padding: 8px 6px; font-size: 12.5px; border-radius: 11px; }
+    .tab-btn.active { background: linear-gradient(135deg, #e2c055, #b48a1e); color: #072415; border: none; font-weight: 700; }
 
     .panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px; display: none; flex-direction: column; gap: 10px;
     }
+    .panel.active { display: flex; }
 
-    .panel-title {
-      text-align: center;
-      color: var(--gold-light);
-      font-size: 16px;
-      font-weight: 700;
-      margin: 0;
+    label { font-size: 12.5px; color: var(--muted); display: block; margin-bottom: 4px; }
+    select, input[type="text"], input[type="url"], button {
+      font-family: inherit; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg-panel); color: var(--text); padding: 9px 10px; font-size: 13px; width: 100%;
     }
+    button { cursor: pointer; font-weight: 600; width: auto; }
+    button.gold-btn { background: linear-gradient(135deg, #e2c055, #b48a1e); color: #072415; border: none; }
+    button.small { padding: 4px 8px; font-size: 11px; border-radius: 7px; }
 
-    label {
-      font-size: 12.5px;
-      color: var(--muted);
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    select, button {
-      font-family: inherit;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-panel);
-      color: var(--text);
-      padding: 9px 10px;
-      font-size: 13.5px;
-    }
-
-    button {
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    button.gold-btn {
-      background: linear-gradient(135deg, #e2c055, #b48a1e);
-      color: #072415;
-      border: none;
-    }
-
-    button.small {
-      padding: 3px 7px;
-      font-size: 11px;
-      border-radius: 7px;
-    }
-
-    .range-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .stepper {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--bg-dark);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 4px;
-    }
-
-    .stepper span {
-      font-weight: 700;
-      color: var(--gold-light);
-      min-width: 28px;
-      text-align: center;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .row-flex { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
     .reel-preview {
-      aspect-ratio: 9 / 16;
-      max-height: 440px;
-      width: 100%;
-      border-radius: 16px;
-      border: 1.5px solid var(--gold);
-      background: linear-gradient(180deg, #073b22 0%, #031a0f 100%);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-align: center;
-      overflow-y: auto;
+      aspect-ratio: 9 / 16; max-height: 430px; width: 100%; border-radius: 16px;
+      border: 1.5px solid var(--gold); background: linear-gradient(180deg, #073b22 0%, #031a0f 100%);
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
+      text-align: center; overflow: hidden; position: relative;
     }
+    .reel-preview img.bg-product {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.35;
+    }
+    .reel-layer { position: relative; z-index: 2; }
+    .ayah-text { font-size: 19px; line-height: 1.85; color: #fffbe6; font-weight: 600; }
 
-    .ayah-text {
-      font-size: 20px;
-      line-height: 1.9;
-      color: #fffbe6;
-      font-weight: 600;
-    }
+    .mode-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .mode-pills button.active { outline: 2px solid var(--gold-light); }
 
-    .status {
-      font-size: 12px;
-      color: var(--gold-light);
-      text-align: center;
-      min-height: 18px;
+    .ayah-item {
+      background: var(--bg-panel); border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 12px; padding: 10px; margin-bottom: 8px;
     }
+    .ayah-item.playing { border-color: var(--gold-light); background: #12613b; }
+    .ayah-num { color: var(--gold-light); font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+    .tafsir-box { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.65; }
 
-    .actions-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .hidden-input {
-      display: none;
-    }
+    .status { font-size: 12px; color: var(--gold-light); text-align: center; min-height: 18px; }
+    .hidden-input { display: none; }
   </style>
 </head>
 <body>
   <main class="app-shell">
     <header class="top-bar">
-      <div class="brand-info">
+      <div>
         <div class="kicker">إنشاء ريل — صانع الريلز القرآنية</div>
         <div class="company-name">الولاء والانتماء<br>للخدمات والاستشارات الزراعية</div>
       </div>
       <div class="logo-box">
-        <div class="logo-circle">
-          <img id="brandLogoImg" src="./logo.png" alt="شعار الولاء">
-        </div>
+        <div class="logo-circle"><img id="brandLogoImg" src="./logo.png" alt="شعار الولاء"></div>
         <div class="mini-actions">
-          <button type="button" class="small" onclick="triggerUpload('logo')">تغيير</button>
+          <button type="button" class="small" onclick="triggerMedia('logo')">تغيير</button>
           <button type="button" class="small" onclick="resetMedia('logo')">افتراضي</button>
         </div>
       </div>
@@ -342,339 +174,515 @@
     <section class="portraits">
       <div class="portrait-item">
         <div class="avatar" id="hourAvatar">حور</div>
-        <div class="name" style="font-size:12.5px;color:var(--gold-light)">حور</div>
         <div class="mini-actions">
-          <button type="button" class="small" onclick="triggerUpload('hour')">تغيير</button>
+          <button type="button" class="small" onclick="triggerMedia('hour')">تغيير</button>
           <button type="button" class="small" onclick="resetMedia('hour')">حذف</button>
         </div>
       </div>
-
       <div class="basmala">بسم الله<br>الرحمن<br>الرحيم</div>
-
       <div class="portrait-item">
         <div class="avatar" id="juryAvatar">جوري</div>
-        <div class="name" style="font-size:12.5px;color:var(--gold-light)">جوري</div>
         <div class="mini-actions">
-          <button type="button" class="small" onclick="triggerUpload('jury')">تغيير</button>
+          <button type="button" class="small" onclick="triggerMedia('jury')">تغيير</button>
           <button type="button" class="small" onclick="resetMedia('jury')">حذف</button>
         </div>
       </div>
     </section>
 
-    <section class="panel">
-      <h1 class="panel-title">صناعة ريلز التلاوة المباركة</h1>
+    <nav class="tabs">
+      <button type="button" class="tab-btn active" data-tab="reels" onclick="switchTab('reels')">الريلز</button>
+      <button type="button" class="tab-btn" data-tab="quran" onclick="switchTab('quran')">المصحف</button>
+      <button type="button" class="tab-btn" data-tab="tafsir" onclick="switchTab('tafsir')">التفسير</button>
+      <button type="button" class="tab-btn" data-tab="ruqyah" onclick="switchTab('ruqyah')">الرقية</button>
+    </nav>
 
-      <div>
-        <label for="reciterSelect">اختر القارئ</label>
-        <select id="reciterSelect">
-          <option value="ar.alafasy">مشاري راشد العفاسي</option>
-          <option value="ar.husary">محمود خليل الحصري</option>
-          <option value="ar.minshawi">محمد صديق المنشاوي</option>
-          <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد</option>
-        </select>
+    <!-- 1. قسم الريلز والمنتجات -->
+    <section class="panel active" id="panel-reels">
+      <div class="grid-2">
+        <div>
+          <label>قارئ مصر / التلاوة</label>
+          <select id="reciterSelect"></select>
+        </div>
+        <div>
+          <label>السورة</label>
+          <select id="reelSurahSelect"></select>
+        </div>
       </div>
 
-      <div>
-        <label for="surahSelect">اختر السورة</label>
-        <select id="surahSelect"></select>
-      </div>
-
-      <div class="range-grid">
+      <div class="grid-2">
         <div>
           <label>آية البداية</label>
-          <div class="stepper">
-            <button type="button" class="small" onclick="stepValue('startAyah', -1)">-</button>
-            <span id="startAyahVal">1</span>
-            <button type="button" class="small" onclick="stepValue('startAyah', 1)">+</button>
-          </div>
+          <input type="text" id="reelStartAyah" value="1">
         </div>
         <div>
           <label>عدد الآيات</label>
-          <div class="stepper">
-            <button type="button" class="small" onclick="stepValue('countAyah', -1)">-</button>
-            <span id="countAyahVal">3</span>
-            <button type="button" class="small" onclick="stepValue('countAyah', 1)">+</button>
-          </div>
+          <input type="text" id="reelCountAyah" value="3">
         </div>
       </div>
 
-      <div class="actions-row">
-        <button type="button" class="gold-btn" onclick="loadReel()">تحميل التلاوة</button>
-        <button type="button" onclick="toggleAudio()" id="playBtn">تشغيل / إيقاف</button>
+      <div>
+        <label>تعليق قصير للمنتج أو المنشور (اختياري)</label>
+        <input type="text" id="reelCaption" placeholder="مثال: متابعة محصول القمح — تواصل 01070025886">
       </div>
 
-      <div class="reel-preview">
-        <div style="font-size:12px;color:var(--gold-light)" id="reelHeader">سورة الفاتحة</div>
-        <div class="ayah-text" id="reelVerses">اضغط «تحميل التلاوة» لعرض الآيات.</div>
-        <div style="font-size:11.5px;color:var(--muted)">الولاء والانتماء للخدمات والاستشارات الزراعية • 01070025886</div>
+      <div class="row-flex">
+        <button type="button" class="small" onclick="triggerMedia('products')">رفع صور منتجات</button>
+        <button type="button" class="small" onclick="triggerMedia('customAudio')">رفع صوت مخصص</button>
+        <button type="button" class="small" onclick="clearProducts()">مسح الصور</button>
       </div>
 
-      <div class="actions-row">
-        <button type="button" onclick="downloadReelCard()">حفظ بطاقة الريل (PNG)</button>
-        <button type="button" id="installBtn" onclick="promptInstall()">تثبيت التطبيق</button>
+      <div class="row-flex">
+        <button type="button" class="gold-btn" onclick="prepareReel()">تجهيز الريل</button>
+        <button type="button" onclick="toggleReelAudio()">تشغيل الصوت</button>
+        <button type="button" onclick="exportReelVideo()">تصدير فيديو (WebM)</button>
+        <button type="button" onclick="exportReelPng()">حفظ بطاقة (PNG)</button>
+        <button type="button" onclick="shareReel()">مشاركة واتساب / فيس</button>
       </div>
 
-      <div class="status" id="statusMsg"></div>
+      <div class="reel-preview" id="reelPreview">
+        <img id="reelBgImg" class="bg-product" alt="" style="display:none">
+        <div class="reel-layer" id="reelHeader" style="color:var(--gold-light);font-size:13px;">الولاء والانتماء</div>
+        <div class="reel-layer ayah-text" id="reelVerses">اختر السورة واضغط «تجهيز الريل».</div>
+        <div class="reel-layer" id="reelFooter" style="font-size:12px;color:var(--muted);">م. وليد الهنداوي • 01070025886</div>
+      </div>
     </section>
+
+    <!-- 2. قسم المصحف (كتابة + صوت) -->
+    <section class="panel" id="panel-quran">
+      <div class="grid-2">
+        <div>
+          <label>القارئ</label>
+          <select id="quranReciterSelect"></select>
+        </div>
+        <div>
+          <label>السورة</label>
+          <select id="quranSurahSelect"></select>
+        </div>
+      </div>
+
+      <div class="mode-pills">
+        <button type="button" id="mode-both" class="active" onclick="setQuranMode('both')">قراءة واستماع</button>
+        <button type="button" id="mode-read" onclick="setQuranMode('read')">قراءة فقط</button>
+        <button type="button" id="mode-listen" onclick="setQuranMode('listen')">استماع فقط</button>
+      </div>
+
+      <div class="row-flex">
+        <button type="button" class="gold-btn" onclick="loadQuranSurah()">عرض السورة</button>
+        <button type="button" onclick="playSurahSequence()">تشغيل متواصل</button>
+        <button type="button" onclick="stopAllAudio()">إيقاف</button>
+      </div>
+
+      <div id="quranList"></div>
+    </section>
+
+    <!-- 3. قسم التفسير الكامل -->
+    <section class="panel" id="panel-tafsir">
+      <div class="grid-2">
+        <div>
+          <label>مصدر التفسير</label>
+          <select id="tafsirEditionSelect">
+            <option value="ar.muyassar">التفسير الميسر</option>
+            <option value="ar.jalalayn">تفسير الجلالين</option>
+          </select>
+        </div>
+        <div>
+          <label>السورة</label>
+          <select id="tafsirSurahSelect"></select>
+        </div>
+      </div>
+      <button type="button" class="gold-btn" onclick="loadTafsirSurah()">تحميل التفسير</button>
+      <div id="tafsirList"></div>
+    </section>
+
+    <!-- 4. قسم الرقية الشرعية -->
+    <section class="panel" id="panel-ruqyah">
+      <div id="ruqyahList"></div>
+      <div class="row-flex">
+        <button type="button" class="gold-btn" onclick="sendRuqyahToReel()">إرسال الرقية إلى الريلز</button>
+      </div>
+    </section>
+
+    <div class="status" id="statusMsg"></div>
   </main>
 
-  <input type="file" id="mediaInput" class="hidden-input" accept="image/*">
-  <audio id="quranAudio" preload="none"></audio>
+  <input type="file" id="mediaInput" class="hidden-input" accept="image/*,audio/*" multiple>
+  <audio id="player" preload="none"></audio>
 
   <script>
-    const state = {
-      surahs: [],
-      startAyah: 1,
-      countAyah: 3,
-      currentVersesText: "",
-      currentAudioUrls: [],
-      audioIndex: 0,
-      uploadTarget: null,
-      deferredPrompt: null
-    };
-
-    const SURAHS_FALLBACK = [
-      { number: 1, name: "الفاتحة", englishName: "Al-Faatiha", numberOfAyahs: 7 },
-      { number: 18, name: "الكهف", englishName: "Al-Kahf", numberOfAyahs: 110 },
-      { number: 36, name: "يس", englishName: "Yaseen", numberOfAyahs: 83 },
-      { number: 55, name: "الرحمن", englishName: "Ar-Rahmaan", numberOfAyahs: 78 },
-      { number: 67, name: "الملك", englishName: "Al-Mulk", numberOfAyahs: 30 },
-      { number: 112, name: "الإخلاص", englishName: "Al-Ikhlaas", numberOfAyahs: 4 }
+    // قراء مصر المتاحون عبر AlQuran Cloud + إمكانية إضافة صوت مخصص
+    const EGYPT_RECITERS = [
+      { id: "ar.husary", name: "محمود خليل الحصري" },
+      { id: "ar.husarymujawwad", name: "محمود خليل الحصري (مجود)" },
+      { id: "ar.minshawi", name: "محمد صديق المنشاوي" },
+      { id: "ar.minshawimujawwad", name: "محمد صديق المنشاوي (مجود)" },
+      { id: "ar.abdulbasitmurattal", name: "عبد الباسط عبد الصمد (مرتل)" },
+      { id: "ar.abdulbasit", name: "عبد الباسط عبد الصمد (مجود)" },
+      { id: "ar.ahmedajamy", name: "أحمد العجمي (مرجعي)" },
+      { id: "ar.alafasy", name: "مشاري راشد العفاسي (مرجعي)" }
     ];
 
-    function setStatus(msg) {
-      document.getElementById("statusMsg").textContent = msg;
+    const RUQYAH_ITEMS = [
+      "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿٢﴾",
+      "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ",
+      "قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ ﴿٤﴾",
+      "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ."
+    ];
+
+    const state = {
+      surahs: [],
+      mediaTarget: null,
+      productImages: [],
+      customAudioUrl: "",
+      reelAudios: [],
+      reelVerses: "",
+      quranMode: "both",
+      sequenceUrls: [],
+      sequenceIndex: 0,
+      lastBlob: null
+    };
+
+    const setStatus = (m) => (document.getElementById("statusMsg").textContent = m);
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === `panel-${tab}`));
     }
 
-    function stepValue(key, delta) {
-      const surah = state.surahs.find(s => s.number === Number(document.getElementById("surahSelect").value));
-      const maxAyahs = surah ? surah.numberOfAyahs : 7;
+    function populateReciters() {
+      const opts = EGYPT_RECITERS.map(r => `<option value="${r.id}">${r.name}</option>`).join("");
+      document.getElementById("reciterSelect").innerHTML = opts;
+      document.getElementById("quranReciterSelect").innerHTML = opts;
+    }
 
-      if (key === "startAyah") {
-        state.startAyah = Math.min(maxAyahs, Math.max(1, state.startAyah + delta));
-        document.getElementById("startAyahVal").textContent = state.startAyah;
-      } else {
-        state.countAyah = Math.min(15, Math.max(1, state.countAyah + delta));
-        document.getElementById("countAyahVal").textContent = state.countAyah;
+    async function initSurahs() {
+      const cached = localStorage.getItem("alwalaa_surahs_v2");
+      if (cached) state.surahs = JSON.parse(cached);
+      if (!state.surahs.length) {
+        const res = await fetch("https://api.alquran.cloud/v1/surah");
+        const json = await res.json();
+        state.surahs = json.data || [];
+        localStorage.setItem("alwalaa_surahs_v2", JSON.stringify(state.surahs));
       }
+      const opts = state.surahs.map(s => `<option value="${s.number}">${s.number}. ${s.name}</option>`).join("");
+      ["reelSurahSelect", "quranSurahSelect", "tafsirSurahSelect"].forEach(id => {
+        document.getElementById(id).innerHTML = opts;
+      });
     }
 
-    function triggerUpload(target) {
-      state.uploadTarget = target;
+    function triggerMedia(target) {
+      state.mediaTarget = target;
       const input = document.getElementById("mediaInput");
+      input.accept = target === "customAudio" ? "audio/*" : "image/*";
+      input.multiple = target === "products";
       input.value = "";
       input.click();
     }
 
-    function applyMediaFromStorage() {
-      const logoData = localStorage.getItem("alwalaa_logo");
-      const hourData = localStorage.getItem("alwalaa_hour");
-      const juryData = localStorage.getItem("alwalaa_jury");
+    document.getElementById("mediaInput").addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
 
-      document.getElementById("brandLogoImg").src = logoData || "./logo.png";
-      document.getElementById("hourAvatar").innerHTML = hourData ? `<img src="${hourData}" alt="حور">` : "حور";
-      document.getElementById("juryAvatar").innerHTML = juryData ? `<img src="${juryData}" alt="جوري">` : "جوري";
+      if (state.mediaTarget === "customAudio") {
+        state.customAudioUrl = URL.createObjectURL(files[0]);
+        setStatus("تم إرفاق الصوت المخصص للريل.");
+        return;
+      }
+
+      if (state.mediaTarget === "products") {
+        Promise.all(files.map(f => new Promise(res => {
+          const r = new FileReader();
+          r.onload = () => res(String(r.result));
+          r.readAsDataURL(f);
+        }))).then(imgs => {
+          state.productImages = imgs;
+          const bg = document.getElementById("reelBgImg");
+          bg.src = imgs[0];
+          bg.style.display = "block";
+          setStatus(`تم تحميل ${imgs.length} صورة منتج.`);
+        });
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        localStorage.setItem(`alwalaa_${state.mediaTarget}`, String(reader.result));
+        applyMedia();
+      };
+      reader.readAsDataURL(files[0]);
+    });
+
+    function applyMedia() {
+      const logo = localStorage.getItem("alwalaa_logo");
+      const hour = localStorage.getItem("alwalaa_hour");
+      const jury = localStorage.getItem("alwalaa_jury");
+      document.getElementById("brandLogoImg").src = logo || "./logo.png";
+      document.getElementById("hourAvatar").innerHTML = hour ? `<img src="${hour}" alt="حور">` : "حور";
+      document.getElementById("juryAvatar").innerHTML = jury ? `<img src="${jury}" alt="جوري">` : "جوري";
     }
 
     function resetMedia(target) {
-      if (target === "logo") localStorage.removeItem("alwalaa_logo");
-      if (target === "hour") localStorage.removeItem("alwalaa_hour");
-      if (target === "jury") localStorage.removeItem("alwalaa_jury");
-      applyMediaFromStorage();
-      setStatus("تمت استعادة الصورة الافتراضية.");
+      localStorage.removeItem(`alwalaa_${target}`);
+      applyMedia();
     }
 
-    document.getElementById("mediaInput").addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const result = String(reader.result || "");
-        if (state.uploadTarget === "logo") localStorage.setItem("alwalaa_logo", result);
-        if (state.uploadTarget === "hour") localStorage.setItem("alwalaa_hour", result);
-        if (state.uploadTarget === "jury") localStorage.setItem("alwalaa_jury", result);
-        applyMediaFromStorage();
-        setStatus("تم حفظ الصورة محلياً.");
-      };
-      reader.readAsDataURL(file);
-    });
-
-    async function initSurahs() {
-      const cacheKey = "alwalaa_surahs_v1";
-      const cached = localStorage.getItem(cacheKey);
-      if (cached) {
-        try {
-          state.surahs = JSON.parse(cached);
-        } catch (_) {}
-      }
-
-      if (!state.surahs.length) {
-        try {
-          const res = await fetch("https://api.alquran.cloud/v1/surah");
-          const json = await res.json();
-          if (json && Array.isArray(json.data)) {
-            state.surahs = json.data;
-            localStorage.setItem(cacheKey, JSON.stringify(state.surahs));
-          }
-        } catch (_) {
-          state.surahs = SURAHS_FALLBACK;
-        }
-      }
-
-      const select = document.getElementById("surahSelect");
-      select.innerHTML = state.surahs
-        .map(s => `<option value="${s.number}">${s.number}. ${s.name} (${s.englishName})</option>`)
-        .join("");
+    function clearProducts() {
+      state.productImages = [];
+      const bg = document.getElementById("reelBgImg");
+      bg.src = "";
+      bg.style.display = "none";
+      setStatus("تم مسح صور المنتجات.");
     }
 
-    async function loadReel() {
-      const surahNum = Number(document.getElementById("surahSelect").value || 1);
+    async function fetchSurahEdition(surah, edition) {
+      const key = `alwalaa_ed_${surah}_${edition}`;
+      const cached = localStorage.getItem(key);
+      if (cached) return JSON.parse(cached);
+      const res = await fetch(`https://api.alquran.cloud/v1/surah/${surah}/${edition}`);
+      const json = await res.json();
+      const ayahs = json.data.ayahs || [];
+      localStorage.setItem(key, JSON.stringify(ayahs));
+      return ayahs;
+    }
+
+    async function prepareReel() {
+      const surah = Number(document.getElementById("reelSurahSelect").value || 1);
       const reciter = document.getElementById("reciterSelect").value;
-      const surah = state.surahs.find(s => s.number === surahNum) || { name: "الفاتحة", numberOfAyahs: 7 };
-      const start = Math.min(surah.numberOfAyahs, state.startAyah);
-      const end = Math.min(surah.numberOfAyahs, start + state.countAyah - 1);
+      const start = Math.max(1, Number(document.getElementById("reelStartAyah").value || 1));
+      const count = Math.max(1, Number(document.getElementById("reelCountAyah").value || 3));
+      const caption = document.getElementById("reelCaption").value.trim();
 
-      setStatus("جاري تحميل التلاوة...");
-      const cacheKey = `alwalaa_reel_${reciter}_${surahNum}_${start}_${end}`;
-      let data = null;
+      setStatus("جاري تجهيز الآيات والصوت...");
+      const [textAyahs, audioAyahs] = await Promise.all([
+        fetchSurahEdition(surah, "quran-uthmani"),
+        fetchSurahEdition(surah, reciter)
+      ]);
+      const sliceText = textAyahs.slice(start - 1, start - 1 + count);
+      const sliceAudio = audioAyahs.slice(start - 1, start - 1 + count);
 
-      const cached = localStorage.getItem(cacheKey);
-      if (cached) {
-        try { data = JSON.parse(cached); } catch (_) {}
-      }
+      state.reelVerses = sliceText.map(a => `${a.text} ﴿${a.numberInSurah}﴾`).join(" ");
+      state.reelAudios = sliceAudio.map(a => a.audio).filter(Boolean);
 
-      if (!data) {
-        try {
-          const [textRes, audioRes] = await Promise.all([
-            fetch(`https://api.alquran.cloud/v1/surah/${surahNum}/quran-uthmani`),
-            fetch(`https://api.alquran.cloud/v1/surah/${surahNum}/${reciter}`)
-          ]);
-          const textJson = await textRes.json();
-          const audioJson = await audioRes.json();
-          const textAyahs = (textJson.data.ayahs || []).slice(start - 1, end);
-          const audioAyahs = (audioJson.data.ayahs || []).slice(start - 1, end);
-          data = {
-            verses: textAyahs.map(a => `${a.text} ﴿${a.numberInSurah}﴾`).join(" "),
-            audios: audioAyahs.map(a => a.audio).filter(Boolean)
-          };
-          localStorage.setItem(cacheKey, JSON.stringify(data));
-        } catch (err) {
-          setStatus("تعذر جلب التلاوة الآن، تحقق من الاتصال.");
-          return;
-        }
-      }
-
-      state.currentVersesText = data.verses;
-      state.currentAudioUrls = data.audios;
-      state.audioIndex = 0;
-
-      document.getElementById("reelHeader").textContent = `سورة ${surah.name} • الآيات ${start} - ${end}`;
-      document.getElementById("reelVerses").textContent = state.currentVersesText || "لا توجد آيات.";
-      setStatus("تم تحميل التلاوة بنجاح.");
+      const surahObj = state.surahs.find(s => s.number === surah);
+      document.getElementById("reelHeader").textContent = `سورة ${surahObj ? surahObj.name : surah} (${start} - ${start + sliceText.length - 1})`;
+      document.getElementById("reelVerses").textContent = state.reelVerses;
+      document.getElementById("reelFooter").textContent = caption || "الولاء والانتماء • 01070025886";
+      setStatus("الريل جاهز للمعاينة والتصدير.");
     }
 
-    function toggleAudio() {
-      const audio = document.getElementById("quranAudio");
-      if (!state.currentAudioUrls.length) {
-        setStatus("حمّل التلاوة أولاً.");
-        return;
-      }
-      if (!audio.paused) {
-        audio.pause();
-        setStatus("تم إيقاف التلاوة.");
-        return;
-      }
-      audio.src = state.currentAudioUrls[state.audioIndex] || state.currentAudioUrls[0];
-      audio.play().catch(() => setStatus("تعذر تشغيل الصوت."));
-      audio.onended = () => {
-        state.audioIndex += 1;
-        if (state.audioIndex < state.currentAudioUrls.length) {
-          audio.src = state.currentAudioUrls[state.audioIndex];
-          audio.play().catch(() => {});
-        } else {
-          state.audioIndex = 0;
-          setStatus("اكتمل تشغيل المقطع.");
-        }
+    function stopAllAudio() {
+      const p = document.getElementById("player");
+      p.pause();
+      state.sequenceUrls = [];
+      state.sequenceIndex = 0;
+    }
+
+    function toggleReelAudio() {
+      const p = document.getElementById("player");
+      if (!p.paused) { p.pause(); return; }
+      const urls = state.customAudioUrl ? [state.customAudioUrl] : state.reelAudios;
+      if (!urls.length) return setStatus("جهّز الريل أولاً.");
+      state.sequenceUrls = urls;
+      state.sequenceIndex = 0;
+      playNextInSequence();
+    }
+
+    function playNextInSequence() {
+      const p = document.getElementById("player");
+      if (state.sequenceIndex >= state.sequenceUrls.length) return;
+      document.querySelectorAll(".ayah-item").forEach((el, i) => el.classList.toggle("playing", i === state.sequenceIndex));
+      p.src = state.sequenceUrls[state.sequenceIndex];
+      p.play().catch(() => {});
+      p.onended = () => {
+        state.sequenceIndex += 1;
+        playNextInSequence();
       };
     }
 
-    function downloadReelCard() {
-      const canvas = document.createElement("canvas");
-      canvas.width = 1080;
-      canvas.height = 1920;
-      const ctx = canvas.getContext("2d");
-
+    function drawReelCanvas(ctx, imgBg) {
       const grad = ctx.createLinearGradient(0, 0, 0, 1920);
       grad.addColorStop(0, "#073b22");
       grad.addColorStop(1, "#031a0f");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 1080, 1920);
 
+      if (imgBg) {
+        ctx.save();
+        ctx.globalAlpha = 0.35;
+        ctx.drawImage(imgBg, 0, 0, 1080, 1920);
+        ctx.restore();
+      }
+
       ctx.strokeStyle = "#d4af37";
       ctx.lineWidth = 10;
-      ctx.strokeRect(48, 48, 984, 1824);
+      ctx.strokeRect(46, 46, 988, 1828);
 
       ctx.fillStyle = "#fff0a8";
       ctx.textAlign = "center";
-      ctx.font = "bold 52px Tahoma, Arial";
-      ctx.fillText("الولاء والانتماء للخدمات والاستشارات الزراعية", 540, 170);
-
-      ctx.font = "36px Tahoma, Arial";
-      ctx.fillStyle = "#d4af37";
-      ctx.fillText(document.getElementById("reelHeader").textContent, 540, 260);
+      ctx.font = "bold 44px Tahoma, Arial";
+      ctx.fillText(document.getElementById("reelHeader").textContent, 540, 170);
 
       ctx.fillStyle = "#fffbe6";
       ctx.font = "46px Tahoma, Arial";
       const words = (document.getElementById("reelVerses").textContent || "").split(" ");
-      let line = "";
-      let y = 440;
-      for (const word of words) {
-        const test = line ? `${line} ${word}` : word;
+      let line = "", y = 440;
+      for (const w of words) {
+        const test = line ? `${line} ${w}` : w;
         if (ctx.measureText(test).width > 900) {
           ctx.fillText(line, 540, y);
-          line = word;
-          y += 82;
-        } else {
-          line = test;
-        }
+          line = w; y += 82;
+        } else line = test;
       }
       if (line) ctx.fillText(line, 540, y);
 
       ctx.fillStyle = "#d4af37";
       ctx.font = "34px Tahoma, Arial";
-      ctx.fillText("م. ولاء خلف • م. وليد الهنداوي (01070025886)", 540, 1790);
-
-      const link = document.createElement("a");
-      link.download = "alwalaa-quran-reel-9x16.png";
-      link.href = canvas.toDataURL("image/png");
-      link.click();
-      setStatus("تم تصدير بطاقة الريل 9:16.");
+      ctx.fillText(document.getElementById("reelFooter").textContent, 540, 1790);
     }
 
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      state.deferredPrompt = e;
-      setStatus("التطبيق جاهز للتثبيت المباشر.");
-    });
-
-    async function promptInstall() {
-      if (!state.deferredPrompt) {
-        setStatus("افتح الرابط في Chrome الرئيسي ثم اختر «تثبيت التطبيق» من القائمة.");
-        return;
+    async function exportReelPng() {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080; canvas.height = 1920;
+      const ctx = canvas.getContext("2d");
+      let imgBg = null;
+      if (state.productImages[0]) {
+        imgBg = new Image();
+        imgBg.src = state.productImages[0];
+        await new Promise(r => (imgBg.onload = r));
       }
-      state.deferredPrompt.prompt();
-      await state.deferredPrompt.userChoice;
-      state.deferredPrompt = null;
+      drawReelCanvas(ctx, imgBg);
+      canvas.toBlob(blob => {
+        state.lastBlob = blob;
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "alwalaa-reel-9x16.png";
+        a.click();
+        setStatus("تم حفظ بطاقة الريل PNG.");
+      }, "image/png");
+    }
+
+    async function exportReelVideo() {
+      if (!window.MediaRecorder) return setStatus("المتصفح لا يدعم تصدير الفيديو المباشر.");
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080; canvas.height = 1920;
+      const ctx = canvas.getContext("2d");
+      let imgBg = null;
+      if (state.productImages[0]) {
+        imgBg = new Image();
+        imgBg.src = state.productImages[0];
+        await new Promise(r => (imgBg.onload = r));
+      }
+      drawReelCanvas(ctx, imgBg);
+
+      const stream = canvas.captureStream(24);
+      const recorder = new MediaRecorder(stream, { mimeType: "video/webm" });
+      const chunks = [];
+      recorder.ondataavailable = e => chunks.push(e.data);
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: "video/webm" });
+        state.lastBlob = blob;
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "alwalaa-reel-9x16.webm";
+        a.click();
+        setStatus("تم تصدير فيديو WebM.");
+      };
+      recorder.start();
+      setStatus("جاري تسجيل 5 ثوانٍ من الريل...");
+      setTimeout(() => recorder.stop(), 5000);
+    }
+
+    async function shareReel() {
+      const text = `${document.getElementById("reelHeader").textContent}\n${document.getElementById("reelVerses").textContent}\n${document.getElementById("reelFooter").textContent}`;
+      if (navigator.share) {
+        try {
+          const data = { title: "الولاء للقرآن", text };
+          if (state.lastBlob) {
+            const ext = state.lastBlob.type.includes("webm") ? "webm" : "png";
+            const file = new File([state.lastBlob], `alwalaa-reel.${ext}`, { type: state.lastBlob.type });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) data.files = [file];
+          }
+          await navigator.share(data);
+          return;
+        } catch (_) {}
+      }
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    function setQuranMode(mode) {
+      state.quranMode = mode;
+      ["both", "read", "listen"].forEach(m => document.getElementById(`mode-${m}`).classList.toggle("active", m === mode));
+      loadQuranSurah();
+    }
+
+    async function loadQuranSurah() {
+      const surah = Number(document.getElementById("quranSurahSelect").value || 1);
+      const reciter = document.getElementById("quranReciterSelect").value;
+      const [textAyahs, audioAyahs] = await Promise.all([
+        fetchSurahEdition(surah, "quran-uthmani"),
+        fetchSurahEdition(surah, reciter)
+      ]);
+      state.sequenceUrls = audioAyahs.map(a => a.audio);
+
+      document.getElementById("quranList").innerHTML = textAyahs.map((a, i) => `
+        <div class="ayah-item" id="quran-ayah-${i}">
+          <div class="ayah-num">آية ${a.numberInSurah}</div>
+          ${state.quranMode !== "listen" ? `<div class="ayah-text" style="font-size:17px">${a.text}</div>` : ""}
+          ${state.quranMode !== "read" ? `<button type="button" class="small" style="margin-top:6px" onclick="playSingleAyah(${i})">تشغيل الآية</button>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function playSingleAyah(index) {
+      state.sequenceIndex = index;
+      playNextInSequence();
+    }
+
+    function playSurahSequence() {
+      state.sequenceIndex = 0;
+      playNextInSequence();
+    }
+
+    async function loadTafsirSurah() {
+      const surah = Number(document.getElementById("tafsirSurahSelect").value || 1);
+      const edition = document.getElementById("tafsirEditionSelect").value;
+      const [textAyahs, tafsirAyahs] = await Promise.all([
+        fetchSurahEdition(surah, "quran-uthmani"),
+        fetchSurahEdition(surah, edition)
+      ]);
+
+      document.getElementById("tafsirList").innerHTML = textAyahs.map((a, i) => `
+        <div class="ayah-item">
+          <div class="ayah-num">آية ${a.numberInSurah}</div>
+          <div class="ayah-text" style="font-size:16px">${a.text}</div>
+          <div class="tafsir-box">${tafsirAyahs[i] ? tafsirAyahs[i].text : ""}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderRuqyah() {
+      document.getElementById("ruqyahList").innerHTML = RUQYAH_ITEMS.map((t, i) => `
+        <div class="ayah-item">
+          <div class="ayah-num">مقطع ${i + 1}</div>
+          <div class="ayah-text" style="font-size:16.5px">${t}</div>
+        </div>
+      `).join("");
+    }
+
+    function sendRuqyahToReel() {
+      switchTab("reels");
+      document.getElementById("reelHeader").textContent = "الرقية الشرعية";
+      document.getElementById("reelVerses").textContent = RUQYAH_ITEMS.join(" ");
+      setStatus("تم نقل الرقية الشرعية إلى شاشة الريلز.");
     }
 
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
     }
 
-    applyMediaFromStorage();
-    initSurahs();
+    populateReciters();
+    applyMedia();
+    renderRuqyah();
+    initSurahs().then(loadQuranSurah);
   </script>
 </body>
 </html>
