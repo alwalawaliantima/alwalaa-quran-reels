@@ -45,16 +45,9 @@
     }
 
     .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 10px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 10px 12px;
     }
-
     .kicker { font-size: 12px; color: var(--gold-light); margin-bottom: 2px; }
     .company-name { font-size: 13.5px; font-weight: 700; line-height: 1.3; color: #ffffff; }
 
@@ -110,10 +103,10 @@
     }
     button { cursor: pointer; font-weight: 600; width: auto; }
     button.gold-btn { background: linear-gradient(135deg, #e2c055, #b48a1e); color: #072415; border: none; }
-    button.small { padding: 4px 8px; font-size: 11px; border-radius: 7px; }
+    button.small { padding: 5px 9px; font-size: 11.5px; border-radius: 8px; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .row-flex { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .row-flex { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
 
     .stepper {
       display: flex; align-items: center; justify-content: space-between;
@@ -123,58 +116,84 @@
     .stepper span { font-weight: 700; color: var(--gold-light); min-width: 34px; text-align: center; }
 
     .reel-preview {
-      aspect-ratio: 9 / 16; max-height: 460px; width: 100%; border-radius: 16px;
+      aspect-ratio: 9 / 16; max-height: 470px; width: 100%; border-radius: 16px;
       border: 1.5px solid var(--gold); background: linear-gradient(180deg, #073b22 0%, #031a0f 100%);
       padding: 14px; display: flex; flex-direction: column; justify-content: space-between;
       text-align: center; overflow: hidden; position: relative;
     }
     .reel-preview img.bg-product {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.42;
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.45;
     }
     .reel-overlay {
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(3,26,15,0.68) 0%, rgba(3,26,15,0.35) 50%, rgba(3,26,15,0.88) 100%);
+      background: linear-gradient(180deg, rgba(3,26,15,0.72) 0%, rgba(3,26,15,0.32) 52%, rgba(3,26,15,0.92) 100%);
       z-index: 1;
     }
     .reel-layer { position: relative; z-index: 2; }
-    .ayah-text { font-size: 17.5px; line-height: 1.8; color: #fffbe6; font-weight: 600; }
-    .bottom-ticker {
-      background: rgba(4, 36, 21, 0.92);
-      border: 1px solid var(--gold);
+    .ayah-text { font-size: 17px; line-height: 1.85; color: #fffbe6; font-weight: 600; }
+
+    .subtitle-bar {
+      background: rgba(4, 24, 15, 0.94);
+      border: 1.5px solid var(--gold);
       border-radius: 12px;
-      padding: 8px 10px;
-      font-size: 12.5px;
+      padding: 9px 11px;
       color: var(--gold-light);
-      line-height: 1.55;
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.65;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
     }
-    .bottom-ticker.scroll-active span {
-      display: inline-block;
-      padding-right: 100%;
-      animation: tickerMove 12s linear infinite;
-    }
-    @keyframes tickerMove {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(100%); }
+    .reel-caption-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 5px;
     }
 
     .mode-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .mode-pills button.active { outline: 2px solid var(--gold-light); }
 
-    .page-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px;
+    .mushaf-sheet {
+      background: #fbf8ef;
+      color: #1b1b1b;
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px;
     }
-    .page-info { font-size: 12.5px; color: var(--gold-light); font-weight: 700; text-align: center; }
+    .mushaf-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; font-weight: 700; color: #4a3f1a;
+      border-bottom: 1px solid #d4af37; padding-bottom: 6px; margin-bottom: 10px;
+    }
+    .mushaf-body {
+      font-size: 21px; line-height: 2.15; text-align: justify; direction: rtl;
+      max-height: 460px; overflow-y: auto;
+    }
+    .mushaf-surah-banner {
+      text-align: center; border: 2px solid #2b2b2b; background: #f3ecd8;
+      padding: 6px 10px; margin: 8px 0 12px; font-size: 18px; font-weight: 700;
+    }
+    .mushaf-ayah { cursor: pointer; padding: 1px 2px; border-radius: 6px; transition: background 0.2s; }
+    .mushaf-ayah.playing { background: #efe2b0; outline: 1.5px solid #9e7b18; }
+    .ayah-num-circle {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 24px; height: 24px; padding: 0 5px;
+      border: 1px solid #6b5b26; border-radius: 50%;
+      font-size: 12px; font-weight: 700; margin: 0 3px; color: #3a2f0d;
+    }
+    .mushaf-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; font-weight: 700; color: #4a3f1a;
+      border-top: 1px solid #d4af37; padding-top: 6px; margin-top: 10px;
+    }
 
     .ayah-item {
       background: var(--bg-panel); border: 1px solid rgba(212, 175, 55, 0.25);
       border-radius: 12px; padding: 10px; margin-bottom: 8px;
     }
-    .ayah-item.playing { border-color: var(--gold-light); background: #12613b; }
-    .ayah-num { color: var(--gold-light); font-size: 12px; font-weight: 700; margin-bottom: 4px; }
     .tafsir-box { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.65; }
 
     .status { font-size: 12px; color: var(--gold-light); text-align: center; min-height: 18px; }
@@ -239,49 +258,67 @@
     <section class="panel active" id="panel-reels">
       <div class="grid-2">
         <div>
+          <label>مصدر الصوت</label>
+          <select id="audioSourceSelect" onchange="onAudioSourceChange()">
+            <option value="quran">سورة / آيات من القرآن</option>
+            <option value="ruqyah">جزء من الرقية الشرعية</option>
+            <option value="device">رفع صوت من الهاتف</option>
+          </select>
+        </div>
+        <div id="ruqyahPickWrap" style="display:none;">
+          <label>اختر جزء الرقية</label>
+          <select id="ruqyahSelect"></select>
+        </div>
+        <div id="quranReciterWrap">
           <label>قارئ مصر / التلاوة</label>
           <select id="reciterSelect"></select>
         </div>
+      </div>
+
+      <div id="quranRangeWrap" class="grid-2">
         <div>
           <label>السورة</label>
           <select id="reelSurahSelect"></select>
         </div>
+        <div class="grid-2">
+          <div>
+            <label>البداية</label>
+            <div class="stepper">
+              <button type="button" onclick="stepValue('start', -1)">-</button>
+              <span id="reelStartLabel">1</span>
+              <button type="button" onclick="stepValue('start', 1)">+</button>
+            </div>
+          </div>
+          <div>
+            <label>العدد</label>
+            <div class="stepper">
+              <button type="button" onclick="stepValue('count', -1)">-</button>
+              <span id="reelCountLabel">3</span>
+              <button type="button" onclick="stepValue('count', 1)">+</button>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="grid-2">
-        <div>
-          <label>آية البداية</label>
-          <div class="stepper">
-            <button type="button" onclick="stepValue('start', -1)">-</button>
-            <span id="reelStartLabel">1</span>
-            <button type="button" onclick="stepValue('start', 1)">+</button>
-          </div>
-        </div>
-        <div>
-          <label>عدد الآيات</label>
-          <div class="stepper">
-            <button type="button" onclick="stepValue('count', -1)">-</button>
-            <span id="reelCountLabel">3</span>
-            <button type="button" onclick="stepValue('count', 1)">+</button>
-          </div>
-        </div>
+      <div id="deviceAudioWrap" style="display:none;" class="row-flex">
+        <button type="button" class="small" onclick="triggerMedia('customAudio')">اختيار صوت من الهاتف</button>
+        <span id="customAudioName" style="font-size:12px;color:var(--gold-light);">لم يتم اختيار ملف</span>
       </div>
 
       <div>
-        <label>تعليق قصير / نص الشريط أسفل المنتج</label>
+        <label>تعليق ثابت أسفل الشريط (اختياري)</label>
         <input type="text" id="reelCaption" placeholder="مثال: متابعة محاصيل زراعية — تواصل 01070025886">
       </div>
 
       <div class="row-flex">
         <button type="button" class="small" onclick="triggerMedia('products')">رفع صور منتجات</button>
-        <button type="button" class="small" onclick="triggerMedia('customAudio')">رفع صوت مخصص</button>
         <button type="button" class="small" onclick="clearProducts()">مسح الصور</button>
       </div>
 
       <div class="row-flex">
         <button type="button" class="gold-btn" onclick="prepareReel()">تجهيز الريل</button>
-        <button type="button" onclick="toggleReelAudio()">تشغيل الصوت</button>
-        <button type="button" onclick="exportReelVideo()">تصدير فيديو بصوت (WebM)</button>
+        <button type="button" onclick="toggleReelAudio()">تشغيل / إيقاف</button>
+        <button type="button" onclick="exportReelVideo()">تصدير فيديو (WebM)</button>
         <button type="button" onclick="exportReelPng()">حفظ بطاقة (PNG)</button>
         <button type="button" onclick="shareReel()">مشاركة واتساب / فيس</button>
       </div>
@@ -289,15 +326,16 @@
       <div class="reel-preview" id="reelPreview">
         <img id="reelBgImg" class="bg-product" alt="" style="display:none">
         <div class="reel-overlay"></div>
-        <div class="reel-layer" id="reelHeader" style="color:var(--gold-light);font-size:13px;font-weight:700;">الولاء والانتماء</div>
-        <div class="reel-layer ayah-text" id="reelVerses">اختر السورة واضغط «تجهيز الريل».</div>
-        <div class="reel-layer bottom-ticker scroll-active" id="reelTicker">
-          <span id="reelTickerText">الولاء والانتماء للخدمات والاستشارات الزراعية • 01070025886</span>
+        <div class="reel-layer" id="reelHeader" style="color:var(--gold-light);font-size:13.5px;font-weight:700;">الولاء والانتماء</div>
+        <div class="reel-layer ayah-text" id="reelVerses">اختر مصدر الصوت واضغط «تجهيز الريل».</div>
+        <div class="reel-layer">
+          <div class="subtitle-bar" id="reelSubtitle">نص الآية المسموعة سيظهر هنا أثناء التلاوة.</div>
+          <div class="reel-caption-note" id="reelFooter">الولاء والانتماء • 01070025886</div>
         </div>
       </div>
     </section>
 
-    <!-- 2. قسم المصحف (كتابة + صوت + صفحات) -->
+    <!-- 2. قسم المصحف (صفحات 1-604 + كتابة وصوت) -->
     <section class="panel" id="panel-quran">
       <div class="grid-2">
         <div>
@@ -305,8 +343,12 @@
           <select id="quranReciterSelect"></select>
         </div>
         <div>
-          <label>السورة</label>
-          <select id="quranSurahSelect"></select>
+          <label>رقم الصفحة (1 - 604)</label>
+          <div class="stepper">
+            <button type="button" onclick="changeMushafPage(-1)">-</button>
+            <input type="text" id="mushafPageInput" value="1" style="width:62px;text-align:center;padding:6px;">
+            <button type="button" onclick="changeMushafPage(1)">+</button>
+          </div>
         </div>
       </div>
 
@@ -316,19 +358,26 @@
         <button type="button" id="mode-listen" onclick="setQuranMode('listen')">استماع فقط</button>
       </div>
 
-      <div class="page-bar">
-        <button type="button" class="small" onclick="changeQuranPage(-1)">الصفحة السابقة</button>
-        <div class="page-info" id="quranPageInfo">صفحة 1 / 1</div>
-        <button type="button" class="small" onclick="changeQuranPage(1)">الصفحة التالية</button>
-      </div>
-
       <div class="row-flex">
-        <button type="button" class="gold-btn" onclick="loadQuranSurah(true)">عرض السورة</button>
-        <button type="button" onclick="playSurahSequence()">تشغيل الصفحة</button>
+        <button type="button" class="gold-btn" onclick="loadMushafPage(Number(document.getElementById('mushafPageInput').value || 1))">فتح الصفحة</button>
+        <button type="button" onclick="playMushafPageSequence()">تشغيل الصفحة</button>
         <button type="button" onclick="stopAllAudio()">إيقاف</button>
+        <button type="button" class="small" onclick="saveBookmark()">حفظ علامة</button>
       </div>
 
-      <div id="quranList"></div>
+      <div class="mushaf-sheet">
+        <div class="mushaf-meta">
+          <span id="mushafSurahName">الفاتحة</span>
+          <span id="mushafHizb">الحزب 1</span>
+          <span id="mushafJuz">الجزء 1</span>
+        </div>
+        <div class="mushaf-body" id="quranList"></div>
+        <div class="mushaf-footer">
+          <span id="mushafBookmarkLabel">ختمة 1</span>
+          <span id="mushafPageFooter">1</span>
+          <span>مصحف الولاء</span>
+        </div>
+      </div>
     </section>
 
     <!-- 3. قسم التفسير الكامل -->
@@ -362,7 +411,7 @@
   </main>
 
   <input type="file" id="mediaInput" class="hidden-input" accept="image/*,audio/*" multiple>
-  <audio id="player" preload="none" crossorigin="anonymous"></audio>
+  <audio id="player" preload="none"></audio>
 
   <script>
     const EGYPT_RECITERS = [
@@ -383,8 +432,6 @@
       "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ."
     ];
 
-    const QURAN_PER_PAGE = 8;
-
     const state = {
       surahs: [],
       mediaTarget: null,
@@ -392,14 +439,15 @@
       customAudioUrl: "",
       reelStart: 1,
       reelCount: 3,
-      reelAudios: [],
-      reelVerses: "",
+      reelItems: [],
+      reelSubtitles: [],
+      currentSubtitle: "نص الآية المسموعة سيظهر هنا أثناء التلاوة.",
       quranMode: "both",
-      quranPage: Number(localStorage.getItem("alwalaa_quran_page") || 1),
-      quranTextAyahs: [],
-      quranAudioAyahs: [],
-      sequenceUrls: [],
-      sequenceIndex: 0,
+      mushafPage: Number(localStorage.getItem("alwalaa_mushaf_page") || 1),
+      mushafAyahs: [],
+      playQueue: [],
+      playIndex: 0,
+      playContext: "reels",
       lastBlob: null
     };
 
@@ -427,6 +475,25 @@
       document.getElementById("quranReciterSelect").innerHTML = opts;
     }
 
+    function populateRuqyahSelect() {
+      const sel = document.getElementById("ruqyahSelect");
+      sel.innerHTML =
+        `<option value="all">الرقية الشرعية كاملة</option>` +
+        RUQYAH_ITEMS.map((_, i) => `<option value="${i}">مقطع ${i + 1}</option>`).join("");
+    }
+
+    function onAudioSourceChange() {
+      const mode = document.getElementById("audioSourceSelect").value;
+      document.getElementById("ruqyahPickWrap").style.display = mode === "ruqyah" ? "block" : "none";
+      document.getElementById("quranReciterWrap").style.display = mode === "quran" ? "block" : "none";
+      document.getElementById("quranRangeWrap").style.display = mode === "quran" ? "grid" : "none";
+      document.getElementById("deviceAudioWrap").style.display = mode === "device" ? "flex" : "none";
+
+      if (mode === "device") setStatus("اختر ملفاً صوتياً من الهاتف لتشغيله مع الريل.");
+      if (mode === "ruqyah") setStatus("اختر جزء الرقية ثم اضغط «تجهيز الريل».");
+      if (mode === "quran") setStatus("اختر القارئ والسورة ثم اضغط «تجهيز الريل».");
+    }
+
     async function initSurahs() {
       const cached = localStorage.getItem("alwalaa_surahs_v2");
       if (cached) state.surahs = JSON.parse(cached);
@@ -437,7 +504,7 @@
         localStorage.setItem("alwalaa_surahs_v2", JSON.stringify(state.surahs));
       }
       const opts = state.surahs.map(s => `<option value="${s.number}">${s.number}. ${cleanSurahName(s.name)}</option>`).join("");
-      ["reelSurahSelect", "quranSurahSelect", "tafsirSurahSelect"].forEach(id => {
+      ["reelSurahSelect", "tafsirSurahSelect"].forEach(id => {
         document.getElementById(id).innerHTML = opts;
       });
     }
@@ -457,7 +524,8 @@
 
       if (state.mediaTarget === "customAudio") {
         state.customAudioUrl = URL.createObjectURL(files[0]);
-        setStatus("تم إرفاق الصوت المخصص للريل.");
+        document.getElementById("customAudioName").textContent = files[0].name;
+        setStatus("تم اختيار الصوت من الهاتف.");
         return;
       }
 
@@ -517,14 +585,49 @@
       return ayahs;
     }
 
-    function updateTickerText() {
-      const caption = document.getElementById("reelCaption").value.trim();
-      const verseLine = state.reelVerses ? ` • ${state.reelVerses}` : "";
-      const base = caption || "الولاء والانتماء للخدمات والاستشارات الزراعية • 01070025886";
-      document.getElementById("reelTickerText").textContent = `${base}${verseLine}`;
+    function setReelSubtitle(text) {
+      state.currentSubtitle = text || "";
+      document.getElementById("reelSubtitle").textContent = state.currentSubtitle;
     }
 
     async function prepareReel() {
+      const mode = document.getElementById("audioSourceSelect").value;
+      const caption = document.getElementById("reelCaption").value.trim();
+      document.getElementById("reelFooter").textContent = caption || "الولاء والانتماء • 01070025886";
+
+      if (mode === "device") {
+        if (!state.customAudioUrl) return setStatus("ارفع ملف صوت من الهاتف أولاً.");
+        const label = document.getElementById("customAudioName").textContent || "صوت من الهاتف";
+        state.reelItems = [{ numberInSurah: 1, text: label, audio: state.customAudioUrl }];
+        state.reelSubtitles = [caption || label];
+        document.getElementById("reelHeader").textContent = "تلاوة / صوت من الهاتف";
+        document.getElementById("reelVerses").textContent = caption || label;
+        setReelSubtitle(state.reelSubtitles[0]);
+        setStatus("تم تجهيز الريل بالصوت المرفوع من الهاتف.");
+        return;
+      }
+
+      if (mode === "ruqyah") {
+        const pick = document.getElementById("ruqyahSelect").value;
+        const chosen = pick === "all" ? RUQYAH_ITEMS : [RUQYAH_ITEMS[Number(pick) || 0]];
+        state.reelItems = chosen.map((t, i) => ({
+          numberInSurah: i + 1,
+          text: t,
+          audio: state.customAudioUrl || ""
+        }));
+        state.reelSubtitles = chosen.slice();
+        document.getElementById("reelHeader").textContent =
+          pick === "all" ? "الرقية الشرعية كاملة" : `الرقية الشرعية — مقطع ${Number(pick) + 1}`;
+        document.getElementById("reelVerses").textContent = chosen.join(" ");
+        setReelSubtitle(chosen[0] || "");
+        setStatus(
+          state.customAudioUrl
+            ? "تم تجهيز الرقية مع الصوت المرفوع."
+            : "تم تجهيز نص الرقية (يمكنك اختيار صوت من الهاتف للتشغيل)."
+        );
+        return;
+      }
+
       const surah = Number(document.getElementById("reelSurahSelect").value || 1);
       const reciter = document.getElementById("reciterSelect").value;
       const start = state.reelStart;
@@ -538,49 +641,84 @@
       const sliceText = textAyahs.slice(start - 1, start - 1 + count);
       const sliceAudio = audioAyahs.slice(start - 1, start - 1 + count);
 
-      state.reelVerses = sliceText.map(a => `${a.text} ﴿${a.numberInSurah}﴾`).join(" ");
-      state.reelAudios = sliceAudio.map(a => a.audio).filter(Boolean);
+      state.reelItems = sliceText.map((a, idx) => ({
+        numberInSurah: a.numberInSurah,
+        text: a.text,
+        audio: sliceAudio[idx] ? sliceAudio[idx].audio : ""
+      }));
+      state.reelSubtitles = state.reelItems.map(item => `${item.text} ﴿${item.numberInSurah}﴾`);
 
       const surahObj = state.surahs.find(s => s.number === surah);
       const sName = cleanSurahName(surahObj ? surahObj.name : surah);
       const endAyah = start + Math.max(0, sliceText.length - 1);
 
       document.getElementById("reelHeader").textContent = `سورة ${sName} (${start} - ${endAyah})`;
-      document.getElementById("reelVerses").textContent = state.reelVerses || "لا توجد آيات في هذا النطاق.";
-      updateTickerText();
+      document.getElementById("reelVerses").textContent = state.reelSubtitles.join(" ") || "لا توجد آيات في هذا النطاق.";
+      setReelSubtitle(state.reelSubtitles[0] || "الريل جاهز.");
       setStatus("الريل جاهز للمعاينة والتصدير.");
     }
 
     function stopAllAudio() {
       const p = document.getElementById("player");
       p.pause();
-      state.sequenceUrls = [];
-      state.sequenceIndex = 0;
+      p.onended = null;
+      state.playQueue = [];
+      state.playIndex = 0;
+      document.querySelectorAll(".mushaf-ayah").forEach(el => el.classList.remove("playing"));
     }
 
     function toggleReelAudio() {
       const p = document.getElementById("player");
-      if (!p.paused) { p.pause(); return; }
-      const urls = state.customAudioUrl ? [state.customAudioUrl] : state.reelAudios;
-      if (!urls.length) return setStatus("جهّز الريل أولاً.");
-      state.sequenceUrls = urls;
-      state.sequenceIndex = 0;
-      playNextInSequence();
+      if (!p.paused) {
+        p.pause();
+        setStatus("تم إيقاف الصوت مؤقتاً.");
+        return;
+      }
+      if (!state.reelItems.length) return setStatus("جهّز الريل أولاً.");
+      startQueue(state.reelItems, "reels", 0);
     }
 
-    function playNextInSequence() {
+    function startQueue(items, context, startIndex = 0) {
+      const queue = items.filter(it => it && it.audio);
+      if (!queue.length) return setStatus("لا يوجد صوت متاح للتشغيل لهذا الاختيار.");
+      state.playQueue = queue;
+      state.playContext = context;
+      state.playIndex = Math.min(startIndex, queue.length - 1);
+      playQueueStep();
+    }
+
+    function playQueueStep() {
       const p = document.getElementById("player");
-      if (state.sequenceIndex >= state.sequenceUrls.length) return;
-      document.querySelectorAll(".ayah-item").forEach((el, i) => el.classList.toggle("playing", i === state.sequenceIndex));
-      p.src = state.sequenceUrls[state.sequenceIndex];
-      p.play().catch(() => {});
+      if (state.playIndex >= state.playQueue.length) {
+        document.querySelectorAll(".mushaf-ayah").forEach(el => el.classList.remove("playing"));
+        setStatus("انتهت التلاوة.");
+        return;
+      }
+
+      const current = state.playQueue[state.playIndex];
+      const subtitleText = `${current.text} ﴿${current.numberInSurah}﴾`;
+
+      if (state.playContext === "reels") {
+        setReelSubtitle(subtitleText);
+      } else if (state.playContext === "mushaf") {
+        document.querySelectorAll(".mushaf-ayah").forEach((el, idx) => {
+          const active = idx === state.playIndex;
+          el.classList.toggle("playing", active);
+          if (active) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      }
+
+      p.src = current.audio;
+      p.play().catch((err) => {
+        setStatus("تعذر تشغيل الصوت: " + (err && err.message ? err.message : ""));
+      });
       p.onended = () => {
-        state.sequenceIndex += 1;
-        playNextInSequence();
+        state.playIndex += 1;
+        playQueueStep();
       };
     }
 
-    function drawReelCanvas(ctx, imgBg, tickOffset = 0) {
+    function drawReelCanvas(ctx, imgBg, subtitleText) {
       const grad = ctx.createLinearGradient(0, 0, 0, 1920);
       grad.addColorStop(0, "#073b22");
       grad.addColorStop(1, "#031a0f");
@@ -594,7 +732,7 @@
         ctx.restore();
       }
 
-      ctx.fillStyle = "rgba(3, 26, 15, 0.55)";
+      ctx.fillStyle = "rgba(3, 26, 15, 0.58)";
       ctx.fillRect(0, 0, 1080, 1920);
 
       ctx.strokeStyle = "#d4af37";
@@ -607,35 +745,40 @@
       ctx.fillText(document.getElementById("reelHeader").textContent, 540, 165);
 
       ctx.fillStyle = "#fffbe6";
-      ctx.font = "44px Tahoma, Arial";
+      ctx.font = "42px Tahoma, Arial";
       const words = (document.getElementById("reelVerses").textContent || "").split(" ");
-      let line = "", y = 430;
+      let line = "", y = 410;
       for (const w of words) {
         const test = line ? `${line} ${w}` : w;
         if (ctx.measureText(test).width > 900) {
           ctx.fillText(line, 540, y);
-          line = w; y += 78;
+          line = w; y += 76;
         } else line = test;
       }
       if (line) ctx.fillText(line, 540, y);
 
-      // شريط نص الصوت أسفل المنتج
-      ctx.fillStyle = "rgba(4, 36, 21, 0.92)";
-      ctx.fillRect(66, 1660, 948, 145);
+      ctx.fillStyle = "rgba(4, 24, 15, 0.94)";
+      ctx.fillRect(66, 1590, 948, 175);
       ctx.strokeStyle = "#d4af37";
-      ctx.lineWidth = 4;
-      ctx.strokeRect(66, 1660, 948, 145);
+      ctx.lineWidth = 5;
+      ctx.strokeRect(66, 1590, 948, 175);
 
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(78, 1670, 924, 125);
-      ctx.clip();
       ctx.fillStyle = "#fff0a8";
-      ctx.font = "bold 36px Tahoma, Arial";
-      ctx.textAlign = "right";
-      const tickerText = document.getElementById("reelTickerText").textContent || "";
-      ctx.fillText(tickerText, 990 - tickOffset, 1746);
-      ctx.restore();
+      ctx.font = "bold 38px Tahoma, Arial";
+      const subWords = (subtitleText || "").split(" ");
+      let sLine = "", sy = 1662;
+      for (const w of subWords) {
+        const test = sLine ? `${sLine} ${w}` : w;
+        if (ctx.measureText(test).width > 890) {
+          ctx.fillText(sLine, 540, sy);
+          sLine = w; sy += 58;
+        } else sLine = test;
+      }
+      if (sLine) ctx.fillText(sLine, 540, sy);
+
+      ctx.fillStyle = "#d4af37";
+      ctx.font = "30px Tahoma, Arial";
+      ctx.fillText(document.getElementById("reelFooter").textContent, 540, 1825);
     }
 
     async function exportReelPng() {
@@ -648,7 +791,7 @@
         imgBg.src = state.productImages[0];
         await new Promise(r => (imgBg.onload = r));
       }
-      drawReelCanvas(ctx, imgBg, 0);
+      drawReelCanvas(ctx, imgBg, state.currentSubtitle);
       canvas.toBlob(blob => {
         state.lastBlob = blob;
         const a = document.createElement("a");
@@ -661,7 +804,8 @@
 
     async function exportReelVideo() {
       if (!window.MediaRecorder) return setStatus("المتصفح لا يدعم تصدير الفيديو المباشر.");
-      const urls = state.customAudioUrl ? [state.customAudioUrl] : state.reelAudios;
+      if (!state.reelItems.length) await prepareReel();
+
       const canvas = document.createElement("canvas");
       canvas.width = 1080; canvas.height = 1920;
       const ctx = canvas.getContext("2d");
@@ -680,19 +824,18 @@
       let audioAttached = false;
       const audioEl = document.getElementById("player");
 
-      if (urls.length) {
+      if (state.customAudioUrl) {
         try {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          audioCtx = new AudioContextClass();
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioCtx();
           const dest = audioCtx.createMediaStreamDestination();
-          const source = audioCtx.createMediaElementSource(audioEl);
-          source.connect(dest);
-          source.connect(audioCtx.destination);
+          const src = audioCtx.createMediaElementSource(audioEl);
+          src.connect(dest);
+          src.connect(audioCtx.destination);
           dest.stream.getAudioTracks().forEach(t => tracks.push(t));
           audioAttached = true;
-          state.sequenceUrls = urls;
-          state.sequenceIndex = 0;
-          playNextInSequence();
+          audioEl.src = state.customAudioUrl;
+          audioEl.play().catch(() => {});
         } catch (_) {
           audioAttached = false;
         }
@@ -706,16 +849,23 @@
       const chunks = [];
       recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
 
-      let rafId = 0;
+      const subs = state.reelSubtitles.length ? state.reelSubtitles : [state.currentSubtitle];
+      const totalMs = Math.max(6000, subs.length * 3500);
       const startTime = performance.now();
+      let rafId = 0;
+
       const renderLoop = (now) => {
-        const elapsed = (now - startTime) / 1000;
-        drawReelCanvas(ctx, imgBg, elapsed * 140);
+        const elapsed = now - startTime;
+        const idx = Math.min(subs.length - 1, Math.floor((elapsed / totalMs) * subs.length));
+        const activeSub = subs[idx] || "";
+        setReelSubtitle(activeSub);
+        drawReelCanvas(ctx, imgBg, activeSub);
         if (recorder.state === "recording") rafId = requestAnimationFrame(renderLoop);
       };
 
       recorder.onstop = () => {
         cancelAnimationFrame(rafId);
+        stopAllAudio();
         if (audioCtx) audioCtx.close().catch(() => {});
         const blob = new Blob(chunks, { type: "video/webm" });
         state.lastBlob = blob;
@@ -723,19 +873,19 @@
         a.href = URL.createObjectURL(blob);
         a.download = "alwalaa-reel-9x16.webm";
         a.click();
-        setStatus(audioAttached ? "تم تصدير الفيديو بالصوت." : "تم تصدير الفيديو (تعذر دمج الصوت الخارجي في هذا المتصفح).");
+        setStatus(audioAttached ? "تم تصدير الفيديو بالصوت المرفوع." : "تم تصدير الفيديو (لصوت القارئ ارفع ملف صوت أو ادمجه في المونتاج).");
       };
 
       recorder.start();
       rafId = requestAnimationFrame(renderLoop);
-      setStatus("جاري تسجيل الفيديو (8 ثوانٍ)...");
+      setStatus(`جاري تسجيل الفيديو (${Math.round(totalMs / 1000)} ثوانٍ)...`);
       setTimeout(() => {
         if (recorder.state === "recording") recorder.stop();
-      }, 8000);
+      }, totalMs);
     }
 
     async function shareReel() {
-      const text = `${document.getElementById("reelHeader").textContent}\n${document.getElementById("reelVerses").textContent}\n${document.getElementById("reelTickerText").textContent}`;
+      const text = `${document.getElementById("reelHeader").textContent}\n${document.getElementById("reelVerses").textContent}\n${document.getElementById("reelFooter").textContent}`;
       if (navigator.share) {
         try {
           const data = { title: "الولاء للقرآن", text };
@@ -754,56 +904,95 @@
     function setQuranMode(mode) {
       state.quranMode = mode;
       ["both", "read", "listen"].forEach(m => document.getElementById(`mode-${m}`).classList.toggle("active", m === mode));
-      renderQuranPage();
+      renderMushafSheet();
     }
 
-    function changeQuranPage(delta) {
-      const totalPages = Math.max(1, Math.ceil(state.quranTextAyahs.length / QURAN_PER_PAGE));
-      state.quranPage = Math.min(totalPages, Math.max(1, state.quranPage + delta));
-      localStorage.setItem("alwalaa_quran_page", String(state.quranPage));
-      renderQuranPage();
+    function changeMushafPage(delta) {
+      const next = Math.min(604, Math.max(1, (state.mushafPage || 1) + delta));
+      loadMushafPage(next);
     }
 
-    function renderQuranPage() {
-      const totalPages = Math.max(1, Math.ceil(state.quranTextAyahs.length / QURAN_PER_PAGE));
-      if (state.quranPage > totalPages) state.quranPage = 1;
-      document.getElementById("quranPageInfo").textContent = `صفحة ${state.quranPage} / ${totalPages}`;
-
-      const startIdx = (state.quranPage - 1) * QURAN_PER_PAGE;
-      const pageText = state.quranTextAyahs.slice(startIdx, startIdx + QURAN_PER_PAGE);
-      const pageAudio = state.quranAudioAyahs.slice(startIdx, startIdx + QURAN_PER_PAGE);
-      state.sequenceUrls = pageAudio.map(a => a.audio).filter(Boolean);
-
-      document.getElementById("quranList").innerHTML = pageText.map((a, i) => `
-        <div class="ayah-item" id="quran-ayah-${i}">
-          <div class="ayah-num">آية ${a.numberInSurah}</div>
-          ${state.quranMode !== "listen" ? `<div class="ayah-text" style="font-size:17px">${a.text}</div>` : ""}
-          ${state.quranMode !== "read" ? `<button type="button" class="small" style="margin-top:6px" onclick="playSingleAyah(${i})">تشغيل الآية</button>` : ""}
-        </div>
-      `).join("");
+    function saveBookmark() {
+      localStorage.setItem("alwalaa_mushaf_page", String(state.mushafPage));
+      document.getElementById("mushafBookmarkLabel").textContent = `علامة: ص ${state.mushafPage}`;
+      setStatus(`تم حفظ العلامة عند الصفحة ${state.mushafPage}.`);
     }
 
-    async function loadQuranSurah(resetPage = false) {
-      if (resetPage) state.quranPage = 1;
-      const surah = Number(document.getElementById("quranSurahSelect").value || 1);
-      const reciter = document.getElementById("quranReciterSelect").value;
-      const [textAyahs, audioAyahs] = await Promise.all([
-        fetchSurahEdition(surah, "quran-uthmani"),
-        fetchSurahEdition(surah, reciter)
+    function renderMushafSheet() {
+      const ayahs = state.mushafAyahs || [];
+      const container = document.getElementById("quranList");
+      if (!ayahs.length) return;
+
+      document.getElementById("mushafSurahName").textContent = ayahs[0].surahName || "القرآن";
+      document.getElementById("mushafJuz").textContent = `الجزء ${ayahs[0].juz || 1}`;
+      document.getElementById("mushafHizb").textContent = `الحزب ${ayahs[0].hizb || 1}`;
+      document.getElementById("mushafPageFooter").textContent = String(state.mushafPage);
+
+      if (state.quranMode === "listen") {
+        container.innerHTML = ayahs.map((a, i) =>
+          `<button type="button" class="small" style="margin:4px" onclick="playMushafAyah(${i})">آية ${a.numberInSurah}</button>`
+        ).join("");
+        return;
+      }
+
+      let html = "";
+      let lastSurah = "";
+      ayahs.forEach((a, i) => {
+        if (a.surahName && a.surahName !== lastSurah && a.numberInSurah === 1) {
+          lastSurah = a.surahName;
+          html += `<div class="mushaf-surah-banner">سُورَةُ ${a.surahName}</div>`;
+        }
+        const clickAttr = state.quranMode === "both" ? `onclick="playMushafAyah(${i})"` : "";
+        html += `<span class="mushaf-ayah" id="mushaf-ayah-${i}" ${clickAttr}>${a.text} <span class="ayah-num-circle">${a.numberInSurah}</span> </span>`;
+      });
+      container.innerHTML = html;
+    }
+
+    async function loadMushafPage(page = 1) {
+      page = Math.min(604, Math.max(1, Number(page) || 1));
+      state.mushafPage = page;
+      document.getElementById("mushafPageInput").value = page;
+      localStorage.setItem("alwalaa_mushaf_page", String(page));
+
+      const reciter = document.getElementById("quranReciterSelect").value || "ar.husary";
+      const cacheKey = `alwalaa_page_v2_${page}_${reciter}`;
+      const cached = localStorage.getItem(cacheKey);
+
+      if (cached) {
+        state.mushafAyahs = JSON.parse(cached);
+        renderMushafSheet();
+        setStatus(`صفحة ${page}.`);
+        return;
+      }
+
+      setStatus(`جاري تحميل صفحة ${page}...`);
+      const [txtRes, audRes] = await Promise.all([
+        fetch(`https://api.alquran.cloud/v1/page/${page}/quran-uthmani`),
+        fetch(`https://api.alquran.cloud/v1/page/${page}/${reciter}`)
       ]);
-      state.quranTextAyahs = textAyahs;
-      state.quranAudioAyahs = audioAyahs;
-      renderQuranPage();
+      const [txtJson, audJson] = await Promise.all([txtRes.json(), audRes.json()]);
+      const tList = (txtJson.data && txtJson.data.ayahs) || [];
+      const aList = (audJson.data && audJson.data.ayahs) || [];
+
+      state.mushafAyahs = tList.map((a, idx) => ({
+        numberInSurah: a.numberInSurah,
+        text: a.text,
+        surahName: cleanSurahName(a.surah && a.surah.name),
+        juz: a.juz,
+        hizb: Math.max(1, Math.ceil((a.hizbQuarter || 1) / 4)),
+        audio: aList[idx] ? aList[idx].audio : ""
+      }));
+      localStorage.setItem(cacheKey, JSON.stringify(state.mushafAyahs));
+      renderMushafSheet();
+      setStatus(`تم عرض صفحة ${page}.`);
     }
 
-    function playSingleAyah(index) {
-      state.sequenceIndex = index;
-      playNextInSequence();
+    function playMushafAyah(index) {
+      startQueue(state.mushafAyahs, "mushaf", index);
     }
 
-    function playSurahSequence() {
-      state.sequenceIndex = 0;
-      playNextInSequence();
+    function playMushafPageSequence() {
+      startQueue(state.mushafAyahs, "mushaf", 0);
     }
 
     async function loadTafsirSurah() {
@@ -816,7 +1005,7 @@
 
       document.getElementById("tafsirList").innerHTML = textAyahs.map((a, i) => `
         <div class="ayah-item">
-          <div class="ayah-num">آية ${a.numberInSurah}</div>
+          <div style="color:var(--gold-light);font-size:12px;font-weight:700;">آية ${a.numberInSurah}</div>
           <div class="ayah-text" style="font-size:16px">${a.text}</div>
           <div class="tafsir-box">${tafsirAyahs[i] ? tafsirAyahs[i].text : ""}</div>
         </div>
@@ -826,7 +1015,7 @@
     function renderRuqyah() {
       document.getElementById("ruqyahList").innerHTML = RUQYAH_ITEMS.map((t, i) => `
         <div class="ayah-item">
-          <div class="ayah-num">مقطع ${i + 1}</div>
+          <div style="color:var(--gold-light);font-size:12px;font-weight:700;">مقطع ${i + 1}</div>
           <div class="ayah-text" style="font-size:16.5px">${t}</div>
         </div>
       `).join("");
@@ -834,23 +1023,24 @@
 
     function sendRuqyahToReel() {
       switchTab("reels");
-      document.getElementById("reelHeader").textContent = "الرقية الشرعية";
-      state.reelVerses = RUQYAH_ITEMS.join(" ");
-      document.getElementById("reelVerses").textContent = state.reelVerses;
-      updateTickerText();
-      setStatus("تم نقل الرقية الشرعية إلى شاشة الريلز.");
+      document.getElementById("audioSourceSelect").value = "ruqyah";
+      onAudioSourceChange();
+      document.getElementById("ruqyahSelect").value = "all";
+      prepareReel();
     }
 
-    document.getElementById("reelCaption").addEventListener("input", updateTickerText);
+    document.getElementById("quranReciterSelect").addEventListener("change", () => loadMushafPage(state.mushafPage));
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
     }
 
     populateReciters();
+    populateRuqyahSelect();
+    onAudioSourceChange();
     applyMedia();
     renderRuqyah();
-    initSurahs().then(() => loadQuranSurah(false));
+    initSurahs().then(() => loadMushafPage(state.mushafPage));
   </script>
 </body>
 </html>
