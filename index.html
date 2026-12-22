@@ -8,6 +8,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./logo.png" type="image/png">
   <link rel="apple-touch-icon" href="./logo.png">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     :root {
       --bg-dark: #031c12;
@@ -433,10 +434,10 @@
 
       <div class="grid-2">
         <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;">
-          <input type="checkbox" id="includeIntroCard"> شريحة افتتاحية بالهوية (2ث)
+          <input type="checkbox" id="includeIntroCard" checked> شريحة افتتاحية (2ث)
         </label>
         <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;">
-          <input type="checkbox" id="includeOutroCard"> شريحة ختامية بالتواصل (2ث)
+          <input type="checkbox" id="includeOutroCard" checked> شريحة ختامية بـ QR (3ث)
         </label>
       </div>
 
@@ -460,7 +461,7 @@
 
       <div class="btn-grid-2">
         <button type="button" class="pill-btn" onclick="shareReel()">مشاركة فيديو</button>
-        <button type="button" onclick="shareReelTextOnly()">مشاركة نص</button>
+        <button type="button" class="pill-btn" onclick="shareReelTextOnly()">مشاركة نص</button>
       </div>
 
       <div class="reel-preview" id="reelPreview">
@@ -590,6 +591,8 @@
 
   <script>
     const AUDIO_PROXY_BASE = "";
+    const STORE_URL = "https://quicksale.site/store/315/views/categories.php";
+    let cachedQrImage = null;
 
     const EGYPT_RECITERS = [
       { id: "ar.husary", everyayah: "Husary_128kbps", name: "محمود خليل الحصري" },
@@ -621,6 +624,40 @@
     const setStatus = (m) => (document.getElementById("statusMsg").textContent = m);
     const cleanSurahName = (name) => String(name || "").replace(/^سُورَةُ\s*/u, "").trim();
     const getReciterMeta = (id) => EGYPT_RECITERS.find(r => r.id === id) || EGYPT_RECITERS[0];
+
+    async function getStoreQrImage() {
+      if (cachedQrImage) return cachedQrImage;
+      if (!window.QRCode) return null;
+
+      return new Promise((resolve) => {
+        const temp = document.createElement("div");
+        temp.style.position = "fixed";
+        temp.style.left = "-9999px";
+        document.body.appendChild(temp);
+
+        new QRCode(temp, {
+          text: STORE_URL,
+          width: 300,
+          height: 300,
+          colorDark: "#000000",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.H
+        });
+
+        setTimeout(() => {
+          const canvas = temp.querySelector("canvas");
+          const img = temp.querySelector("img");
+          const src = canvas ? canvas.toDataURL("image/png") : (img ? img.src : "");
+          temp.remove();
+
+          if (!src) return resolve(null);
+          const out = new Image();
+          out.onload = () => { cachedQrImage = out; resolve(out); };
+          out.onerror = () => resolve(null);
+          out.src = src;
+        }, 80);
+      });
+    }
 
     function buildEveryAyahUrl(reciterId, surah, ayah) {
       const meta = getReciterMeta(reciterId);
@@ -971,16 +1008,60 @@
       ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
     }
 
-    function drawCardSlide(ctx, title, subtitle, imgLogo) {
+    function drawCardSlide(ctx, title, subtitle, imgLogo, mode = "intro", qrImg = null) {
+      ctx.save();
+      ctx.direction = "rtl";
       const grad = ctx.createLinearGradient(0, 0, 0, 1920);
-      grad.addColorStop(0, "#0b492b"); grad.addColorStop(1, "#031a0f");
-      ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1920);
-      ctx.strokeStyle = "#e0be52"; ctx.lineWidth = 10; ctx.strokeRect(24, 24, 1032, 1872);
-      if (imgLogo) drawCircleImage(ctx, imgLogo, 540, 620, 210);
-      ctx.fillStyle = "#fff3bd"; ctx.textAlign = "center"; ctx.font = "bold 56px Tahoma, Arial";
-      ctx.fillText(title, 540, 960);
-      ctx.fillStyle = "#e0be52"; ctx.font = "bold 40px Tahoma, Arial";
-      ctx.fillText(subtitle, 540, 1060);
+      grad.addColorStop(0, "#0b492b");
+      grad.addColorStop(1, "#031a0f");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      ctx.strokeStyle = "#e0be52";
+      ctx.lineWidth = 12;
+      ctx.strokeRect(24, 24, 1032, 1872);
+
+      if (imgLogo) drawCircleImage(ctx, imgLogo, 540, 410, 195);
+
+      ctx.fillStyle = "#fff3bd";
+      ctx.textAlign = "center";
+      ctx.font = "bold 76px Tahoma, Arial";
+      ctx.fillText(title, 540, 760);
+
+      ctx.fillStyle = "#e0be52";
+      ctx.font = "bold 50px Tahoma, Arial";
+      ctx.fillText(subtitle, 540, 865);
+
+      if (mode === "outro") {
+        ctx.fillStyle = "rgba(224, 190, 82, 0.16)";
+        ctx.fillRect(85, 955, 910, 130);
+        ctx.strokeStyle = "#e0be52";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(85, 955, 910, 130);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 44px Tahoma, Arial";
+        ctx.fillText("لايك • مشاركة • متابعة الصفحة والمتجر", 540, 1035);
+
+        if (qrImg) {
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(370, 1140, 340, 340);
+          ctx.drawImage(qrImg, 390, 1160, 300, 300);
+
+          ctx.fillStyle = "#e0be52";
+          ctx.font = "bold 36px Tahoma, Arial";
+          ctx.fillText("امسح الكود لزيارة المتجر الإلكتروني", 540, 1545);
+        }
+
+        ctx.fillStyle = "#fff3bd";
+        ctx.font = "bold 56px Tahoma, Arial";
+        ctx.fillText("تواصل: 01070025886", 540, 1665);
+      } else {
+        ctx.fillStyle = "#f7f4e6";
+        ctx.font = "bold 50px Tahoma, Arial";
+        ctx.fillText("01070025886", 540, 1020);
+      }
+      ctx.restore();
     }
 
     function drawReelCanvas(ctx, imgBg, imgLogo, imgSide, subtitleText) {
@@ -1051,8 +1132,11 @@
 
       const canvas = document.createElement("canvas"); canvas.width = 1080; canvas.height = 1920;
       const ctx = canvas.getContext("2d");
-      const [imgBg, imgLogo, imgSide] = await Promise.all([
-        loadImageSafe(state.productImages[0] || ""), loadImageSafe(document.getElementById("reelMiniLogo").src), loadImageSafe(getSideImageSrc())
+      const [imgBg, imgLogo, imgSide, qrImg] = await Promise.all([
+        loadImageSafe(state.productImages[0] || ""),
+        loadImageSafe(document.getElementById("reelMiniLogo").src),
+        loadImageSafe(getSideImageSrc()),
+        getStoreQrImage()
       ]);
 
       const tracks = [...canvas.captureStream(24).getVideoTracks()];
@@ -1064,7 +1148,7 @@
       let audioCtx = null, audioAttached = false;
       const schedule = [];
       const introSec = document.getElementById("includeIntroCard").checked ? 2 : 0;
-      const outroSec = document.getElementById("includeOutroCard").checked ? 2 : 0;
+      const outroSec = document.getElementById("includeOutroCard").checked ? 3 : 0;
 
       if (AudioCtx && sourceItems.length) {
         try {
@@ -1103,22 +1187,30 @@
       }
 
       const desiredSec = getDesiredReelDurationSec();
-      const naturalSec = Math.max(4, schedule[schedule.length - 1].end + outroSec);
-      const totalSec = desiredSec > 0 ? desiredSec : naturalSec;
+      const baseEnd = schedule.length ? schedule[schedule.length - 1].end : (introSec + 4);
+      const totalSec = desiredSec > 0
+        ? Math.max(desiredSec, introSec + outroSec + 2)
+        : Math.max(baseEnd + outroSec, introSec + outroSec + 4);
+      const outroStart = outroSec > 0 ? Math.max(introSec, totalSec - outroSec) : totalSec;
 
       const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp8,opus") ? "video/webm;codecs=vp8,opus" : "video/webm";
       const recorder = new MediaRecorder(new MediaStream(tracks), { mimeType });
       const chunks = [];
       recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
 
-      const startTime = performance.now();
+      const audioStartTime = audioCtx ? (audioCtx.currentTime + 0.05) : 0;
+      const wallStartTime = performance.now();
       let rafId = 0;
+
       const renderLoop = (now) => {
-        const elapsed = (now - startTime) / 1000;
+        const elapsed = audioCtx
+          ? Math.max(0, audioCtx.currentTime - audioStartTime)
+          : (now - wallStartTime) / 1000;
+
         if (introSec > 0 && elapsed < introSec) {
-          drawCardSlide(ctx, "الولاء والانتماء", "للخدمات والاستشارات الزراعية", imgLogo);
-        } else if (outroSec > 0 && elapsed > totalSec - outroSec) {
-          drawCardSlide(ctx, "مهندس وليد الهنداوي", "تواصل: 01070025886", imgLogo);
+          drawCardSlide(ctx, "الولاء والانتماء", "للخدمات والاستشارات الزراعية", imgLogo, "intro", null);
+        } else if (outroSec > 0 && elapsed >= outroStart) {
+          drawCardSlide(ctx, "زرعك في أمان", "مع الولاء والانتماء", imgLogo, "outro", qrImg);
         } else {
           const active = schedule.find(s => elapsed >= s.start && elapsed < s.end) || schedule[schedule.length - 1];
           const activeSub = active ? active.text : state.currentSubtitle;
@@ -1140,7 +1232,7 @@
           v.scrollIntoView({ behavior: "smooth", block: "center" });
         }
         if (options.download) downloadLastVideo();
-        setStatus(audioAttached ? "تم تجهيز الفيديو بالصوت." : "تم تجهيز الفيديو (تحقق من CORS للصوت الخارجي).");
+        setStatus(audioAttached ? "تم تجهيز الفيديو بالصوت وQR الحقيقي." : "تم تجهيز الفيديو (تحقق من CORS للصوت الخارجي).");
       };
 
       recorder.start();
@@ -1162,7 +1254,7 @@
     }
 
     function buildShareMessage() {
-      return `${document.getElementById("reelHeader").textContent}\n${document.getElementById("reelSubtitle").textContent}\nمهندس وليد الهنداوي — مهندس تطوير زراعي\nالولاء والانتماء للخدمات والاستشارات الزراعية • 01070025886`;
+      return `${document.getElementById("reelHeader").textContent}\n${document.getElementById("reelSubtitle").textContent}\nالولاء والانتماء للخدمات والاستشارات الزراعية • 01070025886\nالمتجر الإلكتروني: ${STORE_URL}`;
     }
     function shareReelTextOnly() {
       const text = buildShareMessage();
