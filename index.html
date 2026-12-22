@@ -116,24 +116,36 @@
     .stepper span { font-weight: 700; color: var(--gold-light); min-width: 34px; text-align: center; }
 
     .reel-preview {
-      aspect-ratio: 9 / 16; max-height: 470px; width: 100%; border-radius: 16px;
+      aspect-ratio: 9 / 16; max-height: 500px; width: 100%; border-radius: 16px;
       border: 1.5px solid var(--gold); background: linear-gradient(180deg, #073b22 0%, #031a0f 100%);
-      padding: 14px; display: flex; flex-direction: column; justify-content: space-between;
-      text-align: center; overflow: hidden; position: relative;
+      padding: 12px; display: flex; flex-direction: column; justify-content: space-between;
+      text-align: center; overflow: hidden; position: relative; gap: 8px;
     }
-    .reel-preview img.bg-product {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.45;
+    .reel-header-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      z-index: 2;
     }
-    .reel-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(3,26,15,0.72) 0%, rgba(3,26,15,0.32) 52%, rgba(3,26,15,0.92) 100%);
-      z-index: 1;
+    .reel-mini-logo {
+      width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--gold);
+      object-fit: cover; background: var(--bg-panel); flex-shrink: 0;
     }
-    .reel-layer { position: relative; z-index: 2; }
-    .ayah-text { font-size: 17px; line-height: 1.85; color: #fffbe6; font-weight: 600; }
+    .reel-product-frame {
+      flex: 1;
+      border: 1.5px solid rgba(212, 175, 55, 0.7);
+      border-radius: 12px;
+      background: rgba(4, 24, 15, 0.75);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; position: relative; padding: 8px;
+    }
+    .reel-product-frame img {
+      max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; display: none;
+    }
+    .reel-placeholder {
+      font-size: 15px; line-height: 1.8; color: #fffbe6; padding: 8px;
+    }
 
     .subtitle-bar {
-      background: rgba(4, 24, 15, 0.94);
+      background: rgba(4, 24, 15, 0.96);
       border: 1.5px solid var(--gold);
       border-radius: 12px;
       padding: 9px 11px;
@@ -141,27 +153,18 @@
       font-size: 14px;
       font-weight: 700;
       line-height: 1.65;
-      min-height: 54px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
+      min-height: 58px;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      z-index: 2;
     }
-    .reel-caption-note {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 5px;
-    }
+    .reel-caption-note { font-size: 11.5px; color: var(--muted); margin-top: 4px; z-index: 2; }
 
     .mode-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .mode-pills button.active { outline: 2px solid var(--gold-light); }
 
     .mushaf-sheet {
-      background: #fbf8ef;
-      color: #1b1b1b;
-      border: 2px solid var(--gold);
-      border-radius: 14px;
-      padding: 12px;
+      background: #fbf8ef; color: #1b1b1b; border: 2px solid var(--gold);
+      border-radius: 14px; padding: 12px;
     }
     .mushaf-meta {
       display: flex; justify-content: space-between; align-items: center;
@@ -194,6 +197,8 @@
       background: var(--bg-panel); border: 1px solid rgba(212, 175, 55, 0.25);
       border-radius: 12px; padding: 10px; margin-bottom: 8px;
     }
+    .ayah-item.playing { border-color: var(--gold-light); background: #12613b; }
+    .ayah-text { font-size: 16.5px; line-height: 1.85; color: #fffbe6; font-weight: 600; }
     .tafsir-box { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.65; }
 
     .status { font-size: 12px; color: var(--gold-light); text-align: center; min-height: 18px; }
@@ -324,11 +329,17 @@
       </div>
 
       <div class="reel-preview" id="reelPreview">
-        <img id="reelBgImg" class="bg-product" alt="" style="display:none">
-        <div class="reel-overlay"></div>
-        <div class="reel-layer" id="reelHeader" style="color:var(--gold-light);font-size:13.5px;font-weight:700;">الولاء والانتماء</div>
-        <div class="reel-layer ayah-text" id="reelVerses">اختر مصدر الصوت واضغط «تجهيز الريل».</div>
-        <div class="reel-layer">
+        <div class="reel-header-row">
+          <img id="reelMiniLogo" class="reel-mini-logo" src="./logo.png" alt="شعار">
+          <div id="reelHeader" style="color:var(--gold-light);font-size:13.5px;font-weight:700;flex:1;">الولاء والانتماء</div>
+        </div>
+
+        <div class="reel-product-frame">
+          <img id="reelBgImg" alt="صورة المنتج">
+          <div class="reel-placeholder" id="reelPlaceholder">ارفع صورة منتج لتظهر كاملة داخل البرواز بدون أي كتابة فوقها.</div>
+        </div>
+
+        <div>
           <div class="subtitle-bar" id="reelSubtitle">نص الآية المسموعة سيظهر هنا أثناء التلاوة.</div>
           <div class="reel-caption-note" id="reelFooter">الولاء والانتماء • 01070025886</div>
         </div>
@@ -399,8 +410,18 @@
       <div id="tafsirList"></div>
     </section>
 
-    <!-- 4. قسم الرقية الشرعية -->
+    <!-- 4. قسم الرقية الشرعية (سماع وقراءة) -->
     <section class="panel" id="panel-ruqyah">
+      <div class="grid-2">
+        <div>
+          <label>قارئ الرقية</label>
+          <select id="ruqyahReciterSelect"></select>
+        </div>
+        <div class="row-flex" style="align-items:flex-end;">
+          <button type="button" class="gold-btn" onclick="playAllRuqyah()">تشغيل الرقية كاملة</button>
+          <button type="button" onclick="stopAllAudio()">إيقاف</button>
+        </div>
+      </div>
       <div id="ruqyahList"></div>
       <div class="row-flex">
         <button type="button" class="gold-btn" onclick="sendRuqyahToReel()">إرسال الرقية إلى الريلز</button>
@@ -425,11 +446,12 @@
       { id: "ar.alafasy", name: "مشاري راشد العفاسي (مرجعي)" }
     ];
 
+    // مقاطع الرقية الشرعية مرتبطة بمرجع قرآني للتلاوة الصوتية
     const RUQYAH_ITEMS = [
-      "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿٢﴾",
-      "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ",
-      "قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ ﴿٤﴾",
-      "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ."
+      { title: "الفاتحة", surah: 1, ayah: 1, text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿٢﴾" },
+      { title: "آية الكرسي", surah: 2, ayah: 255, text: "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ" },
+      { title: "الإخلاص", surah: 112, ayah: 1, text: "قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ ﴿٤﴾" },
+      { title: "تعويذة نبوية", surah: 113, ayah: 1, text: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ." }
     ];
 
     const state = {
@@ -445,6 +467,7 @@
       quranMode: "both",
       mushafPage: Number(localStorage.getItem("alwalaa_mushaf_page") || 1),
       mushafAyahs: [],
+      ruqyahAudioItems: [],
       playQueue: [],
       playIndex: 0,
       playContext: "reels",
@@ -473,13 +496,14 @@
       const opts = EGYPT_RECITERS.map(r => `<option value="${r.id}">${r.name}</option>`).join("");
       document.getElementById("reciterSelect").innerHTML = opts;
       document.getElementById("quranReciterSelect").innerHTML = opts;
+      document.getElementById("ruqyahReciterSelect").innerHTML = opts;
     }
 
     function populateRuqyahSelect() {
       const sel = document.getElementById("ruqyahSelect");
       sel.innerHTML =
         `<option value="all">الرقية الشرعية كاملة</option>` +
-        RUQYAH_ITEMS.map((_, i) => `<option value="${i}">مقطع ${i + 1}</option>`).join("");
+        RUQYAH_ITEMS.map((it, i) => `<option value="${i}">${it.title}</option>`).join("");
     }
 
     function onAudioSourceChange() {
@@ -488,10 +512,6 @@
       document.getElementById("quranReciterWrap").style.display = mode === "quran" ? "block" : "none";
       document.getElementById("quranRangeWrap").style.display = mode === "quran" ? "grid" : "none";
       document.getElementById("deviceAudioWrap").style.display = mode === "device" ? "flex" : "none";
-
-      if (mode === "device") setStatus("اختر ملفاً صوتياً من الهاتف لتشغيله مع الريل.");
-      if (mode === "ruqyah") setStatus("اختر جزء الرقية ثم اضغط «تجهيز الريل».");
-      if (mode === "quran") setStatus("اختر القارئ والسورة ثم اضغط «تجهيز الريل».");
     }
 
     async function initSurahs() {
@@ -536,9 +556,10 @@
           r.readAsDataURL(f);
         }))).then(imgs => {
           state.productImages = imgs;
-          const bg = document.getElementById("reelBgImg");
-          bg.src = imgs[0];
-          bg.style.display = "block";
+          const img = document.getElementById("reelBgImg");
+          img.src = imgs[0];
+          img.style.display = "block";
+          document.getElementById("reelPlaceholder").style.display = "none";
           setStatus(`تم تحميل ${imgs.length} صورة منتج.`);
         });
         return;
@@ -553,10 +574,11 @@
     });
 
     function applyMedia() {
-      const logo = localStorage.getItem("alwalaa_logo");
+      const logo = localStorage.getItem("alwalaa_logo") || "./logo.png";
       const hour = localStorage.getItem("alwalaa_hour");
       const jury = localStorage.getItem("alwalaa_jury");
-      document.getElementById("brandLogoImg").src = logo || "./logo.png";
+      document.getElementById("brandLogoImg").src = logo;
+      document.getElementById("reelMiniLogo").src = logo;
       document.getElementById("hourAvatar").innerHTML = hour ? `<img src="${hour}" alt="حور">` : "حور";
       document.getElementById("juryAvatar").innerHTML = jury ? `<img src="${jury}" alt="جوري">` : "جوري";
     }
@@ -568,9 +590,10 @@
 
     function clearProducts() {
       state.productImages = [];
-      const bg = document.getElementById("reelBgImg");
-      bg.src = "";
-      bg.style.display = "none";
+      const img = document.getElementById("reelBgImg");
+      img.src = "";
+      img.style.display = "none";
+      document.getElementById("reelPlaceholder").style.display = "block";
       setStatus("تم مسح صور المنتجات.");
     }
 
@@ -590,6 +613,24 @@
       document.getElementById("reelSubtitle").textContent = state.currentSubtitle;
     }
 
+    async function prepareRuqyahAudio() {
+      const reciter = document.getElementById("ruqyahReciterSelect").value || "ar.husary";
+      const results = await Promise.all(
+        RUQYAH_ITEMS.map(async (item) => {
+          const audioAyahs = await fetchSurahEdition(item.surah, reciter);
+          const match = audioAyahs.find(a => a.numberInSurah === item.ayah) || audioAyahs[0];
+          return {
+            numberInSurah: item.ayah,
+            title: item.title,
+            text: item.text,
+            audio: state.customAudioUrl || (match ? match.audio : "")
+          };
+        })
+      );
+      state.ruqyahAudioItems = results;
+      return results;
+    }
+
     async function prepareReel() {
       const mode = document.getElementById("audioSourceSelect").value;
       const caption = document.getElementById("reelCaption").value.trim();
@@ -601,30 +642,22 @@
         state.reelItems = [{ numberInSurah: 1, text: label, audio: state.customAudioUrl }];
         state.reelSubtitles = [caption || label];
         document.getElementById("reelHeader").textContent = "تلاوة / صوت من الهاتف";
-        document.getElementById("reelVerses").textContent = caption || label;
         setReelSubtitle(state.reelSubtitles[0]);
         setStatus("تم تجهيز الريل بالصوت المرفوع من الهاتف.");
         return;
       }
 
       if (mode === "ruqyah") {
+        setStatus("جاري تجهيز الرقية الشرعية...");
+        const items = await prepareRuqyahAudio();
         const pick = document.getElementById("ruqyahSelect").value;
-        const chosen = pick === "all" ? RUQYAH_ITEMS : [RUQYAH_ITEMS[Number(pick) || 0]];
-        state.reelItems = chosen.map((t, i) => ({
-          numberInSurah: i + 1,
-          text: t,
-          audio: state.customAudioUrl || ""
-        }));
-        state.reelSubtitles = chosen.slice();
+        const chosen = pick === "all" ? items : [items[Number(pick) || 0]];
+        state.reelItems = chosen;
+        state.reelSubtitles = chosen.map(it => it.text);
         document.getElementById("reelHeader").textContent =
-          pick === "all" ? "الرقية الشرعية كاملة" : `الرقية الشرعية — مقطع ${Number(pick) + 1}`;
-        document.getElementById("reelVerses").textContent = chosen.join(" ");
-        setReelSubtitle(chosen[0] || "");
-        setStatus(
-          state.customAudioUrl
-            ? "تم تجهيز الرقية مع الصوت المرفوع."
-            : "تم تجهيز نص الرقية (يمكنك اختيار صوت من الهاتف للتشغيل)."
-        );
+          pick === "all" ? "الرقية الشرعية كاملة" : `الرقية — ${chosen[0].title}`;
+        setReelSubtitle(chosen[0].text);
+        setStatus("تم تجهيز الرقية الشرعية للريل.");
         return;
       }
 
@@ -653,7 +686,6 @@
       const endAyah = start + Math.max(0, sliceText.length - 1);
 
       document.getElementById("reelHeader").textContent = `سورة ${sName} (${start} - ${endAyah})`;
-      document.getElementById("reelVerses").textContent = state.reelSubtitles.join(" ") || "لا توجد آيات في هذا النطاق.";
       setReelSubtitle(state.reelSubtitles[0] || "الريل جاهز.");
       setStatus("الريل جاهز للمعاينة والتصدير.");
     }
@@ -664,7 +696,7 @@
       p.onended = null;
       state.playQueue = [];
       state.playIndex = 0;
-      document.querySelectorAll(".mushaf-ayah").forEach(el => el.classList.remove("playing"));
+      document.querySelectorAll(".mushaf-ayah, .ayah-item").forEach(el => el.classList.remove("playing"));
     }
 
     function toggleReelAudio() {
@@ -690,7 +722,7 @@
     function playQueueStep() {
       const p = document.getElementById("player");
       if (state.playIndex >= state.playQueue.length) {
-        document.querySelectorAll(".mushaf-ayah").forEach(el => el.classList.remove("playing"));
+        document.querySelectorAll(".mushaf-ayah, .ayah-item").forEach(el => el.classList.remove("playing"));
         setStatus("انتهت التلاوة.");
         return;
       }
@@ -702,6 +734,12 @@
         setReelSubtitle(subtitleText);
       } else if (state.playContext === "mushaf") {
         document.querySelectorAll(".mushaf-ayah").forEach((el, idx) => {
+          const active = idx === state.playIndex;
+          el.classList.toggle("playing", active);
+          if (active) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      } else if (state.playContext === "ruqyah") {
+        document.querySelectorAll("#ruqyahList .ayah-item").forEach((el, idx) => {
           const active = idx === state.playIndex;
           el.classList.toggle("playing", active);
           if (active) el.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -718,80 +756,95 @@
       };
     }
 
-    function drawReelCanvas(ctx, imgBg, subtitleText) {
+    function drawImageContain(ctx, img, boxX, boxY, boxW, boxH) {
+      const ratio = Math.min(boxW / img.width, boxH / img.height);
+      const drawW = img.width * ratio;
+      const drawH = img.height * ratio;
+      const drawX = boxX + (boxW - drawW) / 2;
+      const drawY = boxY + (boxH - drawH) / 2;
+      ctx.drawImage(img, drawX, drawY, drawW, drawH);
+    }
+
+    function drawReelCanvas(ctx, imgBg, imgLogo, subtitleText) {
       const grad = ctx.createLinearGradient(0, 0, 0, 1920);
       grad.addColorStop(0, "#073b22");
       grad.addColorStop(1, "#031a0f");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 1080, 1920);
 
-      if (imgBg) {
-        ctx.save();
-        ctx.globalAlpha = 0.45;
-        ctx.drawImage(imgBg, 0, 0, 1080, 1920);
-        ctx.restore();
-      }
-
-      ctx.fillStyle = "rgba(3, 26, 15, 0.58)";
-      ctx.fillRect(0, 0, 1080, 1920);
-
       ctx.strokeStyle = "#d4af37";
       ctx.lineWidth = 10;
       ctx.strokeRect(46, 46, 988, 1828);
 
+      if (imgLogo) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(150, 155, 62, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.drawImage(imgLogo, 88, 93, 124, 124);
+        ctx.restore();
+      }
+
       ctx.fillStyle = "#fff0a8";
       ctx.textAlign = "center";
-      ctx.font = "bold 44px Tahoma, Arial";
-      ctx.fillText(document.getElementById("reelHeader").textContent, 540, 165);
+      ctx.font = "bold 46px Tahoma, Arial";
+      ctx.fillText(document.getElementById("reelHeader").textContent, 590, 170);
 
-      ctx.fillStyle = "#fffbe6";
-      ctx.font = "42px Tahoma, Arial";
-      const words = (document.getElementById("reelVerses").textContent || "").split(" ");
-      let line = "", y = 410;
+      // برواز المنتج الكامل بدون أي كتابة فوقه
+      ctx.fillStyle = "rgba(4, 24, 15, 0.75)";
+      ctx.fillRect(92, 245, 896, 1210);
+      ctx.strokeStyle = "rgba(212, 175, 55, 0.75)";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(92, 245, 896, 1210);
+
+      if (imgBg) {
+        drawImageContain(ctx, imgBg, 112, 265, 856, 1170);
+      }
+
+      // شريط نص الآية أسفل المنتج
+      ctx.fillStyle = "rgba(4, 24, 15, 0.96)";
+      ctx.fillRect(92, 1495, 896, 235);
+      ctx.strokeStyle = "#d4af37";
+      ctx.lineWidth = 5;
+      ctx.strokeRect(92, 1495, 896, 235);
+
+      ctx.fillStyle = "#fff0a8";
+      ctx.font = "bold 40px Tahoma, Arial";
+      const words = (subtitleText || "").split(" ");
+      let line = "", y = 1575;
       for (const w of words) {
         const test = line ? `${line} ${w}` : w;
-        if (ctx.measureText(test).width > 900) {
+        if (ctx.measureText(test).width > 830) {
           ctx.fillText(line, 540, y);
-          line = w; y += 76;
+          line = w; y += 62;
         } else line = test;
       }
       if (line) ctx.fillText(line, 540, y);
-
-      ctx.fillStyle = "rgba(4, 24, 15, 0.94)";
-      ctx.fillRect(66, 1590, 948, 175);
-      ctx.strokeStyle = "#d4af37";
-      ctx.lineWidth = 5;
-      ctx.strokeRect(66, 1590, 948, 175);
-
-      ctx.fillStyle = "#fff0a8";
-      ctx.font = "bold 38px Tahoma, Arial";
-      const subWords = (subtitleText || "").split(" ");
-      let sLine = "", sy = 1662;
-      for (const w of subWords) {
-        const test = sLine ? `${sLine} ${w}` : w;
-        if (ctx.measureText(test).width > 890) {
-          ctx.fillText(sLine, 540, sy);
-          sLine = w; sy += 58;
-        } else sLine = test;
-      }
-      if (sLine) ctx.fillText(sLine, 540, sy);
 
       ctx.fillStyle = "#d4af37";
       ctx.font = "30px Tahoma, Arial";
       ctx.fillText(document.getElementById("reelFooter").textContent, 540, 1825);
     }
 
+    async function loadImageSafe(src) {
+      if (!src) return null;
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
     async function exportReelPng() {
       const canvas = document.createElement("canvas");
       canvas.width = 1080; canvas.height = 1920;
       const ctx = canvas.getContext("2d");
-      let imgBg = null;
-      if (state.productImages[0]) {
-        imgBg = new Image();
-        imgBg.src = state.productImages[0];
-        await new Promise(r => (imgBg.onload = r));
-      }
-      drawReelCanvas(ctx, imgBg, state.currentSubtitle);
+      const [imgBg, imgLogo] = await Promise.all([
+        loadImageSafe(state.productImages[0] || ""),
+        loadImageSafe(document.getElementById("reelMiniLogo").src)
+      ]);
+      drawReelCanvas(ctx, imgBg, imgLogo, state.currentSubtitle);
       canvas.toBlob(blob => {
         state.lastBlob = blob;
         const a = document.createElement("a");
@@ -802,6 +855,19 @@
       }, "image/png");
     }
 
+    async function resolveBlobAudioUrl(url) {
+      if (!url) return "";
+      if (url.startsWith("blob:")) return url;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) return "";
+        const blob = await res.blob();
+        return URL.createObjectURL(blob);
+      } catch (_) {
+        return "";
+      }
+    }
+
     async function exportReelVideo() {
       if (!window.MediaRecorder) return setStatus("المتصفح لا يدعم تصدير الفيديو المباشر.");
       if (!state.reelItems.length) await prepareReel();
@@ -810,12 +876,10 @@
       canvas.width = 1080; canvas.height = 1920;
       const ctx = canvas.getContext("2d");
 
-      let imgBg = null;
-      if (state.productImages[0]) {
-        imgBg = new Image();
-        imgBg.src = state.productImages[0];
-        await new Promise(r => (imgBg.onload = r));
-      }
+      const [imgBg, imgLogo] = await Promise.all([
+        loadImageSafe(state.productImages[0] || ""),
+        loadImageSafe(document.getElementById("reelMiniLogo").src)
+      ]);
 
       const canvasStream = canvas.captureStream(24);
       const tracks = [...canvasStream.getVideoTracks()];
@@ -824,17 +888,21 @@
       let audioAttached = false;
       const audioEl = document.getElementById("player");
 
-      if (state.customAudioUrl) {
+      const firstAudio = state.customAudioUrl || (state.reelItems[0] && state.reelItems[0].audio) || "";
+      const blobAudioUrl = await resolveBlobAudioUrl(firstAudio);
+
+      if (blobAudioUrl) {
         try {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           audioCtx = new AudioCtx();
+          if (audioCtx.state === "suspended") await audioCtx.resume();
           const dest = audioCtx.createMediaStreamDestination();
           const src = audioCtx.createMediaElementSource(audioEl);
           src.connect(dest);
           src.connect(audioCtx.destination);
           dest.stream.getAudioTracks().forEach(t => tracks.push(t));
           audioAttached = true;
-          audioEl.src = state.customAudioUrl;
+          audioEl.src = blobAudioUrl;
           audioEl.play().catch(() => {});
         } catch (_) {
           audioAttached = false;
@@ -859,7 +927,7 @@
         const idx = Math.min(subs.length - 1, Math.floor((elapsed / totalMs) * subs.length));
         const activeSub = subs[idx] || "";
         setReelSubtitle(activeSub);
-        drawReelCanvas(ctx, imgBg, activeSub);
+        drawReelCanvas(ctx, imgBg, imgLogo, activeSub);
         if (recorder.state === "recording") rafId = requestAnimationFrame(renderLoop);
       };
 
@@ -873,7 +941,7 @@
         a.href = URL.createObjectURL(blob);
         a.download = "alwalaa-reel-9x16.webm";
         a.click();
-        setStatus(audioAttached ? "تم تصدير الفيديو بالصوت المرفوع." : "تم تصدير الفيديو (لصوت القارئ ارفع ملف صوت أو ادمجه في المونتاج).");
+        setStatus(audioAttached ? "تم تصدير الفيديو بالصوت." : "تم تصدير الفيديو (قيود CORS منعت التقاط صوت القارئ في التسجيل).");
       };
 
       recorder.start();
@@ -885,7 +953,7 @@
     }
 
     async function shareReel() {
-      const text = `${document.getElementById("reelHeader").textContent}\n${document.getElementById("reelVerses").textContent}\n${document.getElementById("reelFooter").textContent}`;
+      const text = `${document.getElementById("reelHeader").textContent}\n${document.getElementById("reelSubtitle").textContent}\n${document.getElementById("reelFooter").textContent}`;
       if (navigator.share) {
         try {
           const data = { title: "الولاء للقرآن", text };
@@ -1012,13 +1080,27 @@
       `).join("");
     }
 
-    function renderRuqyah() {
-      document.getElementById("ruqyahList").innerHTML = RUQYAH_ITEMS.map((t, i) => `
+    async function renderRuqyah() {
+      const items = await prepareRuqyahAudio();
+      document.getElementById("ruqyahList").innerHTML = items.map((it, i) => `
         <div class="ayah-item">
-          <div style="color:var(--gold-light);font-size:12px;font-weight:700;">مقطع ${i + 1}</div>
-          <div class="ayah-text" style="font-size:16.5px">${t}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span style="color:var(--gold-light);font-size:12.5px;font-weight:700;">${it.title}</span>
+            <button type="button" class="small" onclick="playRuqyahIndex(${i})">استماع</button>
+          </div>
+          <div class="ayah-text">${it.text}</div>
         </div>
       `).join("");
+    }
+
+    async function playRuqyahIndex(i) {
+      const items = state.ruqyahAudioItems.length ? state.ruqyahAudioItems : await prepareRuqyahAudio();
+      startQueue(items, "ruqyah", i);
+    }
+
+    async function playAllRuqyah() {
+      const items = state.ruqyahAudioItems.length ? state.ruqyahAudioItems : await prepareRuqyahAudio();
+      startQueue(items, "ruqyah", 0);
     }
 
     function sendRuqyahToReel() {
@@ -1030,6 +1112,7 @@
     }
 
     document.getElementById("quranReciterSelect").addEventListener("change", () => loadMushafPage(state.mushafPage));
+    document.getElementById("ruqyahReciterSelect").addEventListener("change", renderRuqyah);
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
@@ -1039,8 +1122,10 @@
     populateRuqyahSelect();
     onAudioSourceChange();
     applyMedia();
-    renderRuqyah();
-    initSurahs().then(() => loadMushafPage(state.mushafPage));
+    initSurahs().then(async () => {
+      await renderRuqyah();
+      await loadMushafPage(state.mushafPage);
+    });
   </script>
 </body>
 </html>
