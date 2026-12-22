@@ -122,40 +122,27 @@
       text-align: center; overflow: hidden; position: relative; gap: 8px;
     }
     .reel-header-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      z-index: 2;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; z-index: 2;
     }
     .reel-mini-logo {
       width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--gold);
       object-fit: cover; background: var(--bg-panel); flex-shrink: 0;
     }
     .reel-product-frame {
-      flex: 1;
-      border: 1.5px solid rgba(212, 175, 55, 0.7);
-      border-radius: 12px;
-      background: rgba(4, 24, 15, 0.75);
-      display: flex; align-items: center; justify-content: center;
+      flex: 1; border: 1.5px solid rgba(212, 175, 55, 0.7); border-radius: 12px;
+      background: rgba(4, 24, 15, 0.75); display: flex; align-items: center; justify-content: center;
       overflow: hidden; position: relative; padding: 8px;
     }
     .reel-product-frame img {
       max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; display: none;
     }
-    .reel-placeholder {
-      font-size: 15px; line-height: 1.8; color: #fffbe6; padding: 8px;
-    }
+    .reel-placeholder { font-size: 15px; line-height: 1.8; color: #fffbe6; padding: 8px; }
 
     .subtitle-bar {
-      background: rgba(4, 24, 15, 0.96);
-      border: 1.5px solid var(--gold);
-      border-radius: 12px;
-      padding: 9px 11px;
-      color: var(--gold-light);
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.65;
-      min-height: 58px;
-      display: flex; align-items: center; justify-content: center; text-align: center;
-      z-index: 2;
+      background: rgba(4, 24, 15, 0.96); border: 1.5px solid var(--gold); border-radius: 12px;
+      padding: 9px 11px; color: var(--gold-light); font-size: 14px; font-weight: 700;
+      line-height: 1.65; min-height: 58px; display: flex; align-items: center;
+      justify-content: center; text-align: center; z-index: 2;
     }
     .reel-caption-note { font-size: 11.5px; color: var(--muted); margin-top: 4px; z-index: 2; }
 
@@ -435,18 +422,20 @@
   <audio id="player" preload="none"></audio>
 
   <script>
+    // اختياري: ضع رابط Worker يضيف Access-Control-Allow-Origin: * لتمرير صوت القارئ في التسجيل
+    const AUDIO_PROXY_BASE = "";
+
     const EGYPT_RECITERS = [
-      { id: "ar.husary", name: "محمود خليل الحصري" },
-      { id: "ar.husarymujawwad", name: "محمود خليل الحصري (مجود)" },
-      { id: "ar.minshawi", name: "محمد صديق المنشاوي" },
-      { id: "ar.minshawimujawwad", name: "محمد صديق المنشاوي (مجود)" },
-      { id: "ar.abdulbasitmurattal", name: "عبد الباسط عبد الصمد (مرتل)" },
-      { id: "ar.abdulbasit", name: "عبد الباسط عبد الصمد (مجود)" },
-      { id: "ar.ahmedajamy", name: "أحمد العجمي (مرجعي)" },
-      { id: "ar.alafasy", name: "مشاري راشد العفاسي (مرجعي)" }
+      { id: "ar.husary", everyayah: "Husary_128kbps", name: "محمود خليل الحصري" },
+      { id: "ar.husarymujawwad", everyayah: "Husary_Mujawwad_128kbps", name: "محمود خليل الحصري (مجود)" },
+      { id: "ar.minshawi", everyayah: "Minshawy_Murattal_128kbps", name: "محمد صديق المنشاوي" },
+      { id: "ar.minshawimujawwad", everyayah: "Minshawy_Mujawwad_192kbps", name: "محمد صديق المنشاوي (مجود)" },
+      { id: "ar.abdulbasitmurattal", everyayah: "Abdul_Basit_Murattal_192kbps", name: "عبد الباسط عبد الصمد (مرتل)" },
+      { id: "ar.abdulbasit", everyayah: "Abdul_Basit_Mujawwad_128kbps", name: "عبد الباسط عبد الصمد (مجود)" },
+      { id: "ar.ahmedajamy", everyayah: "Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net", name: "أحمد العجمي (مرجعي)" },
+      { id: "ar.alafasy", everyayah: "Alafasy_128kbps", name: "مشاري راشد العفاسي (مرجعي)" }
     ];
 
-    // مقاطع الرقية الشرعية مرتبطة بمرجع قرآني للتلاوة الصوتية
     const RUQYAH_ITEMS = [
       { title: "الفاتحة", surah: 1, ayah: 1, text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿٢﴾" },
       { title: "آية الكرسي", surah: 2, ayah: 255, text: "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ" },
@@ -476,6 +465,17 @@
 
     const setStatus = (m) => (document.getElementById("statusMsg").textContent = m);
     const cleanSurahName = (name) => String(name || "").replace(/^سُورَةُ\s*/u, "").trim();
+
+    function getReciterMeta(id) {
+      return EGYPT_RECITERS.find(r => r.id === id) || EGYPT_RECITERS[0];
+    }
+
+    function buildEveryAyahUrl(reciterId, surah, ayah) {
+      const meta = getReciterMeta(reciterId);
+      const s = String(surah).padStart(3, "0");
+      const a = String(ayah).padStart(3, "0");
+      return `https://everyayah.com/data/${meta.everyayah}/${s}${a}.mp3`;
+    }
 
     function stepValue(kind, delta) {
       if (kind === "start") {
@@ -619,11 +619,13 @@
         RUQYAH_ITEMS.map(async (item) => {
           const audioAyahs = await fetchSurahEdition(item.surah, reciter);
           const match = audioAyahs.find(a => a.numberInSurah === item.ayah) || audioAyahs[0];
+          const fallback = buildEveryAyahUrl(reciter, item.surah, item.ayah);
           return {
             numberInSurah: item.ayah,
             title: item.title,
             text: item.text,
-            audio: state.customAudioUrl || (match ? match.audio : "")
+            audio: state.customAudioUrl || (match ? match.audio : fallback),
+            fallbackAudio: fallback
           };
         })
       );
@@ -639,7 +641,7 @@
       if (mode === "device") {
         if (!state.customAudioUrl) return setStatus("ارفع ملف صوت من الهاتف أولاً.");
         const label = document.getElementById("customAudioName").textContent || "صوت من الهاتف";
-        state.reelItems = [{ numberInSurah: 1, text: label, audio: state.customAudioUrl }];
+        state.reelItems = [{ numberInSurah: 1, text: label, audio: state.customAudioUrl, fallbackAudio: "" }];
         state.reelSubtitles = [caption || label];
         document.getElementById("reelHeader").textContent = "تلاوة / صوت من الهاتف";
         setReelSubtitle(state.reelSubtitles[0]);
@@ -677,9 +679,10 @@
       state.reelItems = sliceText.map((a, idx) => ({
         numberInSurah: a.numberInSurah,
         text: a.text,
-        audio: sliceAudio[idx] ? sliceAudio[idx].audio : ""
+        audio: sliceAudio[idx] ? sliceAudio[idx].audio : buildEveryAyahUrl(reciter, surah, a.numberInSurah),
+        fallbackAudio: buildEveryAyahUrl(reciter, surah, a.numberInSurah)
       }));
-      state.reelSubtitles = state.reelItems.map(item => `${item.text} ﴿${item.numberInSurah}﴾`);
+      state.reelSubtitles = state.reelItems.map(item => `${item.text} ${item.numberInSurah}`);
 
       const surahObj = state.surahs.find(s => s.number === surah);
       const sName = cleanSurahName(surahObj ? surahObj.name : surah);
@@ -711,7 +714,7 @@
     }
 
     function startQueue(items, context, startIndex = 0) {
-      const queue = items.filter(it => it && it.audio);
+      const queue = items.filter(it => it && (it.audio || it.fallbackAudio));
       if (!queue.length) return setStatus("لا يوجد صوت متاح للتشغيل لهذا الاختيار.");
       state.playQueue = queue;
       state.playContext = context;
@@ -728,7 +731,7 @@
       }
 
       const current = state.playQueue[state.playIndex];
-      const subtitleText = `${current.text} ﴿${current.numberInSurah}﴾`;
+      const subtitleText = `${current.text} ${current.numberInSurah}`;
 
       if (state.playContext === "reels") {
         setReelSubtitle(subtitleText);
@@ -746,9 +749,14 @@
         });
       }
 
-      p.src = current.audio;
-      p.play().catch((err) => {
-        setStatus("تعذر تشغيل الصوت: " + (err && err.message ? err.message : ""));
+      p.src = current.audio || current.fallbackAudio;
+      p.play().catch(() => {
+        if (current.fallbackAudio && p.src !== current.fallbackAudio) {
+          p.src = current.fallbackAudio;
+          p.play().catch(() => setStatus("تعذر تشغيل الصوت."));
+        } else {
+          setStatus("تعذر تشغيل الصوت.");
+        }
       });
       p.onended = () => {
         state.playIndex += 1;
@@ -766,6 +774,9 @@
     }
 
     function drawReelCanvas(ctx, imgBg, imgLogo, subtitleText) {
+      ctx.save();
+      ctx.direction = "rtl";
+
       const grad = ctx.createLinearGradient(0, 0, 0, 1920);
       grad.addColorStop(0, "#073b22");
       grad.addColorStop(1, "#031a0f");
@@ -790,7 +801,6 @@
       ctx.font = "bold 46px Tahoma, Arial";
       ctx.fillText(document.getElementById("reelHeader").textContent, 590, 170);
 
-      // برواز المنتج الكامل بدون أي كتابة فوقه
       ctx.fillStyle = "rgba(4, 24, 15, 0.75)";
       ctx.fillRect(92, 245, 896, 1210);
       ctx.strokeStyle = "rgba(212, 175, 55, 0.75)";
@@ -801,7 +811,6 @@
         drawImageContain(ctx, imgBg, 112, 265, 856, 1170);
       }
 
-      // شريط نص الآية أسفل المنتج
       ctx.fillStyle = "rgba(4, 24, 15, 0.96)";
       ctx.fillRect(92, 1495, 896, 235);
       ctx.strokeStyle = "#d4af37";
@@ -809,21 +818,26 @@
       ctx.strokeRect(92, 1495, 896, 235);
 
       ctx.fillStyle = "#fff0a8";
-      ctx.font = "bold 40px Tahoma, Arial";
+      ctx.font = "bold 38px Tahoma, Arial";
       const words = (subtitleText || "").split(" ");
-      let line = "", y = 1575;
+      let line = "", y = 1572;
       for (const w of words) {
         const test = line ? `${line} ${w}` : w;
-        if (ctx.measureText(test).width > 830) {
+        if (ctx.measureText(test).width > 820) {
           ctx.fillText(line, 540, y);
-          line = w; y += 62;
-        } else line = test;
+          line = w;
+          y += 58;
+        } else {
+          line = test;
+        }
       }
       if (line) ctx.fillText(line, 540, y);
 
       ctx.fillStyle = "#d4af37";
       ctx.font = "30px Tahoma, Arial";
       ctx.fillText(document.getElementById("reelFooter").textContent, 540, 1825);
+
+      ctx.restore();
     }
 
     async function loadImageSafe(src) {
@@ -834,6 +848,34 @@
         img.onerror = () => resolve(null);
         img.src = src;
       });
+    }
+
+    async function fetchAudioArrayBuffer(url) {
+      const targets = [url];
+      if (AUDIO_PROXY_BASE && url) {
+        targets.push(`${AUDIO_PROXY_BASE}${encodeURIComponent(url)}`);
+      }
+      for (const target of targets) {
+        if (!target) continue;
+        try {
+          const res = await fetch(target, { mode: "cors" });
+          if (res.ok) return await res.arrayBuffer();
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    async function loadAudioBufferSafe(url, audioCtx, fallbackUrl = "") {
+      if (!audioCtx) return null;
+      const candidates = [url, fallbackUrl].filter(Boolean);
+      for (const candidate of candidates) {
+        const arr = await fetchAudioArrayBuffer(candidate);
+        if (!arr) continue;
+        try {
+          return await audioCtx.decodeAudioData(arr.slice(0));
+        } catch (_) {}
+      }
+      return null;
     }
 
     async function exportReelPng() {
@@ -855,19 +897,6 @@
       }, "image/png");
     }
 
-    async function resolveBlobAudioUrl(url) {
-      if (!url) return "";
-      if (url.startsWith("blob:")) return url;
-      try {
-        const res = await fetch(url);
-        if (!res.ok) return "";
-        const blob = await res.blob();
-        return URL.createObjectURL(blob);
-      } catch (_) {
-        return "";
-      }
-    }
-
     async function exportReelVideo() {
       if (!window.MediaRecorder) return setStatus("المتصفح لا يدعم تصدير الفيديو المباشر.");
       if (!state.reelItems.length) await prepareReel();
@@ -884,48 +913,75 @@
       const canvasStream = canvas.captureStream(24);
       const tracks = [...canvasStream.getVideoTracks()];
 
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
       let audioCtx = null;
       let audioAttached = false;
-      const audioEl = document.getElementById("player");
+      const schedule = [];
 
-      const firstAudio = state.customAudioUrl || (state.reelItems[0] && state.reelItems[0].audio) || "";
-      const blobAudioUrl = await resolveBlobAudioUrl(firstAudio);
+      const sourceItems = state.customAudioUrl
+        ? [{ audio: state.customAudioUrl, fallbackAudio: "" }]
+        : state.reelItems;
 
-      if (blobAudioUrl) {
+      if (AudioCtx && sourceItems.length) {
         try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
           audioCtx = new AudioCtx();
           if (audioCtx.state === "suspended") await audioCtx.resume();
           const dest = audioCtx.createMediaStreamDestination();
-          const src = audioCtx.createMediaElementSource(audioEl);
-          src.connect(dest);
-          src.connect(audioCtx.destination);
-          dest.stream.getAudioTracks().forEach(t => tracks.push(t));
-          audioAttached = true;
-          audioEl.src = blobAudioUrl;
-          audioEl.play().catch(() => {});
+
+          let cursor = 0;
+          for (let i = 0; i < sourceItems.length; i++) {
+            const it = sourceItems[i];
+            const buf = await loadAudioBufferSafe(it.audio, audioCtx, it.fallbackAudio);
+            const sub = state.reelSubtitles[i] || state.currentSubtitle;
+            if (buf) {
+              const src = audioCtx.createBufferSource();
+              src.buffer = buf;
+              src.connect(dest);
+              src.connect(audioCtx.destination);
+              src.start(audioCtx.currentTime + cursor);
+              schedule.push({ start: cursor, end: cursor + buf.duration, text: sub });
+              cursor += buf.duration;
+              audioAttached = true;
+            } else {
+              schedule.push({ start: cursor, end: cursor + 3.5, text: sub });
+              cursor += 3.5;
+            }
+          }
+
+          if (audioAttached && dest.stream.getAudioTracks().length) {
+            dest.stream.getAudioTracks().forEach(t => tracks.push(t));
+          }
         } catch (_) {
           audioAttached = false;
         }
       }
 
+      const subs = state.reelSubtitles.length ? state.reelSubtitles : [state.currentSubtitle];
+      if (!schedule.length) {
+        let cursor = 0;
+        for (const sub of subs) {
+          schedule.push({ start: cursor, end: cursor + 3.5, text: sub });
+          cursor += 3.5;
+        }
+      }
+
+      const totalSec = Math.max(4, schedule[schedule.length - 1].end);
       const combinedStream = new MediaStream(tracks);
       const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp8,opus")
         ? "video/webm;codecs=vp8,opus"
         : "video/webm";
+
       const recorder = new MediaRecorder(combinedStream, { mimeType });
       const chunks = [];
       recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
 
-      const subs = state.reelSubtitles.length ? state.reelSubtitles : [state.currentSubtitle];
-      const totalMs = Math.max(6000, subs.length * 3500);
       const startTime = performance.now();
       let rafId = 0;
 
       const renderLoop = (now) => {
-        const elapsed = now - startTime;
-        const idx = Math.min(subs.length - 1, Math.floor((elapsed / totalMs) * subs.length));
-        const activeSub = subs[idx] || "";
+        const elapsedSec = (now - startTime) / 1000;
+        const active = schedule.find(s => elapsedSec >= s.start && elapsedSec < s.end) || schedule[schedule.length - 1];
+        const activeSub = active ? active.text : state.currentSubtitle;
         setReelSubtitle(activeSub);
         drawReelCanvas(ctx, imgBg, imgLogo, activeSub);
         if (recorder.state === "recording") rafId = requestAnimationFrame(renderLoop);
@@ -933,7 +989,6 @@
 
       recorder.onstop = () => {
         cancelAnimationFrame(rafId);
-        stopAllAudio();
         if (audioCtx) audioCtx.close().catch(() => {});
         const blob = new Blob(chunks, { type: "video/webm" });
         state.lastBlob = blob;
@@ -941,15 +996,19 @@
         a.href = URL.createObjectURL(blob);
         a.download = "alwalaa-reel-9x16.webm";
         a.click();
-        setStatus(audioAttached ? "تم تصدير الفيديو بالصوت." : "تم تصدير الفيديو (قيود CORS منعت التقاط صوت القارئ في التسجيل).");
+        setStatus(
+          audioAttached
+            ? "تم تصدير الفيديو بالصوت والمزامنة."
+            : "تم تصدير الفيديو بدون صوت (السيرفر الصوتي منع CORS؛ أضف AUDIO_PROXY_BASE أو ارفع صوتاً)."
+        );
       };
 
       recorder.start();
       rafId = requestAnimationFrame(renderLoop);
-      setStatus(`جاري تسجيل الفيديو (${Math.round(totalMs / 1000)} ثوانٍ)...`);
+      setStatus(`جاري تسجيل الفيديو (${Math.ceil(totalSec)} ثانية)...`);
       setTimeout(() => {
         if (recorder.state === "recording") recorder.stop();
-      }, totalMs);
+      }, Math.ceil(totalSec * 1000));
     }
 
     async function shareReel() {
@@ -1048,7 +1107,8 @@
         surahName: cleanSurahName(a.surah && a.surah.name),
         juz: a.juz,
         hizb: Math.max(1, Math.ceil((a.hizbQuarter || 1) / 4)),
-        audio: aList[idx] ? aList[idx].audio : ""
+        audio: aList[idx] ? aList[idx].audio : "",
+        fallbackAudio: buildEveryAyahUrl(reciter, a.surah ? a.surah.number : 1, a.numberInSurah)
       }));
       localStorage.setItem(cacheKey, JSON.stringify(state.mushafAyahs));
       renderMushafSheet();
