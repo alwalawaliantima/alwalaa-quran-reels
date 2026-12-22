@@ -54,9 +54,13 @@
     .logo-box { display: flex; flex-direction: column; align-items: center; gap: 5px; flex-shrink: 0; }
     .logo-circle {
       width: 58px; height: 58px; border-radius: 50%; border: 2px solid var(--gold);
-      overflow: hidden; background: var(--bg-panel); display: grid; place-items: center;
+      overflow: hidden; background: #042415; display: grid; place-items: center;
     }
-    .logo-circle img { width: 100%; height: 100%; object-fit: cover; }
+    .logo-circle img,
+    .avatar img,
+    .reel-circle-img img {
+      width: 100%; height: 100%; object-fit: contain; background: #042415;
+    }
     .mini-actions { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
 
     .leadership {
@@ -76,10 +80,9 @@
     .portrait-item { display: flex; flex-direction: column; align-items: center; gap: 5px; }
     .avatar {
       width: 68px; height: 68px; border-radius: 50%; border: 2px solid var(--gold);
-      overflow: hidden; background: var(--bg-panel); display: grid; place-items: center;
+      overflow: hidden; background: #042415; display: grid; place-items: center;
       font-size: 12px; color: var(--gold-light);
     }
-    .avatar img { width: 100%; height: 100%; object-fit: cover; }
     .basmala {
       width: 74px; height: 74px; border-radius: 50%; border: 1.5px solid var(--gold);
       background: rgba(212, 175, 55, 0.12); display: grid; place-items: center;
@@ -97,7 +100,7 @@
     .panel.active { display: flex; }
 
     label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 4px; }
-    select, input[type="text"], button {
+    select, input[type="text"], input[type="number"], button {
       font-family: inherit; border-radius: 10px; border: 1px solid var(--border);
       background: var(--bg-panel); color: var(--text); padding: 8px 10px; font-size: 13px; width: 100%;
     }
@@ -115,79 +118,42 @@
     .stepper button { width: 34px; padding: 5px 0; font-size: 16px; font-weight: 700; }
     .stepper span { font-weight: 700; color: var(--gold-light); min-width: 28px; text-align: center; }
 
-    /* معاينة الريل بدون هوامش مهدرة */
     .reel-preview {
-      aspect-ratio: 9 / 16;
-      max-height: 540px;
-      width: 100%;
-      border-radius: 14px;
-      border: 2px solid var(--gold);
-      background: linear-gradient(180deg, #073b22 0%, #031a0f 100%);
-      padding: 6px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-align: center;
-      overflow: hidden;
-      gap: 6px;
+      aspect-ratio: 9 / 16; max-height: 540px; width: 100%; border-radius: 14px;
+      border: 2px solid var(--gold); background: linear-gradient(180deg, #073b22 0%, #031a0f 100%);
+      padding: 6px; display: flex; flex-direction: column; justify-content: space-between;
+      text-align: center; overflow: hidden; gap: 6px;
     }
     .reel-header-row {
-      display: grid;
-      grid-template-columns: 48px 1fr 48px;
-      align-items: center;
-      gap: 6px;
-      padding: 2px 4px;
+      display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: 6px; padding: 2px 4px;
     }
     .reel-circle-img {
       width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--gold);
-      object-fit: cover; background: var(--bg-panel); display: grid; place-items: center;
+      background: #042415; display: grid; place-items: center;
       font-size: 10px; color: var(--gold-light); overflow: hidden;
     }
-    .reel-circle-img img { width: 100%; height: 100%; object-fit: cover; }
 
     .reel-product-frame {
-      flex: 1;
-      border: 1px solid rgba(212, 175, 55, 0.55);
-      border-radius: 8px;
-      background: #02120a;
-      display: flex; align-items: center; justify-content: center;
-      overflow: hidden;
-      padding: 2px;
+      flex: 1; border: 1px solid rgba(212, 175, 55, 0.55); border-radius: 8px;
+      background: #02120a; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; padding: 2px;
     }
-    .reel-product-frame img {
-      width: 100%; height: 100%; object-fit: contain; display: none;
-    }
+    .reel-product-frame img { width: 100%; height: 100%; object-fit: contain; display: none; }
     .reel-placeholder { font-size: 14px; line-height: 1.75; color: #fffbe6; padding: 10px; }
 
     .subtitle-bar {
-      background: rgba(4, 24, 15, 0.96);
-      border: 1.5px solid var(--gold);
-      border-radius: 10px;
-      padding: 7px 9px;
-      color: var(--gold-light);
-      font-size: 13.5px;
-      font-weight: 700;
-      line-height: 1.55;
-      min-height: 50px;
-      display: flex; align-items: center; justify-content: center; text-align: center;
+      background: rgba(4, 24, 15, 0.96); border: 1.5px solid var(--gold); border-radius: 10px;
+      padding: 7px 9px; color: var(--gold-light); font-size: 13.5px; font-weight: 700;
+      line-height: 1.55; min-height: 50px; display: flex; align-items: center;
+      justify-content: center; text-align: center;
     }
     .reel-caption-note { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
     .video-preview-wrap {
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-      border: 1.5px solid var(--gold);
-      border-radius: 12px;
-      padding: 8px;
-      background: rgba(2, 18, 10, 0.9);
+      display: none; flex-direction: column; gap: 6px;
+      border: 1.5px solid var(--gold); border-radius: 12px; padding: 8px; background: rgba(2, 18, 10, 0.92);
     }
-    .video-preview-wrap video {
-      width: 100%;
-      max-height: 440px;
-      border-radius: 10px;
-      background: #000;
-    }
+    .video-preview-wrap video { width: 100%; max-height: 440px; border-radius: 10px; background: #000; }
 
     .mode-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .mode-pills button.active { outline: 2px solid var(--gold-light); }
@@ -297,7 +263,8 @@
           <select id="audioSourceSelect" onchange="onAudioSourceChange()">
             <option value="quran">سورة / آيات من القرآن</option>
             <option value="ruqyah">جزء من الرقية الشرعية</option>
-            <option value="device">رفع صوت من الهاتف</option>
+            <option value="device">صوت / فيديو من الهاتف</option>
+            <option value="url">رابط صوت / فيديو من النت</option>
           </select>
         </div>
         <div id="ruqyahPickWrap" style="display:none;">
@@ -336,8 +303,34 @@
       </div>
 
       <div id="deviceAudioWrap" style="display:none;" class="row-flex">
-        <button type="button" class="small" onclick="triggerMedia('customAudio')">اختيار صوت من الهاتف</button>
+        <button type="button" class="small" onclick="triggerMedia('customAudio')">اختيار صوت / فيديو من الهاتف</button>
         <span id="customAudioName" style="font-size:12px;color:var(--gold-light);">لم يتم اختيار ملف</span>
+      </div>
+
+      <div id="urlAudioWrap" style="display:none;" class="grid-2">
+        <div>
+          <label>رابط مباشر (MP3 أو ملف صوت/فيديو)</label>
+          <input type="text" id="remoteMediaUrl" placeholder="https://example.com/recitation.mp3">
+        </div>
+        <div class="row-flex" style="align-items:flex-end;">
+          <button type="button" class="small" onclick="applyRemoteMediaUrl()">اعتماد الرابط</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label>طول الفيديو (ثانية — 0 تلقائي)</label>
+          <input type="number" id="reelDurationInput" min="0" max="600" value="0" placeholder="0 = تلقائي">
+        </div>
+        <div>
+          <label>مدد سريعة</label>
+          <div class="row-flex">
+            <button type="button" class="small" onclick="setReelDuration(0)">تلقائي</button>
+            <button type="button" class="small" onclick="setReelDuration(15)">15ث</button>
+            <button type="button" class="small" onclick="setReelDuration(30)">30ث</button>
+            <button type="button" class="small" onclick="setReelDuration(60)">60ث</button>
+          </div>
+        </div>
       </div>
 
       <div>
@@ -347,24 +340,26 @@
 
       <div class="row-flex">
         <button type="button" class="small" onclick="triggerMedia('products')">رفع صور منتجات</button>
-        <button type="button" class="small" onclick="triggerMedia('headerSide')">صورة الجانب (بدل البنت)</button>
+        <button type="button" class="small" onclick="triggerMedia('headerSide')">تغيير صورة الجانب</button>
+        <button type="button" class="small" onclick="resetSideImage()">حذف صورة الجانب</button>
         <button type="button" class="small" onclick="clearProducts()">مسح المنتج</button>
       </div>
 
       <div class="row-flex">
         <button type="button" class="gold-btn" onclick="prepareReel()">تجهيز الريل</button>
         <button type="button" onclick="toggleReelAudio()">تشغيل / إيقاف</button>
-        <button type="button" onclick="exportReelVideo()">تصدير ومعاينة فيديو</button>
+        <button type="button" onclick="exportReelVideo({ preview: false, download: true })">حفظ الفيديو مباشرة</button>
+        <button type="button" onclick="exportReelVideo({ preview: true, download: false })">معاينة الفيديو</button>
         <button type="button" onclick="exportReelPng()">حفظ بطاقة (PNG)</button>
-        <button type="button" onclick="shareReel()">مشاركة فورية</button>
+        <button type="button" onclick="shareReel()">مشاركة الفيديو</button>
+        <button type="button" class="small" onclick="shareReelTextOnly()">مشاركة النص فقط</button>
       </div>
 
-      <!-- معاينة التصميم المباشرة (9:16 بدون هوامش مهدرة) -->
       <div class="reel-preview" id="reelPreview">
         <div class="reel-header-row">
           <div class="reel-circle-img"><img id="reelMiniLogo" src="./logo.png" alt="شعار"></div>
           <div id="reelHeader" style="color:var(--gold-light);font-size:13.5px;font-weight:700;">الولاء والانتماء</div>
-          <div class="reel-circle-img" id="reelSideBox">صورة</div>
+          <div class="reel-circle-img" id="reelSideBox">إضافة</div>
         </div>
 
         <div class="reel-product-frame">
@@ -378,9 +373,11 @@
         </div>
       </div>
 
-      <!-- مشغل معاينة الفيديو بعد التصدير وقبل الحفظ/المشاركة -->
       <div class="video-preview-wrap" id="videoPreviewWrap">
-        <div style="font-size:12.5px;color:var(--gold-light);font-weight:700;">معاينة الفيديو قبل الحفظ أو المشاركة:</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:12.5px;color:var(--gold-light);font-weight:700;">معاينة الفيديو قبل الحفظ أو المشاركة</span>
+          <button type="button" class="small" onclick="hideVideoPreview()">إخفاء</button>
+        </div>
         <video id="reelPreviewVideo" controls playsinline></video>
         <div class="row-flex">
           <button type="button" class="gold-btn" onclick="downloadLastVideo()">تحميل الفيديو (WebM)</button>
@@ -474,7 +471,7 @@
     <div class="status" id="statusMsg"></div>
   </main>
 
-  <input type="file" id="mediaInput" class="hidden-input" accept="image/*,audio/*" multiple>
+  <input type="file" id="mediaInput" class="hidden-input" accept="image/*,audio/*,video/*" multiple>
   <audio id="player" preload="none"></audio>
 
   <script>
@@ -503,6 +500,7 @@
       mediaTarget: null,
       productImages: [],
       customAudioUrl: "",
+      remoteAudioUrl: "",
       reelStart: 1,
       reelCount: 3,
       reelItems: [],
@@ -533,12 +531,39 @@
     }
 
     function getSideImageSrc() {
-      return (
-        localStorage.getItem("alwalaa_headerSide") ||
-        localStorage.getItem("alwalaa_hour") ||
-        localStorage.getItem("alwalaa_jury") ||
-        ""
-      );
+      return localStorage.getItem("alwalaa_headerSide") || "";
+    }
+
+    function resetSideImage() {
+      localStorage.removeItem("alwalaa_headerSide");
+      applyMedia();
+      setStatus("تم حذف صورة الجانب.");
+    }
+
+    function setReelDuration(sec) {
+      const el = document.getElementById("reelDurationInput");
+      if (el) el.value = String(Math.max(0, Math.min(600, Number(sec) || 0)));
+    }
+
+    function getDesiredReelDurationSec() {
+      const el = document.getElementById("reelDurationInput");
+      const val = Number(el && el.value ? el.value : 0);
+      if (!Number.isFinite(val) || val <= 0) return 0;
+      return Math.max(5, Math.min(600, val));
+    }
+
+    function applyRemoteMediaUrl() {
+      const raw = (document.getElementById("remoteMediaUrl").value || "").trim();
+      if (!raw) return setStatus("اكتب رابط MP3 أو ملف صوت/فيديو مباشر أولاً.");
+      if (!/^https?:\/\//i.test(raw)) return setStatus("الرابط يجب أن يبدأ بـ http:// أو https://.");
+      state.remoteAudioUrl = raw;
+      setStatus("تم اعتماد الرابط؛ اضغط «تجهيز الريل» ثم جرّب التشغيل أو التصدير.");
+    }
+
+    function hideVideoPreview() {
+      document.getElementById("videoPreviewWrap").style.display = "none";
+      const v = document.getElementById("reelPreviewVideo");
+      v.pause();
     }
 
     function stepValue(kind, delta) {
@@ -576,6 +601,7 @@
       document.getElementById("quranReciterWrap").style.display = mode === "quran" ? "block" : "none";
       document.getElementById("quranRangeWrap").style.display = mode === "quran" ? "grid" : "none";
       document.getElementById("deviceAudioWrap").style.display = mode === "device" ? "flex" : "none";
+      document.getElementById("urlAudioWrap").style.display = mode === "url" ? "grid" : "none";
     }
 
     async function initSurahs() {
@@ -596,7 +622,7 @@
     function triggerMedia(target) {
       state.mediaTarget = target;
       const input = document.getElementById("mediaInput");
-      input.accept = target === "customAudio" ? "audio/*" : "image/*";
+      input.accept = target === "customAudio" ? "audio/*,video/*" : "image/*";
       input.multiple = target === "products";
       input.value = "";
       input.click();
@@ -609,7 +635,7 @@
       if (state.mediaTarget === "customAudio") {
         state.customAudioUrl = URL.createObjectURL(files[0]);
         document.getElementById("customAudioName").textContent = files[0].name;
-        setStatus("تم اختيار الصوت من الهاتف.");
+        setStatus("تم اختيار الملف الصوتي/المرئي من الهاتف.");
         return;
       }
 
@@ -633,6 +659,7 @@
       reader.onload = () => {
         localStorage.setItem(`alwalaa_${state.mediaTarget}`, String(reader.result));
         applyMedia();
+        setStatus("تم تحديث الصورة.");
       };
       reader.readAsDataURL(files[0]);
     });
@@ -649,7 +676,7 @@
       document.getElementById("juryAvatar").innerHTML = jury ? `<img src="${jury}" alt="جوري">` : "جوري";
       document.getElementById("reelSideBox").innerHTML = sideSrc
         ? `<img src="${sideSrc}" alt="صورة الجانب">`
-        : "صورة";
+        : "إضافة";
     }
 
     function resetMedia(target) {
@@ -708,13 +735,25 @@
       document.getElementById("reelFooter").textContent = caption || "الولاء والانتماء • 01070025886";
 
       if (mode === "device") {
-        if (!state.customAudioUrl) return setStatus("ارفع ملف صوت من الهاتف أولاً.");
+        if (!state.customAudioUrl) return setStatus("ارفع ملف صوت أو فيديو من الهاتف أولاً.");
         const label = document.getElementById("customAudioName").textContent || "صوت من الهاتف";
         state.reelItems = [{ numberInSurah: 1, text: label, audio: state.customAudioUrl, fallbackAudio: "" }];
         state.reelSubtitles = [caption || label];
         document.getElementById("reelHeader").textContent = "تلاوة / صوت من الهاتف";
         setReelSubtitle(state.reelSubtitles[0]);
-        setStatus("تم تجهيز الريل بالصوت المرفوع من الهاتف.");
+        setStatus("تم تجهيز الريل بالملف المرفوع من الهاتف.");
+        return;
+      }
+
+      if (mode === "url") {
+        if (!state.remoteAudioUrl) applyRemoteMediaUrl();
+        if (!state.remoteAudioUrl) return;
+        const label = caption || "صوت / فيديو من رابط خارجي";
+        state.reelItems = [{ numberInSurah: 1, text: label, audio: state.remoteAudioUrl, fallbackAudio: "" }];
+        state.reelSubtitles = [label];
+        document.getElementById("reelHeader").textContent = "صوت / فيديو من النت";
+        setReelSubtitle(label);
+        setStatus("تم تجهيز الريل من الرابط المباشر.");
         return;
       }
 
@@ -848,8 +887,12 @@
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
       ctx.closePath();
       ctx.clip();
-      ctx.drawImage(img, cx - r, cy - r, r * 2, r * 2);
+
+      ctx.fillStyle = "#042415";
+      ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+      drawImageContain(ctx, img, cx - r, cy - r, r * 2, r * 2);
       ctx.restore();
+
       ctx.strokeStyle = "#d4af37";
       ctx.lineWidth = 4;
       ctx.beginPath();
@@ -867,12 +910,10 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 1080, 1920);
 
-      // إطار خارجي رفيع لاستغلال المساحة بالكامل
       ctx.strokeStyle = "#d4af37";
       ctx.lineWidth = 6;
       ctx.strokeRect(12, 12, 1056, 1896);
 
-      // الهيدر العلوي: شعار + اسم السورة والآيات + صورة البنت/الإضافة
       if (imgLogo) drawCircleImage(ctx, imgLogo, 100, 108, 66);
       if (imgSide) drawCircleImage(ctx, imgSide, 980, 108, 66);
 
@@ -881,14 +922,12 @@
       ctx.font = "bold 44px Tahoma, Arial";
       ctx.fillText(document.getElementById("reelHeader").textContent, 540, 122);
 
-      // منطقة المنتج مكبّرة بدون هوامش مهدرة
       ctx.fillStyle = "#02120a";
       ctx.fillRect(22, 198, 1036, 1380);
       if (imgBg) {
         drawImageContain(ctx, imgBg, 28, 204, 1024, 1368);
       }
 
-      // شريط نص الآية أسفل المنتج
       ctx.fillStyle = "rgba(4, 24, 15, 0.96)";
       ctx.fillRect(22, 1598, 1036, 208);
       ctx.strokeStyle = "#d4af37";
@@ -984,7 +1023,10 @@
       a.click();
     }
 
-    async function exportReelVideo() {
+    async function exportReelVideo(options = { preview: true, download: false }) {
+      const shouldPreview = Boolean(options && options.preview);
+      const shouldDownload = Boolean(options && options.download);
+
       if (!window.MediaRecorder) return setStatus("المتصفح لا يدعم تصدير الفيديو المباشر.");
       if (!state.reelItems.length) await prepareReel();
 
@@ -1001,14 +1043,18 @@
       const canvasStream = canvas.captureStream(24);
       const tracks = [...canvasStream.getVideoTracks()];
 
+      const mode = document.getElementById("audioSourceSelect").value;
+      const sourceItems =
+        mode === "device" && state.customAudioUrl
+          ? [{ audio: state.customAudioUrl, fallbackAudio: "" }]
+          : mode === "url" && state.remoteAudioUrl
+            ? [{ audio: state.remoteAudioUrl, fallbackAudio: "" }]
+            : state.reelItems;
+
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       let audioCtx = null;
       let audioAttached = false;
       const schedule = [];
-
-      const sourceItems = state.customAudioUrl
-        ? [{ audio: state.customAudioUrl, fallbackAudio: "" }]
-        : state.reelItems;
 
       if (AudioCtx && sourceItems.length) {
         try {
@@ -1053,7 +1099,10 @@
         }
       }
 
-      const totalSec = Math.max(4, schedule[schedule.length - 1].end);
+      const desiredSec = getDesiredReelDurationSec();
+      const naturalSec = Math.max(4, schedule[schedule.length - 1].end);
+      const totalSec = desiredSec > 0 ? desiredSec : naturalSec;
+
       const combinedStream = new MediaStream(tracks);
       const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp8,opus")
         ? "video/webm;codecs=vp8,opus"
@@ -1068,8 +1117,14 @@
 
       const renderLoop = (now) => {
         const elapsedSec = (now - startTime) / 1000;
-        const active = schedule.find(s => elapsedSec >= s.start && elapsedSec < s.end) || schedule[schedule.length - 1];
-        const activeSub = active ? active.text : state.currentSubtitle;
+        let activeSub = state.currentSubtitle;
+        if (desiredSec > 0 && subs.length > 1) {
+          const idx = Math.min(subs.length - 1, Math.floor((elapsedSec / totalSec) * subs.length));
+          activeSub = subs[idx] || activeSub;
+        } else {
+          const active = schedule.find(s => elapsedSec >= s.start && elapsedSec < s.end) || schedule[schedule.length - 1];
+          activeSub = active ? active.text : activeSub;
+        }
         setReelSubtitle(activeSub);
         drawReelCanvas(ctx, imgBg, imgLogo, imgSide, activeSub);
         if (recorder.state === "recording") rafId = requestAnimationFrame(renderLoop);
@@ -1081,41 +1136,71 @@
         const blob = new Blob(chunks, { type: "video/webm" });
         state.lastBlob = blob;
 
-        // عرض الفيديو في مشغّل المعاينة قبل التحميل أو المشاركة
-        const videoUrl = URL.createObjectURL(blob);
-        const videoEl = document.getElementById("reelPreviewVideo");
-        videoEl.src = videoUrl;
-        document.getElementById("videoPreviewWrap").style.display = "flex";
-        videoEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (shouldPreview) {
+          const videoUrl = URL.createObjectURL(blob);
+          const videoEl = document.getElementById("reelPreviewVideo");
+          videoEl.src = videoUrl;
+          document.getElementById("videoPreviewWrap").style.display = "flex";
+          videoEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        if (shouldDownload) {
+          downloadLastVideo();
+        }
 
         setStatus(
           audioAttached
-            ? "الفيديو جاهز للمعاينة بالصوت والمزامنة."
-            : "الفيديو جاهز للمعاينة (بدون صوت خارجي بسبب CORS)."
+            ? (shouldPreview ? "الفيديو جاهز للمعاينة بالصوت." : "تم حفظ الفيديو بالصوت.")
+            : (shouldPreview ? "الفيديو جاهز للمعاينة (بدون صوت خارجي بسبب CORS)." : "تم حفظ الفيديو (بدون صوت خارجي بسبب CORS).")
         );
       };
 
       recorder.start();
       rafId = requestAnimationFrame(renderLoop);
-      setStatus(`جاري تجهيز المعاينة (${Math.ceil(totalSec)} ثانية)...`);
+      setStatus(`جاري تجهيز الفيديو (${Math.ceil(totalSec)} ثانية)...`);
       setTimeout(() => {
         if (recorder.state === "recording") recorder.stop();
       }, Math.ceil(totalSec * 1000));
     }
 
     async function shareReel() {
+      if (!state.lastBlob) {
+        setStatus("لا يوجد فيديو مصدّر بعد؛ اضغط «معاينة الفيديو» أو «حفظ الفيديو مباشرة» أولاً.");
+        return;
+      }
+
+      const isVideo = String(state.lastBlob.type || "").includes("video");
+      const ext = isVideo ? "webm" : "png";
+      const fileType = state.lastBlob.type || (isVideo ? "video/webm" : "image/png");
+      const file = new File([state.lastBlob], `alwalaa-reel-9x16.${ext}`, { type: fileType });
+
+      if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+        try {
+          await navigator.share({ files: [file], title: "الولاء للقرآن" });
+          setStatus("تم فتح نافذة مشاركة الفيديو.");
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") {
+            setStatus("تم إلغاء المشاركة.");
+            return;
+          }
+        }
+      }
+
+      const url = URL.createObjectURL(state.lastBlob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `alwalaa-reel-9x16.${ext}`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      setStatus("تم تنزيل الفيديو لترفعه من المعرض في واتساب (بسبب رفض مشاركة WebM مباشرة).");
+    }
+
+    function shareReelTextOnly() {
       const text = `${document.getElementById("reelHeader").textContent}\n${document.getElementById("reelSubtitle").textContent}\n${document.getElementById("reelFooter").textContent}`;
       if (navigator.share) {
-        try {
-          const data = { title: "الولاء للقرآن", text };
-          if (state.lastBlob) {
-            const ext = state.lastBlob.type.includes("webm") ? "webm" : "png";
-            const file = new File([state.lastBlob], `alwalaa-reel.${ext}`, { type: state.lastBlob.type });
-            if (navigator.canShare && navigator.canShare({ files: [file] })) data.files = [file];
-          }
-          await navigator.share(data);
-          return;
-        } catch (_) {}
+        navigator.share({ title: "الولاء للقرآن", text }).catch(() => {});
+        return;
       }
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
     }
