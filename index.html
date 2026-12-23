@@ -134,23 +134,87 @@
       background: rgba(0,0,0,0.18);
     }
     .sub-box h3 { margin: 0 0 8px; font-size: 14px; color: var(--gold-light); text-align: center; }
-    .frame-box {
+    .intro-full-box {
       width: 100%;
-      max-width: 240px;
+      max-width: 300px;
       aspect-ratio: 9 / 16;
       margin: 10px auto;
-      border: 4px solid var(--gold);
       border-radius: 14px;
-      background: var(--bg-card);
+      background: #072617;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
     }
-    .frame-box img { width: 100%; height: 100%; object-fit: contain; }
-    .frame-hint { color: var(--gold-light); font-size: 13px; padding: 12px; text-align: center; }
+    .intro-full-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .outro-stage {
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 9 / 16;
+      margin: 10px auto;
+      background: radial-gradient(circle at top, #125233 0%, #0c3b24 70%);
+      border: 4px solid var(--gold);
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+    }
+    .outro-logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-light);
+      background: #fff;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .outro-tagline {
+      width: 100%;
+      text-align: center;
+      color: var(--gold-light);
+      font-weight: bold;
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .outro-qr-wrap {
+      background: #fff;
+      padding: 4px;
+      border-radius: 8px;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+    .outro-qr-wrap img { width: 84px; height: 84px; display: block; }
+    .outro-scan-text { font-size: 11px; color: var(--text-muted); margin-top: -2px; }
+    .outro-frame {
+      width: 100%;
+      flex: 1;
+      min-height: 220px;
+      border: 3px solid var(--gold);
+      border-radius: 12px;
+      background: rgba(0,0,0,0.28);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .outro-frame img { width: 100%; height: 100%; object-fit: cover; display: none; }
+    .outro-phone {
+      width: 100%;
+      text-align: center;
+      color: var(--gold-light);
+      font-weight: bold;
+      font-size: 13px;
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
     canvas#reelCanvas {
       width: 100%;
       max-width: 300px;
@@ -237,7 +301,7 @@
 
     <!-- تبويب الريلز والمشغل التفاعلي -->
     <div class="card section active" id="tab-reels">
-      <!-- شاشة العرض التفاعلية + الأزرار تحتها مباشرة -->
+      <!-- مشغل الريل التفاعلي + أزرار المتجر والواتساب تحته -->
       <div class="sub-box">
         <h3>مشغل الريل التفاعلي (العرض شغال + أزرار تحته)</h3>
         <video id="reelVideoPlayer" controls playsinline></video>
@@ -253,31 +317,44 @@
         </div>
       </div>
 
-      <!-- برواز شاشة الافتتاحية -->
+      <!-- الشاشة الافتتاحية: صورة كاملة بدون أي نصوص أو إطارات -->
       <div class="sub-box">
-        <h3>برواز الافتتاحية (صورة قابلة للتغيير)</h3>
-        <div class="frame-box" onclick="document.getElementById('introFrameInput').click()">
-          <img id="introFramePreview" src="./splash.png" alt="صورة الافتتاحية" onerror="this.style.display='none'; document.getElementById('introFrameHint').style.display='block';" />
-          <span id="introFrameHint" class="frame-hint" style="display:none;">اضغط هنا لاختيار صورة الافتتاحية</span>
+        <h3>الشاشة الافتتاحية (صورة كاملة قابلة للتغيير)</h3>
+        <div class="intro-full-box" onclick="document.getElementById('introFullInput').click()">
+          <img id="introFullPreview" src="./splash.png" alt="صورة الافتتاحية الكاملة" onerror="this.style.display='none'; document.getElementById('introFullHint').style.display='block';" />
+          <span id="introFullHint" style="display:none; color:#f5d76e; font-size:13px; text-align:center; padding:12px;">
+            اضغط هنا لاختيار صورة الافتتاحية الكاملة
+          </span>
         </div>
-        <input type="file" id="introFrameInput" accept="image/*" style="display:none;" />
+        <input type="file" id="introFullInput" accept="image/*" style="display:none;" />
         <div class="row-2">
-          <button class="btn btn-gold" type="button" onclick="document.getElementById('introFrameInput').click()">تغيير الصورة</button>
-          <button class="btn btn-danger" type="button" id="clearIntroFrameBtn">استعادة الافتراضية</button>
+          <button class="btn btn-gold" type="button" onclick="document.getElementById('introFullInput').click()">تغيير الصورة</button>
+          <button class="btn btn-danger" type="button" id="clearIntroFullBtn">استعادة الافتراضية</button>
         </div>
       </div>
 
-      <!-- برواز شاشة الختامية -->
+      <!-- الشاشة الختامية: لوجو مصغر + سطر واحد + باركود مصغر + برواز كبير + رقم واحد بالأسفل -->
       <div class="sub-box">
-        <h3>برواز الختامية (صورة قابلة للتغيير)</h3>
-        <div class="frame-box" onclick="document.getElementById('outroFrameInput').click()">
-          <img id="outroFramePreview" src="./outro.png" alt="صورة الختامية" onerror="this.style.display='none'; document.getElementById('outroFrameHint').style.display='block';" />
-          <span id="outroFrameHint" class="frame-hint" style="display:none;">اضغط هنا لاختيار صورة الختامية</span>
+        <h3>الشاشة الختامية (برواز كبير قابل لتغيير الصور)</h3>
+        <div class="outro-stage">
+          <img src="./logo.png" alt="شعار الولاء والانتماء" class="outro-logo" onerror="this.style.visibility='hidden'" />
+          <div class="outro-tagline">زرعك في أمان مع الولاء والانتماء</div>
+          <div class="outro-qr-wrap">
+            <img id="outroCompactQr" src="" alt="QR المتجر" />
+          </div>
+          <div class="outro-scan-text">امسح الكود لزيارة المتجر الإلكتروني</div>
+          <div class="outro-frame" onclick="document.getElementById('outroCompactInput').click()">
+            <img id="outroCompactPreview" src="" alt="صورة البرواز" />
+            <span id="outroCompactHint" style="color:#f5d76e; font-size:12px; text-align:center; padding:8px;">
+              اضغط هنا لوضع الصورة التي تريدها في البرواز
+            </span>
+          </div>
+          <div class="outro-phone">تواصل: <span id="outroCompactPhoneText">01070025886</span></div>
         </div>
-        <input type="file" id="outroFrameInput" accept="image/*" style="display:none;" />
+        <input type="file" id="outroCompactInput" accept="image/*" style="display:none;" />
         <div class="row-2">
-          <button class="btn btn-gold" type="button" onclick="document.getElementById('outroFrameInput').click()">تغيير الصورة</button>
-          <button class="btn btn-danger" type="button" id="clearOutroFrameBtn">استعادة الافتراضية</button>
+          <button class="btn btn-gold" type="button" onclick="document.getElementById('outroCompactInput').click()">تغيير صورة البرواز</button>
+          <button class="btn btn-danger" type="button" id="clearOutroCompactBtn">حذف الصورة</button>
         </div>
       </div>
 
@@ -292,9 +369,9 @@
         <input type="text" id="whatsappMsgInput" value="السلام عليكم مهندس وليد، محتاج استشارة زراعية من الولاء والانتماء" />
       </div>
 
-      <!-- معاينة الكانفاس -->
+      <!-- معاينة التصدير على الكانفاس -->
       <div class="sub-box">
-        <h3>معاينة سريعة للبروازين</h3>
+        <h3>معاينة الافتتاحية والختامية للتصدير</h3>
         <div class="row-2">
           <button class="btn" type="button" id="previewIntroBtn">معاينة الافتتاحية</button>
           <button class="btn" type="button" id="previewOutroBtn">معاينة الختامية</button>
@@ -393,6 +470,8 @@
     const whatsappMsgInput = document.getElementById('whatsappMsgInput');
     const playerStoreBtn = document.getElementById('playerStoreBtn');
     const playerWaBtn = document.getElementById('playerWaBtn');
+    const outroCompactQr = document.getElementById('outroCompactQr');
+    const outroCompactPhoneText = document.getElementById('outroCompactPhoneText');
 
     storeUrlInput.value = localStorage.getItem(STORE_KEY) || '';
     whatsappPhoneInput.value = localStorage.getItem(WA_PHONE_KEY) || '201070025886';
@@ -417,100 +496,169 @@
         playerStoreBtn.style.pointerEvents = 'none';
       }
       playerWaBtn.href = phone ? `https://wa.me/${phone}?text=${msg}` : '#';
+
+      const qrTarget = store ? (store.startsWith('http') ? store : `https://${store}`) : `https://wa.me/${phone || '201070025886'}`;
+      outroCompactQr.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(qrTarget)}`;
+      outroCompactPhoneText.textContent = phone.startsWith('20') ? phone.slice(2) : (phone || '01070025886');
     }
     [storeUrlInput, whatsappPhoneInput, whatsappMsgInput].forEach(el => {
       el.addEventListener('input', syncPlayerCtas);
     });
     syncPlayerCtas();
 
-    // === برواز الافتتاحية وبرواز الختامية ===
-    function setupFrame(storageKey, inputId, previewId, hintId, clearBtnId, fallbackSrc) {
-      const input = document.getElementById(inputId);
-      const preview = document.getElementById(previewId);
-      const hint = document.getElementById(hintId);
-      const clearBtn = document.getElementById(clearBtnId);
+    // === الشاشة الافتتاحية (صورة كاملة بدون أي إطارات أو نصوص) ===
+    const INTRO_FULL_KEY = 'alwalaa_intro_img';
+    const introFullInput = document.getElementById('introFullInput');
+    const introFullPreview = document.getElementById('introFullPreview');
+    const introFullHint = document.getElementById('introFullHint');
 
-      const saved = localStorage.getItem(storageKey);
-      if (saved) {
-        preview.src = saved;
-        preview.style.display = 'block';
-        hint.style.display = 'none';
-      }
-
-      input.addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          preview.src = reader.result;
-          preview.style.display = 'block';
-          hint.style.display = 'none';
-          try {
-            localStorage.setItem(storageKey, reader.result);
-            document.getElementById('reelStatus').textContent = 'تم حفظ الصورة داخل البرواز وتعمل أوفلاين.';
-          } catch (err) {
-            alert('حجم الصورة كبير للتخزين الدائم، هتشتغل في الجلسة دي فقط.');
-          }
-        };
-        reader.readAsDataURL(file);
-      });
-
-      clearBtn.addEventListener('click', () => {
-        localStorage.removeItem(storageKey);
-        preview.src = fallbackSrc;
-        preview.style.display = 'block';
-        hint.style.display = 'none';
-        document.getElementById('reelStatus').textContent = 'تمت استعادة الصورة الافتراضية.';
-      });
+    const savedIntro = localStorage.getItem(INTRO_FULL_KEY);
+    if (savedIntro) {
+      introFullPreview.src = savedIntro;
+      introFullPreview.style.display = 'block';
+      introFullHint.style.display = 'none';
     }
 
-    setupFrame('alwalaa_intro_img', 'introFrameInput', 'introFramePreview', 'introFrameHint', 'clearIntroFrameBtn', './splash.png');
-    setupFrame('alwalaa_outro_img', 'outroFrameInput', 'outroFramePreview', 'outroFrameHint', 'clearOutroFrameBtn', './outro.png');
+    introFullInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        introFullPreview.src = reader.result;
+        introFullPreview.style.display = 'block';
+        introFullHint.style.display = 'none';
+        try {
+          localStorage.setItem(INTRO_FULL_KEY, reader.result);
+          document.getElementById('reelStatus').textContent = 'تم حفظ صورة الافتتاحية الكاملة أوفلاين.';
+        } catch (_) {
+          alert('حجم الصورة كبير للتخزين الدائم، هتشتغل في الجلسة الحالية فقط.');
+        }
+      };
+      reader.readAsDataURL(file);
+    });
 
-    // === معاينة البرواز على الكانفاس ===
+    document.getElementById('clearIntroFullBtn').addEventListener('click', () => {
+      localStorage.removeItem(INTRO_FULL_KEY);
+      introFullPreview.src = './splash.png';
+      introFullPreview.style.display = 'block';
+      introFullHint.style.display = 'none';
+      document.getElementById('reelStatus').textContent = 'تمت استعادة صورة الافتتاحية الافتراضية.';
+    });
+
+    // === برواز صورة الشاشة الختامية ===
+    const COMPACT_IMG_KEY = 'alwalaa_outro_compact_img';
+    const outroCompactInput = document.getElementById('outroCompactInput');
+    const outroCompactPreview = document.getElementById('outroCompactPreview');
+    const outroCompactHint = document.getElementById('outroCompactHint');
+
+    const savedCompact = localStorage.getItem(COMPACT_IMG_KEY);
+    if (savedCompact) {
+      outroCompactPreview.src = savedCompact;
+      outroCompactPreview.style.display = 'block';
+      outroCompactHint.style.display = 'none';
+    }
+
+    outroCompactInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        outroCompactPreview.src = reader.result;
+        outroCompactPreview.style.display = 'block';
+        outroCompactHint.style.display = 'none';
+        try {
+          localStorage.setItem(COMPACT_IMG_KEY, reader.result);
+          document.getElementById('reelStatus').textContent = 'تم حفظ صورة برواز الختامية أوفلاين.';
+        } catch (_) {
+          alert('حجم الصورة كبير للتخزين الدائم، هتشتغل في الجلسة الحالية فقط.');
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('clearOutroCompactBtn').addEventListener('click', () => {
+      localStorage.removeItem(COMPACT_IMG_KEY);
+      outroCompactPreview.src = '';
+      outroCompactPreview.style.display = 'none';
+      outroCompactHint.style.display = 'block';
+      document.getElementById('reelStatus').textContent = 'تم حذف صورة برواز الختامية.';
+    });
+
+    // === رسم التصدير على الكانفاس ===
     const canvas = document.getElementById('reelCanvas');
     const ctx = canvas.getContext('2d');
+    const logoImg = document.querySelector('.logo');
 
-    function drawFrameOnCanvas(img) {
-      ctx.fillStyle = '#0c3b24';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      const pad = 28;
-      const maxW = canvas.width - pad * 2;
-      const maxH = canvas.height - pad * 2;
-      const scale = Math.min(maxW / img.width, maxH / img.height);
+    function drawFullIntroCanvas(img) {
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      if (!img || !img.complete || img.naturalWidth === 0) return;
+      const scale = Math.max(w / img.width, h / img.height);
       const dw = img.width * scale;
       const dh = img.height * scale;
-      ctx.drawImage(img, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+      ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    }
 
+    function drawCompactOutroCanvas(frameImg) {
+      const w = canvas.width, h = canvas.height;
+      ctx.fillStyle = '#0c3b24';
+      ctx.fillRect(0, 0, w, h);
       ctx.strokeStyle = '#d4af37';
       ctx.lineWidth = 10;
-      ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
-    }
+      ctx.strokeRect(18, 18, w - 36, h - 36);
 
-    function previewFrame(previewId, label) {
-      const img = document.getElementById(previewId);
-      const status = document.getElementById('reelStatus');
-      if (img && img.complete && img.naturalWidth > 0) {
-        drawFrameOnCanvas(img);
-        status.textContent = `معاينة برواز ${label}`;
-      } else {
-        ctx.fillStyle = '#0c3b24';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.strokeStyle = '#d4af37';
-        ctx.lineWidth = 10;
-        ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
-        ctx.fillStyle = '#f5d76e';
-        ctx.textAlign = 'center';
-        ctx.font = 'bold 34px Tahoma, sans-serif';
-        ctx.fillText(`اختر صورة ${label}`, canvas.width / 2, canvas.height / 2);
-        status.textContent = `لم يتم تحميل صورة ${label} بعد.`;
+      if (logoImg && logoImg.complete && logoImg.naturalWidth > 0) {
+        ctx.drawImage(logoImg, (w - 110) / 2, 34, 110, 110);
       }
+
+      ctx.fillStyle = '#f5d76e';
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 30px Tahoma, sans-serif';
+      ctx.fillText('زرعك في أمان مع الولاء والانتماء', w / 2, 182);
+
+      if (outroCompactQr && outroCompactQr.complete && outroCompactQr.naturalWidth > 0) {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect((w - 156) / 2, 204, 156, 156);
+        ctx.drawImage(outroCompactQr, (w - 140) / 2, 212, 140, 140);
+      }
+
+      ctx.fillStyle = '#d5e5dc';
+      ctx.font = '22px Tahoma, sans-serif';
+      ctx.fillText('امسح الكود لزيارة المتجر الإلكتروني', w / 2, 395);
+
+      const bx = 42, by = 422, bw = w - 84, bh = h - 515;
+      ctx.fillStyle = 'rgba(0,0,0,0.28)';
+      ctx.fillRect(bx, by, bw, bh);
+      if (frameImg && frameImg.complete && frameImg.naturalWidth > 0) {
+        const scale = Math.max(bw / frameImg.width, bh / frameImg.height);
+        const dw = frameImg.width * scale;
+        const dh = frameImg.height * scale;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(bx, by, bw, bh);
+        ctx.clip();
+        ctx.drawImage(frameImg, bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh);
+        ctx.restore();
+      }
+      ctx.strokeStyle = '#d4af37';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(bx, by, bw, bh);
+
+      const phoneText = outroCompactPhoneText.textContent || '01070025886';
+      ctx.fillStyle = '#f5d76e';
+      ctx.font = 'bold 28px Tahoma, sans-serif';
+      ctx.fillText(`تواصل: ${phoneText}`, w / 2, h - 42);
     }
 
-    document.getElementById('previewIntroBtn').onclick = () => previewFrame('introFramePreview', 'الافتتاحية');
-    document.getElementById('previewOutroBtn').onclick = () => previewFrame('outroFramePreview', 'الختامية');
-    previewFrame('introFramePreview', 'الافتتاحية');
+    document.getElementById('previewIntroBtn').onclick = () => {
+      drawFullIntroCanvas(introFullPreview);
+      document.getElementById('reelStatus').textContent = 'معاينة الافتتاحية الكاملة';
+    };
+    document.getElementById('previewOutroBtn').onclick = () => {
+      drawCompactOutroCanvas(outroCompactPreview);
+      document.getElementById('reelStatus').textContent = 'معاينة الختامية المدمجة';
+    };
+    drawFullIntroCanvas(introFullPreview);
 
     // === المصحف والصوت أوفلاين ===
     const SURAHS = [
