@@ -1,12 +1,12 @@
 {
-  "name": "الولاء والانتماء للخدمات والاستشارات الزراعية",
-  "short_name": "الولاء للقرآن",
-  "start_url": "./",
-  "scope": "./",
+  "name": "الولاء والانتماء للخدمات والاستشارات الزراعية — صانع الريلز والمصحف",
+  "short_name": "الولاء والانتماء",
+  "description": "تطبيق ويب تقدمي للمصحف التفاعلي وصناعة الريلز القرآنية مع العمل أوفلاين.",
+  "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#042415",
-  "theme_color": "#073b22",
+  "background_color": "#0c3b24",
+  "theme_color": "#0c3b24",
   "dir": "rtl",
   "lang": "ar",
   "icons": [
@@ -14,7 +14,7 @@
       "src": "./logo.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
       "src": "./logo.png",
