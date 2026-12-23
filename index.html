@@ -9,7 +9,7 @@
   <link rel="icon" href="./logo.png" type="image/png" />
   <style>
     :root {
-      --bg-dark: #072617;
+      --bg-dark: #062114;
       --bg-card: #0c3b24;
       --bg-card-soft: #114c2f;
       --gold: #d4af37;
@@ -17,6 +17,8 @@
       --text-main: #ffffff;
       --text-muted: #d5e5dc;
       --danger: #8b1e1e;
+      --wa: #156b3a;
+      --wa-border: #4cd97b;
     }
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body {
@@ -32,6 +34,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+      padding-bottom: 24px;
     }
     .card {
       background: var(--bg-card);
@@ -108,7 +111,7 @@
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .btn {
       width: 100%;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border-radius: 999px;
       border: 1.5px solid var(--gold);
       font-weight: bold;
@@ -116,9 +119,54 @@
       cursor: pointer;
       color: #fff;
       background: var(--bg-card-soft);
+      text-align: center;
+      text-decoration: none;
+      display: block;
     }
     .btn-gold { background: linear-gradient(135deg, #f5d76e, #c99d2e); color: #072617; }
+    .btn-wa { background: var(--wa); border-color: var(--wa-border); color: #fff; }
     .btn-danger { background: var(--danger); border-color: #d96b6b; }
+    .sub-box {
+      border: 1px solid rgba(212,175,55,0.45);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      background: rgba(0,0,0,0.18);
+    }
+    .sub-box h3 { margin: 0 0 8px; font-size: 14px; color: var(--gold-light); text-align: center; }
+    .frame-box {
+      width: 100%;
+      max-width: 240px;
+      aspect-ratio: 9 / 16;
+      margin: 10px auto;
+      border: 4px solid var(--gold);
+      border-radius: 14px;
+      background: var(--bg-card);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+    .frame-box img { width: 100%; height: 100%; object-fit: contain; }
+    .frame-hint { color: var(--gold-light); font-size: 13px; padding: 12px; text-align: center; }
+    canvas#reelCanvas {
+      width: 100%;
+      max-width: 300px;
+      display: block;
+      margin: 10px auto;
+      border-radius: 12px;
+      border: 2px solid var(--gold);
+      background: var(--bg-card);
+    }
+    video#reelVideoPlayer {
+      width: 100%;
+      border-radius: 12px;
+      border: 2px solid var(--gold);
+      background: #072617;
+      display: block;
+    }
     .ayah-box {
       background: #f8f3e3;
       color: #102a1d;
@@ -145,33 +193,12 @@
       margin: 0 3px;
       color: #0c3b24;
     }
-    canvas#reelCanvas {
-      width: 100%;
-      max-width: 300px;
-      display: block;
-      margin: 10px auto;
-      border-radius: 12px;
-      border: 2px solid var(--gold);
-      background: #0c3b24;
-    }
-    .progress-text {
-      font-size: 12px;
-      color: var(--gold-light);
-      text-align: center;
-      margin-top: 6px;
-    }
-    .sub-box {
-      border: 1px solid rgba(212,175,55,0.45);
-      border-radius: 12px;
-      padding: 10px;
-      margin-top: 10px;
-      background: rgba(0,0,0,0.18);
-    }
-    .sub-box h3 { margin: 0 0 6px; font-size: 14px; color: var(--gold-light); }
+    .progress-text { font-size: 12px; color: var(--gold-light); text-align: center; margin-top: 6px; }
   </style>
 </head>
 <body>
   <div class="app-shell">
+    <!-- الهيدر -->
     <div class="card">
       <div class="header">
         <img src="./logo.png" alt="شعار الولاء والانتماء" class="logo" onerror="this.style.visibility='hidden'" />
@@ -184,6 +211,7 @@
       </div>
     </div>
 
+    <!-- بيانات التواصل -->
     <div class="card">
       <div class="info-grid">
         <div class="info-box">
@@ -199,6 +227,7 @@
       </div>
     </div>
 
+    <!-- التبويبات -->
     <div class="tabs">
       <button class="tab-btn active" data-tab="reels">الريلز</button>
       <button class="tab-btn" data-tab="mushaf">المصحف</button>
@@ -206,57 +235,76 @@
       <button class="tab-btn" data-tab="ruqyah">الرقية</button>
     </div>
 
+    <!-- تبويب الريلز والمشغل التفاعلي -->
     <div class="card section active" id="tab-reels">
+      <!-- شاشة العرض التفاعلية + الأزرار تحتها مباشرة -->
       <div class="sub-box">
-        <h3>إعدادات شريحة الافتتاحية (حرية كاملة)</h3>
-        <label>نوع الافتتاحية</label>
-        <select id="introMode">
-          <option value="image">صورة مخصصة (splash.png أو من جهازك)</option>
-          <option value="template">قالب نصي حر (تعديل النصوص)</option>
-          <option value="none">إيقاف الافتتاحية تماماً</option>
-        </select>
-        <label>اختيار صورة افتتاحية من الجهاز (اختياري)</label>
-        <input type="file" id="introImageInput" accept="image/*" />
-        <div id="introTemplateFields">
-          <label>عنوان الافتتاحية</label>
-          <input type="text" id="introTitle" value="الولاء والانتماء" />
-          <label>السطر الفرعي</label>
-          <input type="text" id="introSubtitle" value="للخدمات والاستشارات الزراعية" />
-          <label>رقم التواصل</label>
-          <input type="text" id="introPhone" value="01070025886" />
+        <h3>مشغل الريل التفاعلي (العرض شغال + أزرار تحته)</h3>
+        <video id="reelVideoPlayer" controls playsinline></video>
+        <label>اختر فيديو من الجهاز للتشغيل هنا (اختياري)</label>
+        <input type="file" id="loadReelFileInput" accept="video/*" />
+        <div style="margin-top:10px; display:flex; flex-direction:column; gap:8px;">
+          <a id="playerStoreBtn" href="#" target="_blank" rel="noopener" class="btn btn-gold">
+            دخول المتجر الإلكتروني
+          </a>
+          <a id="playerWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-wa">
+            تواصل مباشر عبر واتساب (01070025886)
+          </a>
         </div>
       </div>
 
+      <!-- برواز شاشة الافتتاحية -->
       <div class="sub-box">
-        <h3>إعدادات شريحة الختامية (حرية كاملة)</h3>
-        <label>نوع الختامية</label>
-        <select id="outroMode">
-          <option value="image">صورة مخصصة (outro.png أو من جهازك)</option>
-          <option value="template">قالب نصي حر + تواصل</option>
-          <option value="none">إيقاف الختامية تماماً</option>
-        </select>
-        <label>اختيار صورة ختامية من الجهاز (اختياري)</label>
-        <input type="file" id="outroImageInput" accept="image/*" />
-        <div id="outroTemplateFields">
-          <label>عنوان الختامية</label>
-          <input type="text" id="outroTitle" value="زرعك في أمان مع الولاء والانتماء" />
-          <label>العنوان والسطر الفرعي</label>
-          <input type="text" id="outroSubtitle" value="المنيا - ملوي - قرية تندة • 01070025886" />
+        <h3>برواز الافتتاحية (صورة قابلة للتغيير)</h3>
+        <div class="frame-box" onclick="document.getElementById('introFrameInput').click()">
+          <img id="introFramePreview" src="./splash.png" alt="صورة الافتتاحية" onerror="this.style.display='none'; document.getElementById('introFrameHint').style.display='block';" />
+          <span id="introFrameHint" class="frame-hint" style="display:none;">اضغط هنا لاختيار صورة الافتتاحية</span>
+        </div>
+        <input type="file" id="introFrameInput" accept="image/*" style="display:none;" />
+        <div class="row-2">
+          <button class="btn btn-gold" type="button" onclick="document.getElementById('introFrameInput').click()">تغيير الصورة</button>
+          <button class="btn btn-danger" type="button" id="clearIntroFrameBtn">استعادة الافتراضية</button>
         </div>
       </div>
 
-      <div class="row-2" style="margin-top: 12px;">
-        <button class="btn" id="previewIntroBtn">معاينة الافتتاحية</button>
-        <button class="btn" id="previewOutroBtn">معاينة الختامية</button>
-      </div>
-      <div style="margin-top: 8px;">
-        <button class="btn btn-gold" id="resetSlidesBtn">استعادة الصور الافتراضية (splash / outro)</button>
+      <!-- برواز شاشة الختامية -->
+      <div class="sub-box">
+        <h3>برواز الختامية (صورة قابلة للتغيير)</h3>
+        <div class="frame-box" onclick="document.getElementById('outroFrameInput').click()">
+          <img id="outroFramePreview" src="./outro.png" alt="صورة الختامية" onerror="this.style.display='none'; document.getElementById('outroFrameHint').style.display='block';" />
+          <span id="outroFrameHint" class="frame-hint" style="display:none;">اضغط هنا لاختيار صورة الختامية</span>
+        </div>
+        <input type="file" id="outroFrameInput" accept="image/*" style="display:none;" />
+        <div class="row-2">
+          <button class="btn btn-gold" type="button" onclick="document.getElementById('outroFrameInput').click()">تغيير الصورة</button>
+          <button class="btn btn-danger" type="button" id="clearOutroFrameBtn">استعادة الافتراضية</button>
+        </div>
       </div>
 
-      <canvas id="reelCanvas" width="720" height="1280"></canvas>
-      <div class="progress-text" id="reelStatus">جاهز للمعاينة والتخصيص</div>
+      <!-- إعدادات روابط المتجر والواتساب -->
+      <div class="sub-box">
+        <h3>إعدادات أزرار المتجر والواتساب</h3>
+        <label>رابط المتجر الإلكتروني</label>
+        <input type="url" id="storeUrlInput" placeholder="https://example.com/store" />
+        <label>رقم الواتساب (دولي بدون أصفار)</label>
+        <input type="text" id="whatsappPhoneInput" value="201070025886" />
+        <label>رسالة واتساب جاهزة</label>
+        <input type="text" id="whatsappMsgInput" value="السلام عليكم مهندس وليد، محتاج استشارة زراعية من الولاء والانتماء" />
+      </div>
+
+      <!-- معاينة الكانفاس -->
+      <div class="sub-box">
+        <h3>معاينة سريعة للبروازين</h3>
+        <div class="row-2">
+          <button class="btn" type="button" id="previewIntroBtn">معاينة الافتتاحية</button>
+          <button class="btn" type="button" id="previewOutroBtn">معاينة الختامية</button>
+        </div>
+        <canvas id="reelCanvas" width="720" height="1280"></canvas>
+        <div class="progress-text" id="reelStatus">جاهز للمعاينة</div>
+      </div>
     </div>
 
+    <!-- تبويب المصحف -->
     <div class="card section" id="tab-mushaf">
       <div class="row-2">
         <div>
@@ -273,36 +321,32 @@
           </select>
         </div>
       </div>
-
       <div class="row-2" style="margin-top: 10px;">
-        <button class="btn btn-gold" id="loadSurahBtn">فتح السورة</button>
-        <button class="btn" id="downloadOfflineBtn">تحميل السورة أوفلاين (صوت + نص)</button>
+        <button class="btn btn-gold" type="button" id="loadSurahBtn">فتح السورة</button>
+        <button class="btn" type="button" id="downloadOfflineBtn">تحميل السورة أوفلاين (صوت + نص)</button>
       </div>
-
       <div class="row-2" style="margin-top: 8px;">
-        <button class="btn" id="playAudioBtn">تشغيل التلاوة</button>
-        <button class="btn btn-danger" id="stopAudioBtn">إيقاف</button>
+        <button class="btn" type="button" id="playAudioBtn">تشغيل التلاوة</button>
+        <button class="btn btn-danger" type="button" id="stopAudioBtn">إيقاف</button>
       </div>
-
       <div class="progress-text" id="mushafStatus">اختر السورة واضغط فتح أو تحميل أوفلاين</div>
       <div class="ayah-box" id="ayahContainer">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
       <audio id="quranAudio" preload="auto"></audio>
     </div>
 
+    <!-- تبويب التفسير -->
     <div class="card section" id="tab-tafsir">
-      <h3 style="margin-top:0; color:var(--gold-light);">التفسير الميسر</h3>
-      <p style="font-size:13px; color:var(--text-muted);">
-        افتح أي سورة في تبويب «المصحف» واضغط على أي آية لقراءة نصها والاستماع لتلاوتها، ومع الاتصال الأول بالنت يتم حفظ البيانات محلياً في الكاش.
-      </p>
+      <h3 style="margin-top:0; color:var(--gold-light);">التفسير وعرض الآية</h3>
       <div class="ayah-box" id="tafsirBox" style="font-size:16px; line-height:1.8;">
-        اضغط على أي آية من المصحف لعرضها هنا.
+        اضغط على أي آية من تبويب «المصحف» لعرضها هنا.
       </div>
     </div>
 
+    <!-- تبويب الرقية -->
     <div class="card section" id="tab-ruqyah">
-      <h3 style="margin-top:0; color:var(--gold-light);">الرقية الشرعية (تعمل أوفلاين)</h3>
-      <div class="ayah-box" id="ruqyahContainer" style="font-size:18px;">
-        جاري تجهيز آيات الرقية الشرعية...
+      <h3 style="margin-top:0; color:var(--gold-light);">الرقية الشرعية (بدون نت)</h3>
+      <div class="ayah-box" style="font-size:17px; line-height:1.9;">
+        اختر سورة الفاتحة أو الفلق أو الناس أو الإخلاص من تبويب «المصحف» واضغط «تحميل السورة أوفلاين» لتصفحها والاستماع إليها في أي وقت بدون إنترنت.
       </div>
     </div>
   </div>
@@ -331,152 +375,144 @@
       });
     });
 
-    const SLIDE_KEYS = {
-      introMode: 'alwalaa_intro_mode',
-      outroMode: 'alwalaa_outro_mode',
-      introImg: 'alwalaa_intro_img',
-      outroImg: 'alwalaa_outro_img'
-    };
+    // === مشغل الريل التفاعلي + مزامنة الأزرار ===
+    const reelVideoPlayer = document.getElementById('reelVideoPlayer');
+    document.getElementById('loadReelFileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      reelVideoPlayer.src = URL.createObjectURL(file);
+      reelVideoPlayer.play().catch(() => {});
+    });
 
-    const introModeEl = document.getElementById('introMode');
-    const outroModeEl = document.getElementById('outroMode');
-    introModeEl.value = localStorage.getItem(SLIDE_KEYS.introMode) || 'image';
-    outroModeEl.value = localStorage.getItem(SLIDE_KEYS.outroMode) || 'image';
+    const STORE_KEY = 'alwalaa_store_url';
+    const WA_PHONE_KEY = 'alwalaa_wa_phone';
+    const WA_MSG_KEY = 'alwalaa_wa_msg';
 
-    function toggleTemplateFields() {
-      document.getElementById('introTemplateFields').style.display = introModeEl.value === 'template' ? 'block' : 'none';
-      document.getElementById('outroTemplateFields').style.display = outroModeEl.value === 'template' ? 'block' : 'none';
+    const storeUrlInput = document.getElementById('storeUrlInput');
+    const whatsappPhoneInput = document.getElementById('whatsappPhoneInput');
+    const whatsappMsgInput = document.getElementById('whatsappMsgInput');
+    const playerStoreBtn = document.getElementById('playerStoreBtn');
+    const playerWaBtn = document.getElementById('playerWaBtn');
+
+    storeUrlInput.value = localStorage.getItem(STORE_KEY) || '';
+    whatsappPhoneInput.value = localStorage.getItem(WA_PHONE_KEY) || '201070025886';
+    whatsappMsgInput.value = localStorage.getItem(WA_MSG_KEY) || 'السلام عليكم مهندس وليد، محتاج استشارة زراعية من الولاء والانتماء';
+
+    function syncPlayerCtas() {
+      const store = storeUrlInput.value.trim();
+      const phone = whatsappPhoneInput.value.replace(/\D/g, '');
+      const msg = encodeURIComponent(whatsappMsgInput.value.trim());
+
+      localStorage.setItem(STORE_KEY, store);
+      localStorage.setItem(WA_PHONE_KEY, phone);
+      localStorage.setItem(WA_MSG_KEY, whatsappMsgInput.value);
+
+      if (store) {
+        playerStoreBtn.href = store.startsWith('http') ? store : `https://${store}`;
+        playerStoreBtn.style.opacity = '1';
+        playerStoreBtn.style.pointerEvents = 'auto';
+      } else {
+        playerStoreBtn.href = '#';
+        playerStoreBtn.style.opacity = '0.55';
+        playerStoreBtn.style.pointerEvents = 'none';
+      }
+      playerWaBtn.href = phone ? `https://wa.me/${phone}?text=${msg}` : '#';
     }
-    toggleTemplateFields();
+    [storeUrlInput, whatsappPhoneInput, whatsappMsgInput].forEach(el => {
+      el.addEventListener('input', syncPlayerCtas);
+    });
+    syncPlayerCtas();
 
-    introModeEl.onchange = () => {
-      localStorage.setItem(SLIDE_KEYS.introMode, introModeEl.value);
-      toggleTemplateFields();
-    };
-    outroModeEl.onchange = () => {
-      localStorage.setItem(SLIDE_KEYS.outroMode, outroModeEl.value);
-      toggleTemplateFields();
-    };
+    // === برواز الافتتاحية وبرواز الختامية ===
+    function setupFrame(storageKey, inputId, previewId, hintId, clearBtnId, fallbackSrc) {
+      const input = document.getElementById(inputId);
+      const preview = document.getElementById(previewId);
+      const hint = document.getElementById(hintId);
+      const clearBtn = document.getElementById(clearBtnId);
 
-    function bindImageUpload(inputId, storageKey) {
-      document.getElementById(inputId).addEventListener('change', (e) => {
+      const saved = localStorage.getItem(storageKey);
+      if (saved) {
+        preview.src = saved;
+        preview.style.display = 'block';
+        hint.style.display = 'none';
+      }
+
+      input.addEventListener('change', (e) => {
         const file = e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
         reader.onload = () => {
+          preview.src = reader.result;
+          preview.style.display = 'block';
+          hint.style.display = 'none';
           try {
             localStorage.setItem(storageKey, reader.result);
-            document.getElementById('reelStatus').textContent = 'تم حفظ الصورة محلياً وتعمل أوفلاين.';
+            document.getElementById('reelStatus').textContent = 'تم حفظ الصورة داخل البرواز وتعمل أوفلاين.';
           } catch (err) {
-            alert('حجم الصورة كبير على التخزين المحلي — يفضل رفعها باسم splash.png أو outro.png في المستودع.');
+            alert('حجم الصورة كبير للتخزين الدائم، هتشتغل في الجلسة دي فقط.');
           }
         };
         reader.readAsDataURL(file);
       });
-    }
-    bindImageUpload('introImageInput', SLIDE_KEYS.introImg);
-    bindImageUpload('outroImageInput', SLIDE_KEYS.outroImg);
 
-    document.getElementById('resetSlidesBtn').addEventListener('click', () => {
-      localStorage.removeItem(SLIDE_KEYS.introImg);
-      localStorage.removeItem(SLIDE_KEYS.outroImg);
-      document.getElementById('reelStatus').textContent = 'تمت استعادة splash.png و outro.png الافتراضية.';
-    });
-
-    const canvas = document.getElementById('reelCanvas');
-    const ctx = canvas.getContext('2d');
-
-    function loadSlideImage(storageKey, fallbackPath) {
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = () => resolve(img);
-        img.onerror = () => resolve(null);
-        img.src = localStorage.getItem(storageKey) || fallbackPath;
+      clearBtn.addEventListener('click', () => {
+        localStorage.removeItem(storageKey);
+        preview.src = fallbackSrc;
+        preview.style.display = 'block';
+        hint.style.display = 'none';
+        document.getElementById('reelStatus').textContent = 'تمت استعادة الصورة الافتراضية.';
       });
     }
 
-    function drawContainImage(img, bg = '#0c3b24') {
-      ctx.fillStyle = bg;
+    setupFrame('alwalaa_intro_img', 'introFrameInput', 'introFramePreview', 'introFrameHint', 'clearIntroFrameBtn', './splash.png');
+    setupFrame('alwalaa_outro_img', 'outroFrameInput', 'outroFramePreview', 'outroFrameHint', 'clearOutroFrameBtn', './outro.png');
+
+    // === معاينة البرواز على الكانفاس ===
+    const canvas = document.getElementById('reelCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function drawFrameOnCanvas(img) {
+      ctx.fillStyle = '#0c3b24';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      const scale = Math.min(canvas.width / img.width, canvas.height / img.height);
+
+      const pad = 28;
+      const maxW = canvas.width - pad * 2;
+      const maxH = canvas.height - pad * 2;
+      const scale = Math.min(maxW / img.width, maxH / img.height);
       const dw = img.width * scale;
       const dh = img.height * scale;
       ctx.drawImage(img, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
-    }
 
-    function drawTemplateCard(title, subtitle, phone) {
-      ctx.fillStyle = '#0c3b24';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.strokeStyle = '#d4af37';
       ctx.lineWidth = 10;
-      ctx.strokeRect(28, 28, canvas.width - 56, canvas.height - 56);
-
-      ctx.fillStyle = '#f5d76e';
-      ctx.textAlign = 'center';
-      ctx.font = 'bold 54px Tahoma, sans-serif';
-      ctx.fillText(title, canvas.width / 2, 560);
-
-      ctx.fillStyle = '#d5e5dc';
-      ctx.font = '32px Tahoma, sans-serif';
-      ctx.fillText(subtitle, canvas.width / 2, 640);
-
-      if (phone) {
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 42px Tahoma, sans-serif';
-        ctx.fillText(phone, canvas.width / 2, 740);
-      }
+      ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
     }
 
-    async function previewSlide(type) {
-      const mode = type === 'intro' ? introModeEl.value : outroModeEl.value;
+    function previewFrame(previewId, label) {
+      const img = document.getElementById(previewId);
       const status = document.getElementById('reelStatus');
-      if (mode === 'none') {
-        ctx.fillStyle = '#072617';
+      if (img && img.complete && img.naturalWidth > 0) {
+        drawFrameOnCanvas(img);
+        status.textContent = `معاينة برواز ${label}`;
+      } else {
+        ctx.fillStyle = '#0c3b24';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = '#d4af37';
+        ctx.lineWidth = 10;
+        ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
         ctx.fillStyle = '#f5d76e';
         ctx.textAlign = 'center';
         ctx.font = 'bold 34px Tahoma, sans-serif';
-        ctx.fillText('الشريحة موقوفة (none)', canvas.width / 2, canvas.height / 2);
-        status.textContent = 'تم إيقاف هذه الشريحة حسب اختيارك.';
-        return;
-      }
-
-      if (mode === 'image') {
-        const key = type === 'intro' ? SLIDE_KEYS.introImg : SLIDE_KEYS.outroImg;
-        const fallback = type === 'intro' ? './splash.png' : './outro.png';
-        const img = await loadSlideImage(key, fallback);
-        if (img) {
-          drawContainImage(img);
-          status.textContent = 'يتم عرض الصورة المخصصة بدون قص.';
-          return;
-        }
-        status.textContent = 'لم يتم العثور على الصورة — يتم عرض القالب النصي مؤقتاً.';
-      }
-
-      if (type === 'intro') {
-        drawTemplateCard(
-          document.getElementById('introTitle').value,
-          document.getElementById('introSubtitle').value,
-          document.getElementById('introPhone').value
-        );
-      } else {
-        drawTemplateCard(
-          document.getElementById('outroTitle').value,
-          document.getElementById('outroSubtitle').value,
-          ''
-        );
+        ctx.fillText(`اختر صورة ${label}`, canvas.width / 2, canvas.height / 2);
+        status.textContent = `لم يتم تحميل صورة ${label} بعد.`;
       }
     }
 
-    document.getElementById('previewIntroBtn').onclick = () => previewSlide('intro');
-    document.getElementById('previewOutroBtn').onclick = () => previewSlide('outro');
-    previewSlide('intro');
+    document.getElementById('previewIntroBtn').onclick = () => previewFrame('introFramePreview', 'الافتتاحية');
+    document.getElementById('previewOutroBtn').onclick = () => previewFrame('outroFramePreview', 'الختامية');
+    previewFrame('introFramePreview', 'الافتتاحية');
 
-    // عرض قائمة مختصرة للرقية من سورة الفاتحة المرجعية بدون تضمين نص قرآني كامل داخل المصدر
-    const ruqyahContainer = document.getElementById('ruqyahContainer');
-    ruqyahContainer.textContent = 'اختر سورة الفاتحة من تبويب «المصحف» واضغط «تحميل السورة أوفلاين» لقراءتها والاستماع إليها بدون إنترنت.';
-
+    // === المصحف والصوت أوفلاين ===
     const SURAHS = [
       '1. الفاتحة','2. البقرة','3. آل عمران','4. النساء','5. المائدة','6. الأنعام','7. الأعراف','8. الأنفال','9. التوبة','10. يونس',
       '11. هود','12. يوسف','13. الرعد','14. إبراهيم','15. الحجر','16. النحل','17. الإسراء','18. الكهف','19. مريم','20. طه',
@@ -507,8 +543,7 @@
     const ayahContainer = document.getElementById('ayahContainer');
 
     async function fetchSurahData(surahNum, reciter) {
-      const apiUrl = `https://api.alquran.cloud/v1/surah/${surahNum}/${reciter}`;
-      const res = await fetch(apiUrl);
+      const res = await fetch(`https://api.alquran.cloud/v1/surah/${surahNum}/${reciter}`);
       if (!res.ok) throw new Error('تعذّر جلب السورة');
       const json = await res.json();
       return json.data.ayahs;
