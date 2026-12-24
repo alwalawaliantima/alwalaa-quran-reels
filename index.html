@@ -949,6 +949,38 @@
     const cleanSurahName = (name) => String(name || "").replace(/^سُورَةُ\s*/u, "").trim();
     const getReciterMeta = (id) => EGYPT_RECITERS.find(r => r.id === id) || EGYPT_RECITERS[0];
 
+    function compressImageFile(file, maxW = 1080, maxH = 1920, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          let { width: w, height: h } = img;
+          const ratio = Math.min(maxW / w, maxH / h, 1);
+          w = Math.max(1, Math.round(w * ratio));
+          h = Math.max(1, Math.round(h * ratio));
+
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+
+          try {
+            const dataUrl = canvas.toDataURL("image/jpeg", quality);
+            resolve(dataUrl);
+          } catch (e) {
+            reject(e);
+          }
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error("تعذر قراءة الصورة"));
+        };
+        img.src = url;
+      });
+    }
+
     function openMediaPopover(event, target) {
       event.stopPropagation();
       const pop = document.getElementById("mediaPopover");
@@ -1187,7 +1219,13 @@
     function saveCurrentPreset() {
       const caption = (document.getElementById("reelCaption").value || "").trim() || `منتج ${getPresetProducts().length + 1}`;
       const list = [{ caption, img: state.productImages[0] || "" }, ...getPresetProducts()].slice(0, 8);
-      localStorage.setItem("alwalaa_presets", JSON.stringify(list)); renderPresetProducts(); setStatus("تم حفظ قالب المنتج.");
+      try {
+        localStorage.setItem("alwalaa_presets", JSON.stringify(list));
+        renderPresetProducts();
+        setStatus("تم حفظ قالب المنتج.");
+      } catch (_) {
+        setStatus("تعذر حفظ القالب؛ مساحة التخزين المحلية ممتلئة.");
+      }
     }
     function applyPresetProduct(idx) {
       const item = getPresetProducts()[Number(idx)]; if (!item) return;
@@ -1250,23 +1288,72 @@
       if (cached) state.surahs = JSON.parse(cached);
       if (!state.surahs.length && navigator.onLine) {
         const json = await (await fetch("https://api.alquran.cloud/v1/surah")).json();
-        state.surahs = json.data || []; localStorage.setItem("alwalaa_surahs_v2", JSON.stringify(state.surahs));
+        state.surahs = json.data || [];
+        try { localStorage.setItem("alwalaa_surahs_v2", JSON.stringify(state.surahs)); } catch (_) {}
       }
       filterSurahSelect("reelSurahSelect", "");
       filterSurahSelect("tafsirSurahSelect", "");
       filterMushafSurahs("");
     }
 
-    function triggerMedia(target) { state.mediaTarget = target; const input = document.getElementById("mediaInput"); input.accept = target === "customAudio" ? "audio/*,video/*" : "image/*"; input.multiple = target === "products"; input.value = ""; input.click(); }
+    function triggerMedia(target) {
+      state.mediaTarget = target;
+      const input = document.getElementById("mediaInput");
+      input.accept = target === "customAudio" ? "audio/*,video/*" : "image/*";
+      input.multiple = target === "products";
+      input.value = "";
+      input.click();
+    }
+
     document.getElementById("mediaInput").addEventListener("change", (e) => {
-      const files = Array.from(e.target.files || []); if (!files.length) return;
-      if (state.mediaTarget === "customAudio") { state.customAudioUrl = URL.createObjectURL(files[0]); document.getElementById("customAudioName").textContent = files[0].name; detectAudioDuration(); return; }
-      if (state.mediaTarget === "products") {
-        Promise.all(files.map(f => new Promise(res => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.readAsDataURL(f); }))).then(imgs => {
-          state.productImages = imgs; const img = document.getElementById("reelBgImg"); img.src = imgs[0]; img.style.display = "block"; document.getElementById("reelPlaceholder").style.display = "none"; setStatus(`تم تحميل ${imgs.length} صورة منتج.`);
-        }); return;
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const target = state.mediaTarget;
+
+      if (target === "customAudio") {
+        state.customAudioUrl = URL.createObjectURL(files[0]);
+        document.getElementById("customAudioName").textContent = files[0].name;
+        detectAudioDuration();
+        return;
       }
-      const reader = new FileReader(); reader.onload = () => { localStorage.setItem(`alwalaa_${state.mediaTarget}`, String(reader.result)); applyMedia(); setStatus("تم تحديث الصورة."); }; reader.readAsDataURL(files[0]);
+
+      if (target === "products") {
+        Promise.all(files.map(f => compressImageFile(f, 1080, 1440, 0.8).catch(() => new Promise(res => {
+          const r = new FileReader();
+          r.onload = () => res(String(r.result));
+          r.readAsDataURL(f);
+        })))).then(imgs => {
+          state.productImages = imgs;
+          const img = document.getElementById("reelBgImg");
+          img.src = imgs[0];
+          img.style.display = "block";
+          document.getElementById("reelPlaceholder").style.display = "none";
+          setStatus(`تم تحميل ${imgs.length} صورة منتج.`);
+        });
+        return;
+      }
+
+      const isIntro = target === "introImg";
+      const maxW = isIntro ? 1080 : 900;
+      const maxH = isIntro ? 1920 : 900;
+      const qualities = [0.82, 0.68, 0.52];
+
+      const trySaveCompressed = async () => {
+        for (const q of qualities) {
+          const dataUrl = await compressImageFile(files[0], maxW, maxH, q);
+          try {
+            localStorage.setItem(`alwalaa_${target}`, dataUrl);
+            applyMedia();
+            setStatus("تم حفظ الصورة وتحديث المعاينة.");
+            return;
+          } catch (_) {
+            // جرّب ضغطاً أعلى في المحاولة التالية
+          }
+        }
+        setStatus("مساحة التخزين المحلية ممتلئة؛ احذف صوراً قديمة أو قوالب ثم أعد المحاولة.");
+      };
+
+      trySaveCompressed().catch(() => setStatus("تعذر فتح الصورة المختارة؛ جرّب صورة JPG أو PNG أخرى."));
     });
 
     function applyMedia() {
@@ -1300,7 +1387,8 @@
     async function fetchSurahEdition(surah, edition) {
       const key = `alwalaa_ed_${surah}_${edition}`; const cached = localStorage.getItem(key); if (cached) return JSON.parse(cached);
       const ayahs = ((await (await fetch(`https://api.alquran.cloud/v1/surah/${surah}/${edition}`)).json()).data || {}).ayahs || [];
-      localStorage.setItem(key, JSON.stringify(ayahs)); return ayahs;
+      try { localStorage.setItem(key, JSON.stringify(ayahs)); } catch (_) {}
+      return ayahs;
     }
     function setReelSubtitle(text) { state.currentSubtitle = text || ""; document.getElementById("reelSubtitle").textContent = state.currentSubtitle; }
 
@@ -1515,6 +1603,9 @@
       const introSec = cardPrefs.introSec;
       const outroSec = cardPrefs.outroSec;
 
+      if (introSec > 0) drawIntroFrameOnly(ctx, imgIntro);
+      else drawReelCanvas(ctx, imgBg, imgLogo, imgSide, state.currentSubtitle);
+
       const tracks = [...canvas.captureStream(isHigh ? 30 : 24).getVideoTracks()];
       const mode = document.getElementById("audioSourceSelect").value;
       const sourceItems = mode === "device" && state.customAudioUrl ? [{ audio: state.customAudioUrl, fallbackAudio: "" }] : mode === "url" && state.remoteAudioUrl ? [{ audio: state.remoteAudioUrl, fallbackAudio: "" }] : state.reelItems;
@@ -1614,13 +1705,15 @@
       container.innerHTML = html;
     }
     async function loadMushafPage(page = 1) {
-      page = Math.min(604, Math.max(1, Number(page) || 1)); state.mushafPage = page; document.getElementById("mushafPageInput").value = page; localStorage.setItem("alwalaa_mushaf_page", String(page));
+      page = Math.min(604, Math.max(1, Number(page) || 1)); state.mushafPage = page; document.getElementById("mushafPageInput").value = page;
+      try { localStorage.setItem("alwalaa_mushaf_page", String(page)); } catch (_) {}
       const reciter = document.getElementById("quranReciterSelect").value || "ar.husary"; const key = `alwalaa_page_v2_${page}_${reciter}`;
       if (localStorage.getItem(key)) { state.mushafAyahs = JSON.parse(localStorage.getItem(key)); return renderMushafSheet(); }
       const [txtRes, audRes] = await Promise.all([fetch(`https://api.alquran.cloud/v1/page/${page}/quran-uthmani`), fetch(`https://api.alquran.cloud/v1/page/${page}/${reciter}`)]);
       const tList = ((await txtRes.json()).data || {}).ayahs || []; const aList = ((await audRes.json()).data || {}).ayahs || [];
       state.mushafAyahs = tList.map((a, idx) => ({ numberInSurah: a.numberInSurah, text: a.text, surahName: cleanSurahName(a.surah && a.surah.name), juz: a.juz, hizb: Math.max(1, Math.ceil((a.hizbQuarter || 1) / 4)), audio: aList[idx] ? aList[idx].audio : "", fallbackAudio: buildEveryAyahUrl(reciter, a.surah ? a.surah.number : 1, a.numberInSurah) }));
-      localStorage.setItem(key, JSON.stringify(state.mushafAyahs)); renderMushafSheet();
+      try { localStorage.setItem(key, JSON.stringify(state.mushafAyahs)); } catch (_) {}
+      renderMushafSheet();
     }
     function playMushafAyah(i) { startQueue(state.mushafAyahs, "mushaf", i); }
     function playMushafPageSequence() { startQueue(state.mushafAyahs, "mushaf", 0); }
