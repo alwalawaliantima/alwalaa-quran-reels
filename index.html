@@ -109,6 +109,7 @@
       font-size: 13px;
     }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .btn {
       width: 100%;
       padding: 11px 12px;
@@ -301,7 +302,6 @@
 
     <!-- تبويب الريلز والمشغل التفاعلي -->
     <div class="card section active" id="tab-reels">
-      <!-- مشغل الريل التفاعلي + أزرار المتجر والواتساب تحته -->
       <div class="sub-box">
         <h3>مشغل الريل التفاعلي (العرض شغال + أزرار تحته)</h3>
         <video id="reelVideoPlayer" controls playsinline></video>
@@ -369,15 +369,28 @@
         <input type="text" id="whatsappMsgInput" value="السلام عليكم مهندس وليد، محتاج استشارة زراعية من الولاء والانتماء" />
       </div>
 
-      <!-- معاينة التصدير على الكانفاس -->
+      <!-- معاينة وتصدير الفيديو على الكانفاس -->
       <div class="sub-box">
-        <h3>معاينة الافتتاحية والختامية للتصدير</h3>
+        <h3>معاينة وتصدير الريل</h3>
+        <label>عنوان / بطاقة المحتوى في منتصف الفيديو</label>
+        <input type="text" id="reelCaptionInput" value="الولاء والانتماء — استشارات ومنتجات زراعية مضمونة" />
         <div class="row-2">
+          <div>
+            <label>مدة الافتتاحية (ثواني)</label>
+            <input type="number" id="introSecInput" value="3" min="1" max="10" />
+          </div>
+          <div>
+            <label>مدة الختامية (ثواني)</label>
+            <input type="number" id="outroSecInput" value="4" min="1" max="12" />
+          </div>
+        </div>
+        <div class="row-3" style="margin-top: 10px;">
           <button class="btn" type="button" id="previewIntroBtn">معاينة الافتتاحية</button>
           <button class="btn" type="button" id="previewOutroBtn">معاينة الختامية</button>
+          <button class="btn btn-gold" type="button" id="exportReelBtn">تصدير الفيديو</button>
         </div>
         <canvas id="reelCanvas" width="720" height="1280"></canvas>
-        <div class="progress-text" id="reelStatus">جاهز للمعاينة</div>
+        <div class="progress-text" id="reelStatus">جاهز للمعاينة والتصدير</div>
       </div>
     </div>
 
@@ -452,7 +465,6 @@
       });
     });
 
-    // === مشغل الريل التفاعلي + مزامنة الأزرار ===
     const reelVideoPlayer = document.getElementById('reelVideoPlayer');
     document.getElementById('loadReelFileInput').addEventListener('change', (e) => {
       const file = e.target.files[0];
@@ -477,6 +489,14 @@
     whatsappPhoneInput.value = localStorage.getItem(WA_PHONE_KEY) || '201070025886';
     whatsappMsgInput.value = localStorage.getItem(WA_MSG_KEY) || 'السلام عليكم مهندس وليد، محتاج استشارة زراعية من الولاء والانتماء';
 
+    function formatEgPhone(raw) {
+      const digits = String(raw || '').replace(/\D/g, '');
+      if (!digits) return '01070025886';
+      if (digits.startsWith('20') && digits.length === 12) return '0' + digits.slice(2);
+      if (digits.startsWith('0')) return digits;
+      return '0' + digits;
+    }
+
     function syncPlayerCtas() {
       const store = storeUrlInput.value.trim();
       const phone = whatsappPhoneInput.value.replace(/\D/g, '');
@@ -499,14 +519,13 @@
 
       const qrTarget = store ? (store.startsWith('http') ? store : `https://${store}`) : `https://wa.me/${phone || '201070025886'}`;
       outroCompactQr.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(qrTarget)}`;
-      outroCompactPhoneText.textContent = phone.startsWith('20') ? phone.slice(2) : (phone || '01070025886');
+      outroCompactPhoneText.textContent = formatEgPhone(phone);
     }
     [storeUrlInput, whatsappPhoneInput, whatsappMsgInput].forEach(el => {
       el.addEventListener('input', syncPlayerCtas);
     });
     syncPlayerCtas();
 
-    // === الشاشة الافتتاحية (صورة كاملة بدون أي إطارات أو نصوص) ===
     const INTRO_FULL_KEY = 'alwalaa_intro_img';
     const introFullInput = document.getElementById('introFullInput');
     const introFullPreview = document.getElementById('introFullPreview');
@@ -545,7 +564,6 @@
       document.getElementById('reelStatus').textContent = 'تمت استعادة صورة الافتتاحية الافتراضية.';
     });
 
-    // === برواز صورة الشاشة الختامية ===
     const COMPACT_IMG_KEY = 'alwalaa_outro_compact_img';
     const outroCompactInput = document.getElementById('outroCompactInput');
     const outroCompactPreview = document.getElementById('outroCompactPreview');
@@ -584,14 +602,14 @@
       document.getElementById('reelStatus').textContent = 'تم حذف صورة برواز الختامية.';
     });
 
-    // === رسم التصدير على الكانفاس ===
     const canvas = document.getElementById('reelCanvas');
     const ctx = canvas.getContext('2d');
     const logoImg = document.querySelector('.logo');
 
-    function drawFullIntroCanvas(img) {
+    function drawFullIntroCanvas(img = introFullPreview) {
       const w = canvas.width, h = canvas.height;
-      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = '#072617';
+      ctx.fillRect(0, 0, w, h);
       if (!img || !img.complete || img.naturalWidth === 0) return;
       const scale = Math.max(w / img.width, h / img.height);
       const dw = img.width * scale;
@@ -599,7 +617,41 @@
       ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
     }
 
-    function drawCompactOutroCanvas(frameImg) {
+    function drawContentSlideCanvas(captionText) {
+      const w = canvas.width, h = canvas.height;
+      ctx.fillStyle = '#0c3b24';
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = '#d4af37';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(18, 18, w - 36, h - 36);
+
+      if (logoImg && logoImg.complete && logoImg.naturalWidth > 0) {
+        ctx.drawImage(logoImg, (w - 150) / 2, 110, 150, 150);
+      }
+
+      ctx.fillStyle = '#f5d76e';
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 38px Tahoma, sans-serif';
+      ctx.fillText('الولاء والانتماء', w / 2, 330);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '28px Tahoma, sans-serif';
+      const words = (captionText || '').split(' ');
+      let line = '', y = 450;
+      for (const word of words) {
+        const test = line ? `${line} ${word}` : word;
+        if (ctx.measureText(test).width > w - 100) {
+          ctx.fillText(line, w / 2, y);
+          line = word;
+          y += 46;
+        } else {
+          line = test;
+        }
+      }
+      if (line) ctx.fillText(line, w / 2, y);
+    }
+
+    function drawCompactOutroCanvas(frameImg = outroCompactPreview) {
       const w = canvas.width, h = canvas.height;
       ctx.fillStyle = '#0c3b24';
       ctx.fillRect(0, 0, w, h);
@@ -644,7 +696,7 @@
       ctx.lineWidth = 6;
       ctx.strokeRect(bx, by, bw, bh);
 
-      const phoneText = outroCompactPhoneText.textContent || '01070025886';
+      const phoneText = formatEgPhone(outroCompactPhoneText.textContent);
       ctx.fillStyle = '#f5d76e';
       ctx.font = 'bold 28px Tahoma, sans-serif';
       ctx.fillText(`تواصل: ${phoneText}`, w / 2, h - 42);
@@ -658,9 +710,65 @@
       drawCompactOutroCanvas(outroCompactPreview);
       document.getElementById('reelStatus').textContent = 'معاينة الختامية المدمجة';
     };
+    introFullPreview.addEventListener('load', () => drawFullIntroCanvas(introFullPreview));
     drawFullIntroCanvas(introFullPreview);
 
-    // === المصحف والصوت أوفلاين ===
+    let isExporting = false;
+    document.getElementById('exportReelBtn').onclick = () => {
+      if (isExporting || typeof MediaRecorder === 'undefined') return;
+      isExporting = true;
+      const statusEl = document.getElementById('reelStatus');
+      const introSec = Math.max(1, Number(document.getElementById('introSecInput').value) || 3);
+      const outroSec = Math.max(1, Number(document.getElementById('outroSecInput').value) || 4);
+      const contentSec = 3;
+      const totalSec = introSec + contentSec + outroSec;
+      const caption = document.getElementById('reelCaptionInput').value.trim();
+
+      const stream = canvas.captureStream(30);
+      const mimeTypes = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+      const mimeType = mimeTypes.find(t => MediaRecorder.isTypeSupported(t)) || '';
+      const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+      const chunks = [];
+
+      recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: mimeType || 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        reelVideoPlayer.src = url;
+        reelVideoPlayer.play().catch(() => {});
+
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `alwalaa-reel-${Date.now()}.webm`;
+        a.click();
+
+        statusEl.textContent = 'تم تصدير الفيديو وتشغيله في المشغل التفاعلي بالأعلى!';
+        isExporting = false;
+      };
+
+      recorder.start();
+      const start = performance.now();
+
+      function tick(now) {
+        const elapsed = (now - start) / 1000;
+        if (elapsed < introSec) {
+          drawFullIntroCanvas(introFullPreview);
+          statusEl.textContent = `جاري تصدير الافتتاحية... ${Math.ceil(introSec - elapsed)}ث`;
+        } else if (elapsed < introSec + contentSec) {
+          drawContentSlideCanvas(caption);
+          statusEl.textContent = 'جاري تصدير المحتوى...';
+        } else if (elapsed < totalSec) {
+          drawCompactOutroCanvas(outroCompactPreview);
+          statusEl.textContent = `جاري تصدير الختامية... ${Math.ceil(totalSec - elapsed)}ث`;
+        } else {
+          recorder.stop();
+          return;
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    };
+
     const SURAHS = [
       '1. الفاتحة','2. البقرة','3. آل عمران','4. النساء','5. المائدة','6. الأنعام','7. الأعراف','8. الأنفال','9. التوبة','10. يونس',
       '11. هود','12. يوسف','13. الرعد','14. إبراهيم','15. الحجر','16. النحل','17. الإسراء','18. الكهف','19. مريم','20. طه',
