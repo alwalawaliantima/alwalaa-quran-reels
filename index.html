@@ -34,7 +34,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      padding-bottom: 28px;
+      padding-bottom: 24px;
     }
     .card {
       background: var(--bg-card);
@@ -109,7 +109,6 @@
       font-size: 13px;
     }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .btn {
       width: 100%;
       padding: 11px 12px;
@@ -318,9 +317,9 @@
         </div>
       </div>
 
-      <!-- الشاشة الافتتاحية: صورة كاملة قابلة للتغيير في أي وقت -->
+      <!-- الشاشة الافتتاحية: صورة كاملة بدون أي نصوص أو إطارات -->
       <div class="sub-box">
-        <h3>الشاشة الافتتاحية (صورة كاملة قابلة للتغيير في أي وقت)</h3>
+        <h3>الشاشة الافتتاحية (صورة كاملة قابلة للتغيير)</h3>
         <div class="intro-full-box" onclick="document.getElementById('introFullInput').click()">
           <img id="introFullPreview" src="./splash.png" alt="صورة الافتتاحية الكاملة" onerror="this.style.display='none'; document.getElementById('introFullHint').style.display='block';" />
           <span id="introFullHint" style="display:none; color:#f5d76e; font-size:13px; text-align:center; padding:12px;">
@@ -336,7 +335,7 @@
 
       <!-- الشاشة الختامية: لوجو مصغر + سطر واحد + باركود مصغر + برواز كبير + رقم واحد بالأسفل -->
       <div class="sub-box">
-        <h3>الشاشة الختامية (برواز كبير قابل لتغيير الصور في أي وقت)</h3>
+        <h3>الشاشة الختامية (برواز كبير قابل لتغيير الصور)</h3>
         <div class="outro-stage">
           <img src="./logo.png" alt="شعار الولاء والانتماء" class="outro-logo" onerror="this.style.visibility='hidden'" />
           <div class="outro-tagline">زرعك في أمان مع الولاء والانتماء</div>
@@ -370,31 +369,15 @@
         <input type="text" id="whatsappMsgInput" value="السلام عليكم مهندس وليد، محتاج استشارة زراعية من الولاء والانتماء" />
       </div>
 
-      <!-- إعدادات التصدير ومعاينة الفيديو -->
+      <!-- معاينة التصدير على الكانفاس -->
       <div class="sub-box">
-        <h3>تصدير ومعاينة الريل (الافتتاحية + المحتوى + الختامية)</h3>
-        <label>عنوان / بطاقة المحتوى في منتصف الفيديو</label>
-        <input type="text" id="reelCaptionInput" value="الولاء والانتماء — استشارات ومنتجات زراعية مضمونة" />
+        <h3>معاينة الافتتاحية والختامية للتصدير</h3>
         <div class="row-2">
-          <div>
-            <label>مدة الافتتاحية (ثواني)</label>
-            <input type="number" id="introSecInput" value="3" min="1" max="10" />
-          </div>
-          <div>
-            <label>مدة الختامية (ثواني)</label>
-            <input type="number" id="outroSecInput" value="4" min="1" max="12" />
-          </div>
-        </div>
-        <div class="row-3" style="margin-top: 10px;">
           <button class="btn" type="button" id="previewIntroBtn">معاينة الافتتاحية</button>
           <button class="btn" type="button" id="previewOutroBtn">معاينة الختامية</button>
-          <button class="btn btn-gold" type="button" id="exportReelBtn">تصدير الفيديو</button>
         </div>
         <canvas id="reelCanvas" width="720" height="1280"></canvas>
-        <div class="progress-text" id="reelStatus">جاهز للمعاينة والتصدير</div>
-        <button class="btn btn-danger" type="button" id="forceRefreshAppBtn" style="margin-top: 10px;">
-          تحديث قسري ومسح الكاش القديم
-        </button>
+        <div class="progress-text" id="reelStatus">جاهز للمعاينة</div>
       </div>
     </div>
 
@@ -446,32 +429,11 @@
   </div>
 
   <script>
-    const APP_BUILD_VER = '2026-12-24-v3';
-
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register(`./sw.js?v=${encodeURIComponent(APP_BUILD_VER)}`).catch(console.warn);
+        navigator.serviceWorker.register('./sw.js').catch(console.warn);
       });
     }
-
-    // زر تحديث قسري لمسح كاش Service Worker القديم مع الحفاظ على صور المستخدم المحفوظة
-    document.getElementById('forceRefreshAppBtn').addEventListener('click', async () => {
-      try {
-        if ('caches' in window) {
-          const names = await caches.keys();
-          await Promise.all(
-            names.filter(n => n !== 'alwalaa-audio-v1').map(n => caches.delete(n))
-          );
-        }
-        if ('serviceWorker' in navigator) {
-          const regs = await navigator.serviceWorker.getRegistrations();
-          await Promise.all(regs.map(r => r.unregister()));
-        }
-      } catch (_) {}
-      const url = new URL(window.location.href);
-      url.searchParams.set('v', Date.now().toString());
-      window.location.replace(url.toString());
-    });
 
     function updateOnlineStatus() {
       const el = document.getElementById('netStatus');
@@ -490,25 +452,10 @@
       });
     });
 
-    // === مصدر الصور الحي (يتحدث فوراً عند أي تغيير) ===
-    const LIVE_MEDIA = { introImg: null, outroImg: null, logoImg: null, qrImg: null };
-    const KEYS = { intro: 'alwalaa_live_intro_v1', outro: 'alwalaa_live_outro_v1' };
-
-    function loadImgFromSrc(src) {
-      return new Promise((resolve) => {
-        if (!src) return resolve(null);
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = () => resolve(img);
-        img.onerror = () => resolve(null);
-        img.src = src;
-      });
-    }
-
     // === مشغل الريل التفاعلي + مزامنة الأزرار ===
     const reelVideoPlayer = document.getElementById('reelVideoPlayer');
     document.getElementById('loadReelFileInput').addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
+      const file = e.target.files[0];
       if (!file) return;
       reelVideoPlayer.src = URL.createObjectURL(file);
       reelVideoPlayer.play().catch(() => {});
@@ -530,7 +477,7 @@
     whatsappPhoneInput.value = localStorage.getItem(WA_PHONE_KEY) || '201070025886';
     whatsappMsgInput.value = localStorage.getItem(WA_MSG_KEY) || 'السلام عليكم مهندس وليد، محتاج استشارة زراعية من الولاء والانتماء';
 
-    async function syncPlayerCtas() {
+    function syncPlayerCtas() {
       const store = storeUrlInput.value.trim();
       const phone = whatsappPhoneInput.value.replace(/\D/g, '');
       const msg = encodeURIComponent(whatsappMsgInput.value.trim());
@@ -551,80 +498,108 @@
       playerWaBtn.href = phone ? `https://wa.me/${phone}?text=${msg}` : '#';
 
       const qrTarget = store ? (store.startsWith('http') ? store : `https://${store}`) : `https://wa.me/${phone || '201070025886'}`;
-      const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrTarget)}`;
-      outroCompactQr.src = qrSrc;
-      LIVE_MEDIA.qrImg = await loadImgFromSrc(qrSrc);
+      outroCompactQr.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(qrTarget)}`;
       outroCompactPhoneText.textContent = phone.startsWith('20') ? phone.slice(2) : (phone || '01070025886');
     }
     [storeUrlInput, whatsappPhoneInput, whatsappMsgInput].forEach(el => {
-      el.addEventListener('input', () => { syncPlayerCtas(); });
+      el.addEventListener('input', syncPlayerCtas);
     });
+    syncPlayerCtas();
 
-    // === ربط الشاشتين بحرية تغيير فورية + حفظ أوفلاين ===
-    async function bindDynamicSlot({ inputId, previewId, hintId, clearId, slotKey, storageKey, fallbackSrc, statusLabel }) {
-      const input = document.getElementById(inputId);
-      const preview = document.getElementById(previewId);
-      const hint = document.getElementById(hintId);
-      const clearBtn = document.getElementById(clearId);
+    // === الشاشة الافتتاحية (صورة كاملة بدون أي إطارات أو نصوص) ===
+    const INTRO_FULL_KEY = 'alwalaa_intro_img';
+    const introFullInput = document.getElementById('introFullInput');
+    const introFullPreview = document.getElementById('introFullPreview');
+    const introFullHint = document.getElementById('introFullHint');
 
-      const applySrc = async (src, save) => {
-        const finalSrc = src || fallbackSrc || '';
-        if (preview) {
-          if (finalSrc) {
-            preview.src = finalSrc;
-            preview.style.display = 'block';
-            if (hint) hint.style.display = 'none';
-          } else {
-            preview.src = '';
-            preview.style.display = 'none';
-            if (hint) hint.style.display = 'block';
-          }
-        }
-        LIVE_MEDIA[slotKey] = await loadImgFromSrc(finalSrc);
-        if (save) {
-          try {
-            if (src) localStorage.setItem(storageKey, src);
-            else localStorage.removeItem(storageKey);
-            document.getElementById('reelStatus').textContent = `تم تحديث ${statusLabel} فوراً (متاح أوفلاين).`;
-          } catch (_) {
-            document.getElementById('reelStatus').textContent = `تم تحديث ${statusLabel} للجلسة الحالية.`;
-          }
+    const savedIntro = localStorage.getItem(INTRO_FULL_KEY);
+    if (savedIntro) {
+      introFullPreview.src = savedIntro;
+      introFullPreview.style.display = 'block';
+      introFullHint.style.display = 'none';
+    }
+
+    introFullInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        introFullPreview.src = reader.result;
+        introFullPreview.style.display = 'block';
+        introFullHint.style.display = 'none';
+        try {
+          localStorage.setItem(INTRO_FULL_KEY, reader.result);
+          document.getElementById('reelStatus').textContent = 'تم حفظ صورة الافتتاحية الكاملة أوفلاين.';
+        } catch (_) {
+          alert('حجم الصورة كبير للتخزين الدائم، هتشتغل في الجلسة الحالية فقط.');
         }
       };
+      reader.readAsDataURL(file);
+    });
 
-      const saved = localStorage.getItem(storageKey);
-      await applySrc(saved || fallbackSrc, false);
+    document.getElementById('clearIntroFullBtn').addEventListener('click', () => {
+      localStorage.removeItem(INTRO_FULL_KEY);
+      introFullPreview.src = './splash.png';
+      introFullPreview.style.display = 'block';
+      introFullHint.style.display = 'none';
+      document.getElementById('reelStatus').textContent = 'تمت استعادة صورة الافتتاحية الافتراضية.';
+    });
 
-      input?.addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => applySrc(String(reader.result), true);
-        reader.readAsDataURL(file);
-        input.value = '';
-      });
+    // === برواز صورة الشاشة الختامية ===
+    const COMPACT_IMG_KEY = 'alwalaa_outro_compact_img';
+    const outroCompactInput = document.getElementById('outroCompactInput');
+    const outroCompactPreview = document.getElementById('outroCompactPreview');
+    const outroCompactHint = document.getElementById('outroCompactHint');
 
-      clearBtn?.addEventListener('click', () => applySrc('', true));
+    const savedCompact = localStorage.getItem(COMPACT_IMG_KEY);
+    if (savedCompact) {
+      outroCompactPreview.src = savedCompact;
+      outroCompactPreview.style.display = 'block';
+      outroCompactHint.style.display = 'none';
     }
 
-    // === رسم الافتتاحية والختامية والمحتوى على الكانفاس (المصدر الموحد للتصدير والمعاينة) ===
+    outroCompactInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        outroCompactPreview.src = reader.result;
+        outroCompactPreview.style.display = 'block';
+        outroCompactHint.style.display = 'none';
+        try {
+          localStorage.setItem(COMPACT_IMG_KEY, reader.result);
+          document.getElementById('reelStatus').textContent = 'تم حفظ صورة برواز الختامية أوفلاين.';
+        } catch (_) {
+          alert('حجم الصورة كبير للتخزين الدائم، هتشتغل في الجلسة الحالية فقط.');
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('clearOutroCompactBtn').addEventListener('click', () => {
+      localStorage.removeItem(COMPACT_IMG_KEY);
+      outroCompactPreview.src = '';
+      outroCompactPreview.style.display = 'none';
+      outroCompactHint.style.display = 'block';
+      document.getElementById('reelStatus').textContent = 'تم حذف صورة برواز الختامية.';
+    });
+
+    // === رسم التصدير على الكانفاس ===
     const canvas = document.getElementById('reelCanvas');
     const ctx = canvas.getContext('2d');
+    const logoImg = document.querySelector('.logo');
 
-    function drawFullIntroCanvas() {
+    function drawFullIntroCanvas(img) {
       const w = canvas.width, h = canvas.height;
-      ctx.fillStyle = '#072617';
-      ctx.fillRect(0, 0, w, h);
-      const img = LIVE_MEDIA.introImg;
-      if (img && img.naturalWidth > 0) {
-        const scale = Math.max(w / img.width, h / img.height);
-        const dw = img.width * scale;
-        const dh = img.height * scale;
-        ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
-      }
+      ctx.clearRect(0, 0, w, h);
+      if (!img || !img.complete || img.naturalWidth === 0) return;
+      const scale = Math.max(w / img.width, h / img.height);
+      const dw = img.width * scale;
+      const dh = img.height * scale;
+      ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
     }
 
-    function drawContentSlideCanvas(captionText) {
+    function drawCompactOutroCanvas(frameImg) {
       const w = canvas.width, h = canvas.height;
       ctx.fillStyle = '#0c3b24';
       ctx.fillRect(0, 0, w, h);
@@ -632,66 +607,8 @@
       ctx.lineWidth = 10;
       ctx.strokeRect(18, 18, w - 36, h - 36);
 
-      if (LIVE_MEDIA.logoImg && LIVE_MEDIA.logoImg.naturalWidth > 0) {
-        ctx.drawImage(LIVE_MEDIA.logoImg, (w - 150) / 2, 110, 150, 150);
-      }
-
-      ctx.fillStyle = '#f5d76e';
-      ctx.textAlign = 'center';
-      ctx.font = 'bold 38px Tahoma, sans-serif';
-      ctx.fillText('الولاء والانتماء', w / 2, 330);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '28px Tahoma, sans-serif';
-      const words = (captionText || '').split(' ');
-      let line = '', y = 450;
-      for (const word of words) {
-        const test = line ? `${line} ${word}` : word;
-        if (ctx.measureText(test).width > w - 100) {
-          ctx.fillText(line, w / 2, y);
-          line = word;
-          y += 46;
-        } else {
-          line = test;
-        }
-      }
-      if (line) ctx.fillText(line, w / 2, y);
-
-      const ayahText = document.getElementById('tafsirBox')?.textContent || 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
-      ctx.fillStyle = '#f8f3e3';
-      ctx.fillRect(54, 650, w - 108, 360);
-      ctx.strokeStyle = '#d4af37';
-      ctx.lineWidth = 4;
-      ctx.strokeRect(54, 650, w - 108, 360);
-
-      ctx.fillStyle = '#102a1d';
-      ctx.font = 'bold 28px Tahoma, sans-serif';
-      const aWords = ayahText.split(' ');
-      let aLine = '', ay = 720;
-      for (const word of aWords) {
-        const test = aLine ? `${aLine} ${word}` : word;
-        if (ctx.measureText(test).width > w - 150) {
-          ctx.fillText(aLine, w / 2, ay);
-          aLine = word;
-          ay += 44;
-          if (ay > 970) break;
-        } else {
-          aLine = test;
-        }
-      }
-      if (aLine && ay <= 970) ctx.fillText(aLine, w / 2, ay);
-    }
-
-    function drawCompactOutroCanvas() {
-      const w = canvas.width, h = canvas.height;
-      ctx.fillStyle = '#0c3b24';
-      ctx.fillRect(0, 0, w, h);
-      ctx.strokeStyle = '#d4af37';
-      ctx.lineWidth = 10;
-      ctx.strokeRect(18, 18, w - 36, h - 36);
-
-      if (LIVE_MEDIA.logoImg && LIVE_MEDIA.logoImg.naturalWidth > 0) {
-        ctx.drawImage(LIVE_MEDIA.logoImg, (w - 110) / 2, 34, 110, 110);
+      if (logoImg && logoImg.complete && logoImg.naturalWidth > 0) {
+        ctx.drawImage(logoImg, (w - 110) / 2, 34, 110, 110);
       }
 
       ctx.fillStyle = '#f5d76e';
@@ -699,10 +616,10 @@
       ctx.font = 'bold 30px Tahoma, sans-serif';
       ctx.fillText('زرعك في أمان مع الولاء والانتماء', w / 2, 182);
 
-      if (LIVE_MEDIA.qrImg && LIVE_MEDIA.qrImg.naturalWidth > 0) {
+      if (outroCompactQr && outroCompactQr.complete && outroCompactQr.naturalWidth > 0) {
         ctx.fillStyle = '#ffffff';
         ctx.fillRect((w - 156) / 2, 204, 156, 156);
-        ctx.drawImage(LIVE_MEDIA.qrImg, (w - 140) / 2, 212, 140, 140);
+        ctx.drawImage(outroCompactQr, (w - 140) / 2, 212, 140, 140);
       }
 
       ctx.fillStyle = '#d5e5dc';
@@ -712,8 +629,7 @@
       const bx = 42, by = 422, bw = w - 84, bh = h - 515;
       ctx.fillStyle = 'rgba(0,0,0,0.28)';
       ctx.fillRect(bx, by, bw, bh);
-      const frameImg = LIVE_MEDIA.outroImg;
-      if (frameImg && frameImg.naturalWidth > 0) {
+      if (frameImg && frameImg.complete && frameImg.naturalWidth > 0) {
         const scale = Math.max(bw / frameImg.width, bh / frameImg.height);
         const dw = frameImg.width * scale;
         const dh = frameImg.height * scale;
@@ -734,79 +650,15 @@
       ctx.fillText(`تواصل: ${phoneText}`, w / 2, h - 42);
     }
 
-    // أسماء موحدة لأي كود خارجي يستدعي التصدير
-    window.renderIntroFrame = drawFullIntroCanvas;
-    window.renderOutroFrame = drawCompactOutroCanvas;
-
     document.getElementById('previewIntroBtn').onclick = () => {
-      drawFullIntroCanvas();
-      document.getElementById('reelStatus').textContent = 'معاينة الافتتاحية الكاملة (من الصورة الحية)';
+      drawFullIntroCanvas(introFullPreview);
+      document.getElementById('reelStatus').textContent = 'معاينة الافتتاحية الكاملة';
     };
     document.getElementById('previewOutroBtn').onclick = () => {
-      drawCompactOutroCanvas();
-      document.getElementById('reelStatus').textContent = 'معاينة الختامية المدمجة (من صورة البرواز الحية)';
+      drawCompactOutroCanvas(outroCompactPreview);
+      document.getElementById('reelStatus').textContent = 'معاينة الختامية المدمجة';
     };
-
-    // === تصدير الفيديو بـ MediaRecorder وفتحه تلقائياً في المشغل التفاعلي ===
-    let isExporting = false;
-    document.getElementById('exportReelBtn').onclick = async () => {
-      if (isExporting) return;
-      if (typeof MediaRecorder === 'undefined') {
-        alert('المتصفح الحالي لا يدعم تصدير الفيديو المباشر.');
-        return;
-      }
-      isExporting = true;
-      const statusEl = document.getElementById('reelStatus');
-      const introSec = Math.max(1, Number(document.getElementById('introSecInput').value) || 3);
-      const outroSec = Math.max(1, Number(document.getElementById('outroSecInput').value) || 4);
-      const contentSec = 3;
-      const totalSec = introSec + contentSec + outroSec;
-      const caption = document.getElementById('reelCaptionInput').value.trim();
-
-      const stream = canvas.captureStream(30);
-      const mimeTypes = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
-      const mimeType = mimeTypes.find(t => MediaRecorder.isTypeSupported(t)) || '';
-      const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
-      const chunks = [];
-
-      recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
-      recorder.onstop = () => {
-        const blob = new Blob(chunks, { type: mimeType || 'video/webm' });
-        const url = URL.createObjectURL(blob);
-        reelVideoPlayer.src = url;
-        reelVideoPlayer.play().catch(() => {});
-
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `alwalaa-reel-${Date.now()}.webm`;
-        a.click();
-
-        statusEl.textContent = 'تم تصدير الفيديو وتشغيله في المشغل التفاعلي بالأعلى!';
-        isExporting = false;
-      };
-
-      recorder.start();
-      const start = performance.now();
-
-      function tick(now) {
-        const elapsed = (now - start) / 1000;
-        if (elapsed < introSec) {
-          drawFullIntroCanvas();
-          statusEl.textContent = `جاري تصدير الافتتاحية... ${Math.ceil(introSec - elapsed)}ث`;
-        } else if (elapsed < introSec + contentSec) {
-          drawContentSlideCanvas(caption);
-          statusEl.textContent = `جاري تصدير المحتوى...`;
-        } else if (elapsed < totalSec) {
-          drawCompactOutroCanvas();
-          statusEl.textContent = `جاري تصدير الختامية... ${Math.ceil(totalSec - elapsed)}ث`;
-        } else {
-          recorder.stop();
-          return;
-        }
-        requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    };
+    drawFullIntroCanvas(introFullPreview);
 
     // === المصحف والصوت أوفلاين ===
     const SURAHS = [
@@ -939,33 +791,6 @@
       audioEl.pause();
       mushafStatus.textContent = 'تم إيقاف التلاوة.';
     };
-
-    // === تهيئة أولية ===
-    (async function init() {
-      LIVE_MEDIA.logoImg = await loadImgFromSrc('./logo.png');
-      await syncPlayerCtas();
-      await bindDynamicSlot({
-        inputId: 'introFullInput',
-        previewId: 'introFullPreview',
-        hintId: 'introFullHint',
-        clearId: 'clearIntroFullBtn',
-        slotKey: 'introImg',
-        storageKey: KEYS.intro,
-        fallbackSrc: './splash.png',
-        statusLabel: 'صورة الافتتاحية'
-      });
-      await bindDynamicSlot({
-        inputId: 'outroCompactInput',
-        previewId: 'outroCompactPreview',
-        hintId: 'outroCompactHint',
-        clearId: 'clearOutroCompactBtn',
-        slotKey: 'outroImg',
-        storageKey: KEYS.outro,
-        fallbackSrc: '',
-        statusLabel: 'صورة برواز الختامية'
-      });
-      drawFullIntroCanvas();
-    })();
   </script>
 </body>
 </html>
