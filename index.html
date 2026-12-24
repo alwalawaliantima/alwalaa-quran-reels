@@ -897,8 +897,12 @@
   <script>
     const AUDIO_PROXY_BASE = "";
     const STORE_URL = "https://quicksale.site/store/315/views/categories.php";
+    const IDB_NAME = "alwalaa_media_db";
+    const IDB_STORE = "images";
+    const IDB_IMAGE_TARGETS = new Set(["introImg", "outroImg"]);
     let cachedQrImage = null;
     let activePopoverTarget = null;
+    let idbPromise = null;
 
     const MEDIA_LABELS = {
       logo: { title: "شعار الولاء", resetLabel: "استعادة الافتراضي" },
@@ -949,7 +953,85 @@
     const cleanSurahName = (name) => String(name || "").replace(/^سُورَةُ\s*/u, "").trim();
     const getReciterMeta = (id) => EGYPT_RECITERS.find(r => r.id === id) || EGYPT_RECITERS[0];
 
-    function compressImageFile(file, maxW = 1080, maxH = 1920, quality = 0.82) {
+    function openMediaDB() {
+      if (!("indexedDB" in window)) return Promise.resolve(null);
+      if (idbPromise) return idbPromise;
+      idbPromise = new Promise((resolve) => {
+        try {
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch (_) {
+          resolve(null);
+        }
+      });
+      return idbPromise;
+    }
+
+    async function saveImageToDB(key, dataUrl) {
+      const db = await openMediaDB();
+      if (!db) return false;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).put(dataUrl, key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (_) {
+          resolve(false);
+        }
+      });
+    }
+
+    async function loadImageFromDB(key) {
+      const db = await openMediaDB();
+      if (!db) return "";
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const req = tx.objectStore(IDB_STORE).get(key);
+          req.onsuccess = () => resolve(String(req.result || ""));
+          req.onerror = () => resolve("");
+        } catch (_) {
+          resolve("");
+        }
+      });
+    }
+
+    async function deleteImageFromDB(key) {
+      const db = await openMediaDB();
+      if (!db) return false;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).delete(key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (_) {
+          resolve(false);
+        }
+      });
+    }
+
+    async function getCardImageSrc(target) {
+      const key = `alwalaa_${target}`;
+      const fromDB = await loadImageFromDB(key);
+      if (fromDB) return fromDB;
+      const fromLS = localStorage.getItem(key) || "";
+      if (fromLS) {
+        await saveImageToDB(key, fromLS);
+        try { localStorage.removeItem(key); } catch (_) {}
+      }
+      return fromLS;
+    }
+
+    function compressImageFile(file, maxW = 1080, maxH = 1920, quality = 0.84) {
       return new Promise((resolve, reject) => {
         const img = new Image();
         const url = URL.createObjectURL(file);
@@ -1336,33 +1418,44 @@
       const isIntro = target === "introImg";
       const maxW = isIntro ? 1080 : 900;
       const maxH = isIntro ? 1920 : 900;
-      const qualities = [0.82, 0.68, 0.52];
+      const qualities = [0.84, 0.72, 0.56];
 
       const trySaveCompressed = async () => {
         for (const q of qualities) {
           const dataUrl = await compressImageFile(files[0], maxW, maxH, q);
+          if (IDB_IMAGE_TARGETS.has(target)) {
+            const saved = await saveImageToDB(`alwalaa_${target}`, dataUrl);
+            if (saved) {
+              try { localStorage.removeItem(`alwalaa_${target}`); } catch (_) {}
+              await applyMedia();
+              setStatus("تم حفظ الصورة في IndexedDB وتحديث المعاينة.");
+              return;
+            }
+          }
           try {
             localStorage.setItem(`alwalaa_${target}`, dataUrl);
-            applyMedia();
+            await applyMedia();
             setStatus("تم حفظ الصورة وتحديث المعاينة.");
             return;
           } catch (_) {
             // جرّب ضغطاً أعلى في المحاولة التالية
           }
         }
-        setStatus("مساحة التخزين المحلية ممتلئة؛ احذف صوراً قديمة أو قوالب ثم أعد المحاولة.");
+        setStatus("تعذر حفظ الصورة؛ جرّب صورة JPG أو PNG أخرى أو فرّغ بعض المساحة.");
       };
 
       trySaveCompressed().catch(() => setStatus("تعذر فتح الصورة المختارة؛ جرّب صورة JPG أو PNG أخرى."));
     });
 
-    function applyMedia() {
+    async function applyMedia() {
       const logo = localStorage.getItem("alwalaa_logo") || "./logo.png";
       const hour = localStorage.getItem("alwalaa_hour");
       const jury = localStorage.getItem("alwalaa_jury");
       const sideSrc = getSideImageSrc();
-      const introImg = localStorage.getItem("alwalaa_introImg");
-      const outroImg = localStorage.getItem("alwalaa_outroImg");
+      const [introImg, outroImg] = await Promise.all([
+        getCardImageSrc("introImg"),
+        getCardImageSrc("outroImg")
+      ]);
 
       document.getElementById("brandLogoImg").src = logo;
       document.getElementById("reelMiniLogo").src = logo;
@@ -1383,7 +1476,12 @@
           : `<span style="font-size:10.5px;color:var(--muted);padding:6px;">اضغط لإضافة صورة</span>`;
       }
     }
-    function resetMedia(target) { localStorage.removeItem(`alwalaa_${target}`); applyMedia(); }
+    async function resetMedia(target) {
+      const key = `alwalaa_${target}`;
+      localStorage.removeItem(key);
+      if (IDB_IMAGE_TARGETS.has(target)) await deleteImageFromDB(key);
+      await applyMedia();
+    }
     async function fetchSurahEdition(surah, edition) {
       const key = `alwalaa_ed_${surah}_${edition}`; const cached = localStorage.getItem(key); if (cached) return JSON.parse(cached);
       const ayahs = ((await (await fetch(`https://api.alquran.cloud/v1/surah/${surah}/${edition}`)).json()).data || {}).ayahs || [];
@@ -1591,13 +1689,14 @@
 
       const isHigh = (document.getElementById("exportQualitySelect").value || "high") === "high";
       const canvas = document.createElement("canvas"); canvas.width = 1080; canvas.height = 1920; const ctx = canvas.getContext("2d");
+      const [introSrc, outroSrc] = await Promise.all([getCardImageSrc("introImg"), getCardImageSrc("outroImg")]);
       const [imgBg, imgLogo, imgSide, qrImg, imgIntro, imgOutro] = await Promise.all([
         loadImageSafe(state.productImages[0] || ""),
         loadImageSafe(document.getElementById("reelMiniLogo").src),
         loadImageSafe(getSideImageSrc()),
         getStoreQrImage(),
-        loadImageSafe(localStorage.getItem("alwalaa_introImg") || ""),
-        loadImageSafe(localStorage.getItem("alwalaa_outroImg") || "")
+        loadImageSafe(introSrc),
+        loadImageSafe(outroSrc)
       ]);
       const cardPrefs = getCardPrefs();
       const introSec = cardPrefs.introSec;
