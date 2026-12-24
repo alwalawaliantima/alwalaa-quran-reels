@@ -614,7 +614,7 @@
 
           <div class="grid-2">
             <div>
-              <label>طول الفيديو (ث — 0 تلقائي)</label>
+              <label>طول المحتوى (ث — 0 تلقائي)</label>
               <input type="number" id="reelDurationInput" min="0" max="600" value="0" onchange="saveReelPrefs()">
             </div>
             <div>
@@ -961,15 +961,11 @@
           const req = indexedDB.open(IDB_NAME, 1);
           req.onupgradeneeded = () => {
             const db = req.result;
-            if (!db.objectStoreNames.contains(IDB_STORE)) {
-              db.createObjectStore(IDB_STORE);
-            }
+            if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
           };
           req.onsuccess = () => resolve(req.result);
           req.onerror = () => resolve(null);
-        } catch (_) {
-          resolve(null);
-        }
+        } catch (_) { resolve(null); }
       });
       return idbPromise;
     }
@@ -983,9 +979,7 @@
           tx.objectStore(IDB_STORE).put(dataUrl, key);
           tx.oncomplete = () => resolve(true);
           tx.onerror = () => resolve(false);
-        } catch (_) {
-          resolve(false);
-        }
+        } catch (_) { resolve(false); }
       });
     }
 
@@ -998,9 +992,7 @@
           const req = tx.objectStore(IDB_STORE).get(key);
           req.onsuccess = () => resolve(String(req.result || ""));
           req.onerror = () => resolve("");
-        } catch (_) {
-          resolve("");
-        }
+        } catch (_) { resolve(""); }
       });
     }
 
@@ -1013,9 +1005,7 @@
           tx.objectStore(IDB_STORE).delete(key);
           tx.oncomplete = () => resolve(true);
           tx.onerror = () => resolve(false);
-        } catch (_) {
-          resolve(false);
-        }
+        } catch (_) { resolve(false); }
       });
     }
 
@@ -1043,22 +1033,13 @@
           h = Math.max(1, Math.round(h * ratio));
 
           const canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
+          canvas.width = w; canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
 
-          try {
-            const dataUrl = canvas.toDataURL("image/jpeg", quality);
-            resolve(dataUrl);
-          } catch (e) {
-            reject(e);
-          }
+          try { resolve(canvas.toDataURL("image/jpeg", quality)); }
+          catch (e) { reject(e); }
         };
-        img.onerror = () => {
-          URL.revokeObjectURL(url);
-          reject(new Error("تعذر قراءة الصورة"));
-        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("تعذر قراءة الصورة")); };
         img.src = url;
       });
     }
@@ -1086,16 +1067,14 @@
       const popRect = pop.getBoundingClientRect();
       const left = Math.min(Math.max(10, rect.left + rect.width / 2 - popRect.width / 2), window.innerWidth - popRect.width - 10);
       const top = Math.min(rect.bottom + 8, window.innerHeight - popRect.height - 10);
-      pop.style.left = `${left}px`;
-      pop.style.top = `${top}px`;
+      pop.style.left = `${left}px`; pop.style.top = `${top}px`;
       pop.setAttribute("aria-hidden", "false");
     }
 
     function closeMediaPopover() {
       const pop = document.getElementById("mediaPopover");
       if (!pop) return;
-      pop.classList.remove("open");
-      pop.setAttribute("aria-hidden", "true");
+      pop.classList.remove("open"); pop.setAttribute("aria-hidden", "true");
       activePopoverTarget = null;
     }
 
@@ -1107,9 +1086,7 @@
     function normalizeArabic(text) {
       return String(text || "")
         .replace(/[\u064B-\u065F\u0670]/g, "")
-        .replace(/[أإآ]/g, "ا")
-        .replace(/ة/g, "ه")
-        .replace(/ى/g, "ي")
+        .replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي")
         .trim().toLowerCase();
     }
 
@@ -1301,13 +1278,8 @@
     function saveCurrentPreset() {
       const caption = (document.getElementById("reelCaption").value || "").trim() || `منتج ${getPresetProducts().length + 1}`;
       const list = [{ caption, img: state.productImages[0] || "" }, ...getPresetProducts()].slice(0, 8);
-      try {
-        localStorage.setItem("alwalaa_presets", JSON.stringify(list));
-        renderPresetProducts();
-        setStatus("تم حفظ قالب المنتج.");
-      } catch (_) {
-        setStatus("تعذر حفظ القالب؛ مساحة التخزين المحلية ممتلئة.");
-      }
+      try { localStorage.setItem("alwalaa_presets", JSON.stringify(list)); renderPresetProducts(); setStatus("تم حفظ قالب المنتج."); }
+      catch (_) { setStatus("تعذر حفظ القالب؛ مساحة التخزين المحلية ممتلئة."); }
     }
     function applyPresetProduct(idx) {
       const item = getPresetProducts()[Number(idx)]; if (!item) return;
@@ -1383,8 +1355,7 @@
       const input = document.getElementById("mediaInput");
       input.accept = target === "customAudio" ? "audio/*,video/*" : "image/*";
       input.multiple = target === "products";
-      input.value = "";
-      input.click();
+      input.value = ""; input.click();
     }
 
     document.getElementById("mediaInput").addEventListener("change", (e) => {
@@ -1395,20 +1366,15 @@
       if (target === "customAudio") {
         state.customAudioUrl = URL.createObjectURL(files[0]);
         document.getElementById("customAudioName").textContent = files[0].name;
-        detectAudioDuration();
-        return;
+        detectAudioDuration(); return;
       }
 
       if (target === "products") {
         Promise.all(files.map(f => compressImageFile(f, 1080, 1440, 0.8).catch(() => new Promise(res => {
-          const r = new FileReader();
-          r.onload = () => res(String(r.result));
-          r.readAsDataURL(f);
+          const r = new FileReader(); r.onload = () => res(String(r.result)); r.readAsDataURL(f);
         })))).then(imgs => {
           state.productImages = imgs;
-          const img = document.getElementById("reelBgImg");
-          img.src = imgs[0];
-          img.style.display = "block";
+          const img = document.getElementById("reelBgImg"); img.src = imgs[0]; img.style.display = "block";
           document.getElementById("reelPlaceholder").style.display = "none";
           setStatus(`تم تحميل ${imgs.length} صورة منتج.`);
         });
@@ -1437,9 +1403,7 @@
             await applyMedia();
             setStatus("تم حفظ الصورة وتحديث المعاينة.");
             return;
-          } catch (_) {
-            // جرّب ضغطاً أعلى في المحاولة التالية
-          }
+          } catch (_) {}
         }
         setStatus("تعذر حفظ الصورة؛ جرّب صورة JPG أو PNG أخرى أو فرّغ بعض المساحة.");
       };
@@ -1452,10 +1416,7 @@
       const hour = localStorage.getItem("alwalaa_hour");
       const jury = localStorage.getItem("alwalaa_jury");
       const sideSrc = getSideImageSrc();
-      const [introImg, outroImg] = await Promise.all([
-        getCardImageSrc("introImg"),
-        getCardImageSrc("outroImg")
-      ]);
+      const [introImg, outroImg] = await Promise.all([getCardImageSrc("introImg"), getCardImageSrc("outroImg")]);
 
       document.getElementById("brandLogoImg").src = logo;
       document.getElementById("reelMiniLogo").src = logo;
@@ -1464,24 +1425,18 @@
       document.getElementById("reelSideBox").innerHTML = sideSrc ? `<img src="${sideSrc}" alt="الجانب">` : "إضافة";
 
       const introFrame = document.getElementById("introFramePreview");
-      if (introFrame) {
-        introFrame.innerHTML = introImg
-          ? `<img src="${introImg}" alt="صورة الافتتاحية" style="width:100%;height:100%;object-fit:cover;">`
-          : `<span style="font-size:10.5px;color:var(--muted);padding:6px;">اضغط لإضافة صورة</span>`;
-      }
+      if (introFrame) introFrame.innerHTML = introImg ? `<img src="${introImg}" alt="صورة الافتتاحية" style="width:100%;height:100%;object-fit:cover;">` : `<span style="font-size:10.5px;color:var(--muted);padding:6px;">اضغط لإضافة صورة</span>`;
       const outroFrame = document.getElementById("outroFramePreview");
-      if (outroFrame) {
-        outroFrame.innerHTML = outroImg
-          ? `<img src="${outroImg}" alt="صورة الختامية" style="width:100%;height:100%;object-fit:cover;">`
-          : `<span style="font-size:10.5px;color:var(--muted);padding:6px;">اضغط لإضافة صورة</span>`;
-      }
+      if (outroFrame) outroFrame.innerHTML = outroImg ? `<img src="${outroImg}" alt="صورة الختامية" style="width:100%;height:100%;object-fit:cover;">` : `<span style="font-size:10.5px;color:var(--muted);padding:6px;">اضغط لإضافة صورة</span>`;
     }
+
     async function resetMedia(target) {
       const key = `alwalaa_${target}`;
       localStorage.removeItem(key);
       if (IDB_IMAGE_TARGETS.has(target)) await deleteImageFromDB(key);
       await applyMedia();
     }
+
     async function fetchSurahEdition(surah, edition) {
       const key = `alwalaa_ed_${surah}_${edition}`; const cached = localStorage.getItem(key); if (cached) return JSON.parse(cached);
       const ayahs = ((await (await fetch(`https://api.alquran.cloud/v1/surah/${surah}/${edition}`)).json()).data || {}).ayahs || [];
@@ -1533,11 +1488,7 @@
         setReelSubtitle(state.reelSubtitles[0] || "الريل جاهز.");
       }
 
-      if (showPreviewOnly) {
-        state.reelStudioOpen = true;
-        document.getElementById("reelSettingsBody").classList.add("collapsed");
-        syncReelStudioUI();
-      }
+      if (showPreviewOnly) { state.reelStudioOpen = true; document.getElementById("reelSettingsBody").classList.add("collapsed"); syncReelStudioUI(); }
       setStatus("الريل جاهز.");
     }
 
@@ -1574,63 +1525,41 @@
     }
 
     function drawIntroFrameOnly(ctx, imgIntro) {
-      ctx.save();
-      ctx.fillStyle = "#02120a";
-      ctx.fillRect(0, 0, 1080, 1920);
+      ctx.save(); ctx.fillStyle = "#02120a"; ctx.fillRect(0, 0, 1080, 1920);
       if (imgIntro) drawImageCover(ctx, imgIntro, 0, 0, 1080, 1920);
       ctx.restore();
     }
 
     function drawOutroWithPhotoFrame(ctx, logoImg, qrImg, photoImg, prefs) {
-      ctx.save();
-      ctx.direction = "rtl";
-      const grad = ctx.createLinearGradient(0, 0, 0, 1920);
-      grad.addColorStop(0, "#0b492b");
-      grad.addColorStop(1, "#031a0f");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 1080, 1920);
+      ctx.save(); ctx.direction = "rtl";
+      const grad = ctx.createLinearGradient(0, 0, 0, 1920); grad.addColorStop(0, "#0b492b"); grad.addColorStop(1, "#031a0f");
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1920);
 
-      ctx.strokeStyle = "#e0be52";
-      ctx.lineWidth = 8;
-      ctx.strokeRect(26, 26, 1028, 1868);
-      ctx.lineWidth = 3;
-      ctx.strokeRect(46, 46, 988, 1828);
+      ctx.strokeStyle = "#e0be52"; ctx.lineWidth = 8; ctx.strokeRect(26, 26, 1028, 1868);
+      ctx.lineWidth = 3; ctx.strokeRect(46, 46, 988, 1828);
 
       if (logoImg) drawCircleImage(ctx, logoImg, 540, 200, 112);
 
-      ctx.fillStyle = "#fff3bd";
-      ctx.textAlign = "center";
-      ctx.font = "bold 58px Tahoma, Arial";
+      ctx.fillStyle = "#fff3bd"; ctx.textAlign = "center"; ctx.font = "bold 58px Tahoma, Arial";
       ctx.fillText(prefs.outroTitle || "زرعك في أمان مع الولاء والانتماء", 540, 395);
 
       if (qrImg) {
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(395, 450, 290, 290);
-        ctx.strokeStyle = "#e0be52";
-        ctx.lineWidth = 6;
-        ctx.strokeRect(395, 450, 290, 290);
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(395, 450, 290, 290);
+        ctx.strokeStyle = "#e0be52"; ctx.lineWidth = 6; ctx.strokeRect(395, 450, 290, 290);
         ctx.drawImage(qrImg, 410, 465, 260, 260);
       }
-      ctx.fillStyle = "#e0be52";
-      ctx.font = "bold 36px Tahoma, Arial";
+      ctx.fillStyle = "#e0be52"; ctx.font = "bold 36px Tahoma, Arial";
       ctx.fillText("امسح الكود لزيارة المتجر الإلكتروني", 540, 795);
 
       const fx = 120, fy = 845, fw = 840, fh = 760;
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(fx, fy, fw, fh);
-      ctx.clip();
-      ctx.fillStyle = "#02120a";
-      ctx.fillRect(fx, fy, fw, fh);
+      ctx.save(); ctx.beginPath(); ctx.rect(fx, fy, fw, fh); ctx.clip();
+      ctx.fillStyle = "#02120a"; ctx.fillRect(fx, fy, fw, fh);
       if (photoImg) drawImageCover(ctx, photoImg, fx, fy, fw, fh);
       ctx.restore();
 
-      ctx.strokeStyle = "#e0be52";
-      ctx.lineWidth = 7;
-      ctx.strokeRect(fx, fy, fw, fh);
+      ctx.strokeStyle = "#e0be52"; ctx.lineWidth = 7; ctx.strokeRect(fx, fy, fw, fh);
 
-      ctx.fillStyle = "#fff3bd";
-      ctx.font = "bold 56px Tahoma, Arial";
+      ctx.fillStyle = "#fff3bd"; ctx.font = "bold 56px Tahoma, Arial";
       ctx.fillText(prefs.outroPhone || "تواصل: 01070025886", 540, 1745);
       ctx.restore();
     }
@@ -1716,7 +1645,8 @@
         try {
           audioCtx = new AudioCtx(); state.activeAudioCtx = audioCtx;
           if (audioCtx.state === "suspended") await audioCtx.resume();
-          const dest = audioCtx.createMediaStreamDestination(); let cursor = introSec;
+          const dest = audioCtx.createMediaStreamDestination();
+          let cursor = introSec;
           const trim = (mode === "device" || mode === "url") ? getAudioTrimRange() : { start: 0, end: 0 };
           for (let i = 0; i < sourceItems.length; i++) {
             const it = sourceItems[i]; const buf = await loadAudioBufferSafe(it.audio, audioCtx, it.fallbackAudio); const sub = state.reelSubtitles[i] || state.currentSubtitle;
@@ -1734,10 +1664,13 @@
 
       const subs = state.reelSubtitles.length ? state.reelSubtitles : [state.currentSubtitle];
       if (!schedule.length) { let cursor = introSec; for (const sub of subs) { schedule.push({ start: cursor, end: cursor + 3.5, text: sub }); cursor += 3.5; } }
-      const desiredSec = getDesiredReelDurationSec();
-      const baseEnd = schedule.length ? schedule[schedule.length - 1].end : (introSec + 4);
-      const totalSec = desiredSec > 0 ? Math.max(desiredSec, introSec + outroSec + 2) : Math.max(baseEnd + outroSec, introSec + outroSec + 4);
-      const outroStart = outroSec > 0 ? Math.max(introSec, totalSec - outroSec) : totalSec;
+
+      // توقيت مستقل تماماً: الافتتاحية ثم المحتوى ثم الختامية دون اقتطاع أي جزء من الآخر
+      const desiredContentSec = getDesiredReelDurationSec();
+      const audioContentSec = Math.max(0.5, (schedule.length ? schedule[schedule.length - 1].end : introSec) - introSec);
+      const contentSec = desiredContentSec > 0 ? desiredContentSec : audioContentSec;
+      const outroStart = introSec + contentSec;
+      const totalSec = outroStart + outroSec;
 
       const mimeType = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"].find(t => MediaRecorder.isTypeSupported(t)) || "video/webm";
       const recorder = new MediaRecorder(new MediaStream(tracks), { mimeType, videoBitsPerSecond: isHigh ? 6500000 : 3000000, audioBitsPerSecond: isHigh ? 128000 : 96000 });
