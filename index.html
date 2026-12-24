@@ -1427,7 +1427,7 @@
       const introFrame = document.getElementById("introFramePreview");
       if (introFrame) introFrame.innerHTML = introImg ? `<img src="${introImg}" alt="صورة الافتتاحية" style="width:100%;height:100%;object-fit:cover;">` : `<span style="font-size:10.5px;color:var(--muted);padding:6px;">اضغط لإضافة صورة</span>`;
       const outroFrame = document.getElementById("outroFramePreview");
-      if (outroFrame) outroFrame.innerHTML = outroImg ? `<img src="${outroImg}" alt="صورة الختامية" style="width:100%;height:100%;object-fit:cover;">` : `<span style="font-size:10.5px;color:var(--muted);padding:6px;">اضغط لإضافة صورة</span>`;
+      if (outroFrame) outroFrame.innerHTML = outroImg ? `<img src="${outroImg}" alt="صورة الختامية" style="width:100%;height:100%;object-fit:contain;background:#02120a;">` : `<span style="font-size:10.5px;color:var(--muted);padding:6px;">اضغط لإضافة صورة</span>`;
     }
 
     async function resetMedia(target) {
@@ -1531,36 +1531,62 @@
     }
 
     function drawOutroWithPhotoFrame(ctx, logoImg, qrImg, photoImg, prefs) {
-      ctx.save(); ctx.direction = "rtl";
-      const grad = ctx.createLinearGradient(0, 0, 0, 1920); grad.addColorStop(0, "#0b492b"); grad.addColorStop(1, "#031a0f");
-      ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1920);
+      ctx.save();
+      ctx.direction = "rtl";
 
-      ctx.strokeStyle = "#e0be52"; ctx.lineWidth = 8; ctx.strokeRect(26, 26, 1028, 1868);
-      ctx.lineWidth = 3; ctx.strokeRect(46, 46, 988, 1828);
+      const grad = ctx.createLinearGradient(0, 0, 0, 1920);
+      grad.addColorStop(0, "#0b492b");
+      grad.addColorStop(1, "#031a0f");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 1920);
 
-      if (logoImg) drawCircleImage(ctx, logoImg, 540, 200, 112);
+      // برواز خارجي ذهبي
+      ctx.strokeStyle = "#e0be52";
+      ctx.lineWidth = 8;
+      ctx.strokeRect(26, 26, 1028, 1868);
+      ctx.lineWidth = 3;
+      ctx.strokeRect(46, 46, 988, 1828);
 
-      ctx.fillStyle = "#fff3bd"; ctx.textAlign = "center"; ctx.font = "bold 58px Tahoma, Arial";
-      ctx.fillText(prefs.outroTitle || "زرعك في أمان مع الولاء والانتماء", 540, 395);
+      // شريط علوي: شعار (يمين) + نصوص (وسط) + QR (يسار) بدون تداخل
+      if (logoImg) drawCircleImage(ctx, logoImg, 965, 165, 62);
 
       if (qrImg) {
-        ctx.fillStyle = "#ffffff"; ctx.fillRect(395, 450, 290, 290);
-        ctx.strokeStyle = "#e0be52"; ctx.lineWidth = 6; ctx.strokeRect(395, 450, 290, 290);
-        ctx.drawImage(qrImg, 410, 465, 260, 260);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(82, 82, 176, 176);
+        ctx.strokeStyle = "#e0be52";
+        ctx.lineWidth = 5;
+        ctx.strokeRect(82, 82, 176, 176);
+        ctx.drawImage(qrImg, 92, 92, 156, 156);
       }
-      ctx.fillStyle = "#e0be52"; ctx.font = "bold 36px Tahoma, Arial";
-      ctx.fillText("امسح الكود لزيارة المتجر الإلكتروني", 540, 795);
 
-      const fx = 120, fy = 845, fw = 840, fh = 760;
-      ctx.save(); ctx.beginPath(); ctx.rect(fx, fy, fw, fh); ctx.clip();
-      ctx.fillStyle = "#02120a"; ctx.fillRect(fx, fy, fw, fh);
-      if (photoImg) drawImageCover(ctx, photoImg, fx, fy, fw, fh);
-      ctx.restore();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#fff3bd";
+      ctx.font = "bold 42px Tahoma, Arial";
+      ctx.fillText(prefs.outroTitle || "زرعك في أمان مع الولاء والانتماء", 580, 145);
 
-      ctx.strokeStyle = "#e0be52"; ctx.lineWidth = 7; ctx.strokeRect(fx, fy, fw, fh);
+      ctx.fillStyle = "#e0be52";
+      ctx.font = "bold 28px Tahoma, Arial";
+      ctx.fillText("امسح الكود لزيارة المتجر الإلكتروني", 580, 205);
 
-      ctx.fillStyle = "#fff3bd"; ctx.font = "bold 56px Tahoma, Arial";
-      ctx.fillText(prefs.outroPhone || "تواصل: 01070025886", 540, 1745);
+      // برواز الصورة: تكبير/تصغير تلقائي باحتواء كامل بدون أي قص
+      const fx = 84, fy = 295, fw = 912, fh = 1435;
+      ctx.fillStyle = "#02120a";
+      ctx.fillRect(fx, fy, fw, fh);
+
+      if (photoImg) {
+        drawImageContain(ctx, photoImg, fx + 12, fy + 12, fw - 24, fh - 24);
+      }
+
+      ctx.strokeStyle = "#e0be52";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(fx, fy, fw, fh);
+
+      // سطر التواصل السفلي
+      ctx.fillStyle = "#fff3bd";
+      ctx.textAlign = "center";
+      ctx.font = "bold 48px Tahoma, Arial";
+      ctx.fillText(prefs.outroPhone || "تواصل: 01070025886", 540, 1815);
+
       ctx.restore();
     }
 
