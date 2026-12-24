@@ -508,7 +508,7 @@
       <button type="button" class="tab-btn" data-tab="ruqyah" onclick="switchTab('ruqyah')">الرقية</button>
     </nav>
 
-    <!-- 1. قسم الريلز (مطوي بالكامل بما فيه المعاينة لتوفير المساحة) -->
+    <!-- 1. قسم الريلز -->
     <section class="panel active" id="panel-reels">
       <div class="btn-grid-2">
         <button type="button" class="pill-btn" id="toggleReelStudioBtn" onclick="toggleReelStudio()">فتح الريلز</button>
@@ -640,16 +640,33 @@
 
           <div class="grid-2" style="font-size:11px;">
             <label style="display:flex;align-items:center;gap:5px;margin:0;cursor:pointer;">
-              <input type="checkbox" id="includeIntroCard" checked onchange="saveReelPrefs()"> شاشة افتتاحية
+              <input type="checkbox" id="includeIntroCard" checked onchange="saveReelPrefs()"> شاشة افتتاحية (صورة كاملة)
             </label>
             <label style="display:flex;align-items:center;gap:5px;margin:0;cursor:pointer;">
-              <input type="checkbox" id="includeOutroCard" checked onchange="saveReelPrefs()"> شاشة ختامية QR
+              <input type="checkbox" id="includeOutroCard" checked onchange="saveReelPrefs()"> شاشة ختامية QR + صورة
             </label>
           </div>
 
-          <button type="button" class="small pill-btn" onclick="toggleCardsEditor()" style="width:100%;">تخصيص الافتتاحية والختامية (نصوص، صور، أرقام، مدة)</button>
+          <button type="button" class="small pill-btn" onclick="toggleCardsEditor()" style="width:100%;">تخصيص الافتتاحية والختامية (صور، نصوص، أرقام، مدة)</button>
 
           <div class="sub-card" id="cardsEditorBox" style="display:none;">
+            <div class="grid-2" style="align-items:start;">
+              <div class="sub-card" style="align-items:center;text-align:center;">
+                <div style="font-size:11.5px;font-weight:700;color:var(--gold-light);">صورة الافتتاحية الكاملة</div>
+                <div id="introFramePreview" role="button" tabindex="0" onclick="openMediaPopover(event, 'introImg')"
+                     style="width:112px;aspect-ratio:9/16;border:2px solid var(--gold);border-radius:12px;overflow:hidden;background:var(--frame-bg);display:grid;place-items:center;cursor:pointer;">
+                  <span style="font-size:10.5px;color:var(--muted);padding:6px;">اضغط لإضافة صورة</span>
+                </div>
+              </div>
+              <div class="sub-card" style="align-items:center;text-align:center;">
+                <div style="font-size:11.5px;font-weight:700;color:var(--gold-light);">صورة برواز الختامية</div>
+                <div id="outroFramePreview" role="button" tabindex="0" onclick="openMediaPopover(event, 'outroImg')"
+                     style="width:112px;aspect-ratio:9/16;border:2px solid var(--gold);border-radius:12px;overflow:hidden;background:var(--frame-bg);display:grid;place-items:center;cursor:pointer;">
+                  <span style="font-size:10.5px;color:var(--muted);padding:6px;">اضغط لإضافة صورة</span>
+                </div>
+              </div>
+            </div>
+
             <div class="grid-3">
               <div>
                 <label>مدة الافتتاحية (ث)</label>
@@ -677,7 +694,7 @@
               </div>
               <div>
                 <label>عنوان الختامية</label>
-                <input type="text" id="outroTitleInput" value="زرعك في أمان" oninput="saveCardPrefs()">
+                <input type="text" id="outroTitleInput" value="زرعك في أمان مع الولاء والانتماء" oninput="saveCardPrefs()">
               </div>
               <div>
                 <label>سطر الختامية</label>
@@ -868,7 +885,6 @@
     <div class="status" id="statusMsg"></div>
   </main>
 
-  <!-- قائمة الأفعال العائمة للصور والدوائر -->
   <div class="media-popover" id="mediaPopover" role="dialog" aria-hidden="true">
     <div class="media-popover-title" id="mediaPopoverTitle">خيارات الصورة</div>
     <button type="button" class="small gold-btn" id="popoverChangeBtn">تغيير الصورة</button>
@@ -888,7 +904,9 @@
       logo: { title: "شعار الولاء", resetLabel: "استعادة الافتراضي" },
       hour: { title: "صورة حور", resetLabel: "حذف الصورة" },
       jury: { title: "صورة جوري", resetLabel: "حذف الصورة" },
-      headerSide: { title: "صورة الجانب", resetLabel: "حذف الصورة" }
+      headerSide: { title: "صورة الجانب", resetLabel: "حذف الصورة" },
+      introImg: { title: "صورة الافتتاحية", resetLabel: "حذف الصورة" },
+      outroImg: { title: "صورة الختامية", resetLabel: "حذف الصورة" }
     };
 
     const GOVERNORATES = [
@@ -1053,10 +1071,10 @@
         introTitle: document.getElementById("introTitleInput")?.value.trim() || "الولاء والانتماء",
         introSub: document.getElementById("introSubInput")?.value.trim() || "للخدمات والاستشارات الزراعية",
         introPhone: document.getElementById("introPhoneInput")?.value.trim() || "",
-        outroTitle: document.getElementById("outroTitleInput")?.value.trim() || "زرعك في أمان",
+        outroTitle: document.getElementById("outroTitleInput")?.value.trim() || "زرعك في أمان مع الولاء والانتماء",
         outroSub: document.getElementById("outroSubInput")?.value.trim() || "مع الولاء والانتماء",
         outroCta: document.getElementById("outroCtaInput")?.value.trim() || "",
-        outroPhone: document.getElementById("outroPhoneInput")?.value.trim() || ""
+        outroPhone: document.getElementById("outroPhoneInput")?.value.trim() || "تواصل: 01070025886"
       };
     }
 
@@ -1253,11 +1271,30 @@
 
     function applyMedia() {
       const logo = localStorage.getItem("alwalaa_logo") || "./logo.png";
-      const hour = localStorage.getItem("alwalaa_hour"); const jury = localStorage.getItem("alwalaa_jury"); const sideSrc = getSideImageSrc();
-      document.getElementById("brandLogoImg").src = logo; document.getElementById("reelMiniLogo").src = logo;
+      const hour = localStorage.getItem("alwalaa_hour");
+      const jury = localStorage.getItem("alwalaa_jury");
+      const sideSrc = getSideImageSrc();
+      const introImg = localStorage.getItem("alwalaa_introImg");
+      const outroImg = localStorage.getItem("alwalaa_outroImg");
+
+      document.getElementById("brandLogoImg").src = logo;
+      document.getElementById("reelMiniLogo").src = logo;
       document.getElementById("hourAvatar").innerHTML = hour ? `<img src="${hour}" alt="حور">` : "حور";
       document.getElementById("juryAvatar").innerHTML = jury ? `<img src="${jury}" alt="جوري">` : "جوري";
       document.getElementById("reelSideBox").innerHTML = sideSrc ? `<img src="${sideSrc}" alt="الجانب">` : "إضافة";
+
+      const introFrame = document.getElementById("introFramePreview");
+      if (introFrame) {
+        introFrame.innerHTML = introImg
+          ? `<img src="${introImg}" alt="صورة الافتتاحية" style="width:100%;height:100%;object-fit:cover;">`
+          : `<span style="font-size:10.5px;color:var(--muted);padding:6px;">اضغط لإضافة صورة</span>`;
+      }
+      const outroFrame = document.getElementById("outroFramePreview");
+      if (outroFrame) {
+        outroFrame.innerHTML = outroImg
+          ? `<img src="${outroImg}" alt="صورة الختامية" style="width:100%;height:100%;object-fit:cover;">`
+          : `<span style="font-size:10.5px;color:var(--muted);padding:6px;">اضغط لإضافة صورة</span>`;
+      }
     }
     function resetMedia(target) { localStorage.removeItem(`alwalaa_${target}`); applyMedia(); }
     async function fetchSurahEdition(surah, edition) {
@@ -1336,40 +1373,79 @@
       const ratio = Math.min(w / img.width, h / img.height); const dw = img.width * ratio, dh = img.height * ratio;
       ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
     }
+    function drawImageCover(ctx, img, x, y, w, h) {
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+      const ratio = Math.max(w / img.width, h / img.height); const dw = img.width * ratio, dh = img.height * ratio;
+      ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+    }
     function drawCircleImage(ctx, img, cx, cy, r) {
       ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
       ctx.fillStyle = "#042415"; ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
-      if (document.body.dataset.circleFit === "cover") {
-        ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
-        const ratio = Math.max((r * 2) / img.width, (r * 2) / img.height); const dw = img.width * ratio, dh = img.height * ratio;
-        ctx.drawImage(img, cx - dw / 2, cy - dh / 2, dw, dh);
-      } else drawImageContain(ctx, img, cx - r, cy - r, r * 2, r * 2);
+      if (document.body.dataset.circleFit === "cover") drawImageCover(ctx, img, cx - r, cy - r, r * 2, r * 2);
+      else drawImageContain(ctx, img, cx - r, cy - r, r * 2, r * 2);
       ctx.restore();
       ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
     }
 
-    function drawCardSlide(ctx, title, subtitle, imgCenter, mode = "intro", qrImg = null, ctaText = "", phoneText = "") {
-      ctx.save(); ctx.direction = "rtl";
-      const grad = ctx.createLinearGradient(0, 0, 0, 1920); grad.addColorStop(0, "#0b492b"); grad.addColorStop(1, "#031a0f");
-      ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1920);
-      ctx.strokeStyle = "#e0be52"; ctx.lineWidth = 12; ctx.strokeRect(24, 24, 1032, 1872);
-      if (imgCenter) drawCircleImage(ctx, imgCenter, 540, 410, 195);
-      ctx.fillStyle = "#fff3bd"; ctx.textAlign = "center"; ctx.font = "bold 76px Tahoma, Arial"; ctx.fillText(title, 540, 760);
-      ctx.fillStyle = "#e0be52"; ctx.font = "bold 50px Tahoma, Arial"; ctx.fillText(subtitle, 540, 865);
-      if (mode === "outro") {
-        if (ctaText) {
-          ctx.fillStyle = "rgba(224, 190, 82, 0.16)"; ctx.fillRect(85, 955, 910, 130);
-          ctx.strokeStyle = "#e0be52"; ctx.lineWidth = 4; ctx.strokeRect(85, 955, 910, 130);
-          ctx.fillStyle = "#ffffff"; ctx.font = "bold 44px Tahoma, Arial"; ctx.fillText(ctaText, 540, 1035);
-        }
-        if (qrImg) {
-          ctx.fillStyle = "#ffffff"; ctx.fillRect(370, 1140, 340, 340); ctx.drawImage(qrImg, 390, 1160, 300, 300);
-          ctx.fillStyle = "#e0be52"; ctx.font = "bold 36px Tahoma, Arial"; ctx.fillText("امسح الكود لزيارة المتجر الإلكتروني", 540, 1545);
-        }
-        if (phoneText) { ctx.fillStyle = "#fff3bd"; ctx.font = "bold 56px Tahoma, Arial"; ctx.fillText(phoneText, 540, 1665); }
-      } else if (phoneText) {
-        ctx.fillStyle = "#f7f4e6"; ctx.font = "bold 50px Tahoma, Arial"; ctx.fillText(phoneText, 540, 1020);
+    function drawIntroFrameOnly(ctx, imgIntro) {
+      ctx.save();
+      ctx.fillStyle = "#02120a";
+      ctx.fillRect(0, 0, 1080, 1920);
+      if (imgIntro) drawImageCover(ctx, imgIntro, 0, 0, 1080, 1920);
+      ctx.restore();
+    }
+
+    function drawOutroWithPhotoFrame(ctx, logoImg, qrImg, photoImg, prefs) {
+      ctx.save();
+      ctx.direction = "rtl";
+      const grad = ctx.createLinearGradient(0, 0, 0, 1920);
+      grad.addColorStop(0, "#0b492b");
+      grad.addColorStop(1, "#031a0f");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      ctx.strokeStyle = "#e0be52";
+      ctx.lineWidth = 8;
+      ctx.strokeRect(26, 26, 1028, 1868);
+      ctx.lineWidth = 3;
+      ctx.strokeRect(46, 46, 988, 1828);
+
+      if (logoImg) drawCircleImage(ctx, logoImg, 540, 200, 112);
+
+      ctx.fillStyle = "#fff3bd";
+      ctx.textAlign = "center";
+      ctx.font = "bold 58px Tahoma, Arial";
+      ctx.fillText(prefs.outroTitle || "زرعك في أمان مع الولاء والانتماء", 540, 395);
+
+      if (qrImg) {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(395, 450, 290, 290);
+        ctx.strokeStyle = "#e0be52";
+        ctx.lineWidth = 6;
+        ctx.strokeRect(395, 450, 290, 290);
+        ctx.drawImage(qrImg, 410, 465, 260, 260);
       }
+      ctx.fillStyle = "#e0be52";
+      ctx.font = "bold 36px Tahoma, Arial";
+      ctx.fillText("امسح الكود لزيارة المتجر الإلكتروني", 540, 795);
+
+      const fx = 120, fy = 845, fw = 840, fh = 760;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(fx, fy, fw, fh);
+      ctx.clip();
+      ctx.fillStyle = "#02120a";
+      ctx.fillRect(fx, fy, fw, fh);
+      if (photoImg) drawImageCover(ctx, photoImg, fx, fy, fw, fh);
+      ctx.restore();
+
+      ctx.strokeStyle = "#e0be52";
+      ctx.lineWidth = 7;
+      ctx.strokeRect(fx, fy, fw, fh);
+
+      ctx.fillStyle = "#fff3bd";
+      ctx.font = "bold 56px Tahoma, Arial";
+      ctx.fillText(prefs.outroPhone || "تواصل: 01070025886", 540, 1745);
       ctx.restore();
     }
 
@@ -1487,9 +1563,9 @@
         const pct = Math.min(100, Math.round((elapsed / totalSec) * 100));
         progBar.style.width = `${pct}%`; progLbl.textContent = `جاري التصدير (${pct}%)...`;
         if (introSec > 0 && elapsed < introSec) {
-          drawCardSlide(ctx, cardPrefs.introTitle, cardPrefs.introSub, imgIntro || imgLogo, "intro", null, "", cardPrefs.introPhone);
+          drawIntroFrameOnly(ctx, imgIntro);
         } else if (outroSec > 0 && elapsed >= outroStart) {
-          drawCardSlide(ctx, cardPrefs.outroTitle, cardPrefs.outroSub, imgOutro || imgLogo, "outro", qrImg, cardPrefs.outroCta, cardPrefs.outroPhone);
+          drawOutroWithPhotoFrame(ctx, imgLogo, qrImg, imgOutro, cardPrefs);
         } else {
           const active = schedule.find(s => elapsed >= s.start && elapsed < s.end) || schedule[schedule.length - 1];
           const activeSub = active ? active.text : state.currentSubtitle;
