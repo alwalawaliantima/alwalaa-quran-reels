@@ -1,4 +1,4 @@
-const CACHE_NAME = 'alwalaa-shell-2026-12-24-v3';
+const CACHE_NAME = 'alwalaa-shell-2026-12-26-v4';
 const AUDIO_CACHE = 'alwalaa-audio-v1';
 const ASSETS = [
   './',
@@ -33,7 +33,7 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   // ملفات الصوت القرآني: كاش أولاً ثم شبكة
-  if (req.url.includes('cdn.islamic.network') || req.url.includes('audio')) {
+  if (req.url.includes('cdn.islamic.network') || req.url.includes('everyayah.com') || req.url.includes('audio')) {
     event.respondWith(
       caches.open(AUDIO_CACHE).then(async (cache) => {
         const hit = await cache.match(req, { ignoreSearch: true });
@@ -41,7 +41,7 @@ self.addEventListener('fetch', (event) => {
         const res = await fetch(req);
         if (res && res.status === 200) cache.put(req, res.clone());
         return res;
-      })
+      }).catch(() => fetch(req))
     );
     return;
   }
@@ -49,7 +49,7 @@ self.addEventListener('fetch', (event) => {
   // index.html والتنقل: شبكة أولاً لتفادي تعليق النسخة القديمة
   if (req.mode === 'navigate' || req.url.endsWith('.html') || req.url.endsWith('/')) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-store' })
         .then((res) => {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
