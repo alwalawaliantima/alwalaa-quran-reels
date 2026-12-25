@@ -746,14 +746,63 @@
       currentSubtitle: "نص الآية المسموعة سيظهر هنا أثناء التلاوة.",
       quranMode: "both", mushafPage: Number(localStorage.getItem("alwalaa_mushaf_page") || 1),
       mushafAyahs: [], ruqyahAudioItems: [], playQueue: [], playIndex: 0,
-      playContext: "reels", lastBlob: null, lastMimeType: "", trimTimer: null,
-      reelStudioOpen: false,
+      playContext: "reels", lastBlob: null, lastMimeType: "", previewObjectUrl: "", trimTimer: null,
+      reelStudioOpen: false, isExporting: false,
       activeRecorder: null, activeAudioCtx: null, exportTimer: null, exportRaf: 0
     };
 
     const setStatus = (m) => (document.getElementById("statusMsg").textContent = m);
     const cleanSurahName = (name) => String(name || "").replace(/^سُورَةُ\s*/u, "").trim();
     const getReciterMeta = (id) => EGYPT_RECITERS.find(r => r.id === id) || EGYPT_RECITERS[0];
+
+    function setPreviewVideoSrc(blob) {
+      const v = document.getElementById("reelPreviewVideo");
+      if (state.previewObjectUrl) {
+        try { URL.revokeObjectURL(state.previewObjectUrl); } catch (_) {}
+        state.previewObjectUrl = "";
+      }
+      if (blob && v) {
+        state.previewObjectUrl = URL.createObjectURL(blob);
+        v.src = state.previewObjectUrl;
+      }
+    }
+
+    function setExportControlsDisabled(disabled) {
+      document.querySelectorAll(
+        '#panel-reels button[onclick*="exportReelVideo"], #panel-reels button[onclick*="exportReelPng"], #panel-reels button[onclick*="shareReel"], #downloadVideoBtn, #convertMp4Btn'
+      ).forEach(btn => {
+        btn.disabled = disabled;
+        btn.style.opacity = disabled ? "0.55" : "";
+      });
+    }
+
+    function probeBlobDuration(blob) {
+      return new Promise((resolve) => {
+        if (!blob || !blob.size) return resolve(0);
+        const url = URL.createObjectURL(blob);
+        const vid = document.createElement("video");
+        vid.preload = "metadata";
+        vid.muted = true;
+        let done = false;
+        const finish = (val) => {
+          if (done) return;
+          done = true;
+          URL.revokeObjectURL(url);
+          resolve(Number.isFinite(val) ? val : 0);
+        };
+        vid.onloadedmetadata = () => {
+          if (vid.duration === Infinity || !vid.duration) {
+            vid.currentTime = 1e6;
+            vid.onseeked = () => finish(vid.duration || 0);
+          } else {
+            finish(vid.duration);
+          }
+        };
+        vid.onerror = () => finish(0);
+        setTimeout(() => finish(vid.duration || 0), 2500);
+        vid.src = url;
+      });
+    }
 
     function getExportMediaInfo(blob) {
       const rawType = String(blob?.type || state.lastMimeType || "video/webm").toLowerCase();
@@ -1188,6 +1237,9 @@
       const target = state.mediaTarget;
 
       if (target === "customAudio") {
+        if (state.customAudioUrl && state.customAudioUrl.startsWith("blob:")) {
+          try { URL.revokeObjectURL(state.customAudioUrl); } catch (_) {}
+        }
         state.customAudioUrl = URL.createObjectURL(files[0]);
         document.getElementById("customAudioName").textContent = files[0].name;
         detectAudioDuration(); return;
@@ -1250,7 +1302,7 @@
       const introFrame = document.getElementById("introFramePreview");
       if (introFrame) introFrame.innerHTML = introImg ? `<img src="${introImg}" alt="صورة الافتتاحية" style="width:100%;height:100%;object-fit:contain;background:#02120a;">` : `<span style="font-size:10.5px;color:var(--muted);padding:6px;">اضغط لإضافة صورة</span>`;
       const outroFrame = document.getElementById("outroFramePreview");
-      if (outroFrame) outroFrame.innerHTML = outroImg ? `<img src="${outroImg}" alt="صورة الختامية" style="width:100%;height:100%;object-fit:cover;">` : `<span style="font-size:10.5px;color:var(--muted);padding:6px;">اضغط لإضافة صورة</span>`;
+      if (outroFrame) outroFrame.innerHTML = outroImg ? `<img src="${outroImg}" alt="صورة الختامية" style="width:100%;height:100%;object-fit:contain;background:#02120a;">` : `<span style="font-size:10.5px;color:var(--muted);padding:6px;">اضغط لإضافة صورة</span>`;
     }
 
     async function resetMedia(target) {
@@ -1379,14 +1431,13 @@
       ctx.fillStyle = "#e0be52"; ctx.font = "bold 27px Tahoma, Arial";
       ctx.fillText("امسح الكود لزيارة المتجر الإلكتروني", 580, 198);
 
-      // برواز مرفوع لترك مساحة آمنة لرقم التواصل فوق شريط التحكم
       const fx = 50, fy = 268, fw = 980, fh = 1320;
       const frameGrad = ctx.createLinearGradient(0, fy, 0, fy + fh);
       frameGrad.addColorStop(0, "#083e25"); frameGrad.addColorStop(1, "#031b10");
       ctx.fillStyle = frameGrad; ctx.fillRect(fx, fy, fw, fh);
 
       ctx.save(); ctx.beginPath(); ctx.rect(fx, fy, fw, fh); ctx.clip();
-      if (photoImg) drawImageCover(ctx, photoImg, fx, fy, fw, fh);
+      if (photoImg) drawImageContain(ctx, photoImg, fx + 8, fy + 8, fw - 16, fh - 16);
       ctx.restore();
 
       ctx.strokeStyle = "#e0be52"; ctx.lineWidth = 6; ctx.strokeRect(fx, fy, fw, fh);
@@ -1460,7 +1511,10 @@
       drawReelCanvas(canvas.getContext("2d"), imgBg, imgLogo, imgSide, state.currentSubtitle);
       canvas.toBlob(blob => {
         state.lastBlob = blob; state.lastMimeType = "image/png"; syncExportFormatUI();
-        const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "alwalaa-reel-9x16.png"; a.click(); setStatus("تم حفظ بطاقة PNG.");
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a"); a.href = url; a.download = "alwalaa-reel-9x16.png"; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        setStatus("تم حفظ بطاقة PNG.");
       }, "image/png");
     }
 
@@ -1488,7 +1542,7 @@
         if (!res.ok) throw new Error("فشل التحويل");
         const mp4Blob = await res.blob();
         state.lastBlob = mp4Blob; state.lastMimeType = mp4Blob.type || "video/mp4";
-        const v = document.getElementById("reelPreviewVideo"); if (v) v.src = URL.createObjectURL(mp4Blob);
+        setPreviewVideoSrc(mp4Blob);
         syncExportFormatUI(); setStatus("تم التحويل إلى MP4 بنجاح.");
       } catch (_) { setStatus("تعذر التحويل السحابي؛ تحقق من رابط Worker."); }
     }
@@ -1497,13 +1551,19 @@
       clearTimeout(state.exportTimer); cancelAnimationFrame(state.exportRaf);
       try { if (state.activeRecorder && state.activeRecorder.state === "recording") state.activeRecorder.stop(); } catch (_) {}
       try { if (state.activeAudioCtx) state.activeAudioCtx.close(); } catch (_) {}
+      state.isExporting = false;
+      setExportControlsDisabled(false);
       document.getElementById("exportProgressWrap").style.display = "none";
       setStatus("تم إلغاء التصدير.");
     }
 
     async function exportReelVideo(options = { preview: true, download: false }) {
+      if (state.isExporting) return setStatus("جاري التصدير بالفعل، انتظر اكتمال الشريط.");
       if (!window.MediaRecorder) return setStatus("المتصفح لا يدعم التسجيل المباشر.");
       if (!state.reelItems.length) await prepareReel(false);
+
+      state.isExporting = true;
+      setExportControlsDisabled(true);
       state.reelStudioOpen = true; syncReelStudioUI();
 
       const isHigh = (document.getElementById("exportQualitySelect").value || "high") === "high";
@@ -1541,7 +1601,7 @@
               decodedAnyAudio = true;
               const offset = Math.min(trim.start, Math.max(0, buf.duration - 0.1));
               const playDur = trim.end > offset ? Math.min(trim.end - offset, buf.duration - offset) : Math.max(0.5, buf.duration - offset);
-              const src = audioCtx.createBufferSource(); src.buffer = buf; src.connect(dest); src.connect(audioCtx.destination);
+              const src = audioCtx.createBufferSource(); src.buffer = buf; src.connect(dest);
               src.start(audioCtx.currentTime + cursor, offset, playDur);
               schedule.push({ start: cursor, end: cursor + playDur, text: sub }); cursor += playDur; audioAttached = true;
             } else {
@@ -1587,7 +1647,6 @@
         if (stopped) return; stopped = true;
         cancelAnimationFrame(state.exportRaf); clearTimeout(state.exportTimer);
         if (recorder.state === "recording") {
-          try { recorder.requestData(); } catch (_) {}
           try { recorder.stop(); } catch (_) {}
         }
       };
@@ -1611,28 +1670,58 @@
       recorder.onstart = () => {
         wallStartTime = performance.now();
         clearTimeout(state.exportTimer);
-        state.exportTimer = setTimeout(finishRecording, Math.ceil((totalSec + 0.8) * 1000));
+        state.exportTimer = setTimeout(finishRecording, Math.ceil((totalSec + 1.0) * 1000));
       };
 
-      recorder.onstop = () => {
-        cancelAnimationFrame(state.exportRaf); clearTimeout(state.exportTimer); progWrap.style.display = "none";
+      recorder.onstop = async () => {
+        cancelAnimationFrame(state.exportRaf); clearTimeout(state.exportTimer);
+        progWrap.style.display = "none";
         if (audioCtx) audioCtx.close().catch(() => {});
+        state.isExporting = false;
+        setExportControlsDisabled(false);
+
         const outMime = recorder.mimeType || mimeType || "video/webm";
         const blob = new Blob(chunks, { type: outMime });
+        if (!blob.size || chunks.length < 2) {
+          return setStatus("فشل التصدير: لم تكتمل أجزاء الفيديو (جرّب عدم تبديل التطبيق أثناء التصدير).");
+        }
+
         state.lastBlob = blob; state.lastMimeType = outMime; syncExportFormatUI();
-        if (options.preview) { const v = document.getElementById("reelPreviewVideo"); v.src = URL.createObjectURL(blob); document.getElementById("videoPreviewWrap").style.display = "flex"; v.scrollIntoView({ behavior: "smooth", block: "center" }); }
+
+        const realDur = await probeBlobDuration(blob);
+        const kb = Math.round(blob.size / 1024);
+
+        if (options.preview) {
+          setPreviewVideoSrc(blob);
+          const v = document.getElementById("reelPreviewVideo");
+          document.getElementById("videoPreviewWrap").style.display = "flex";
+          v.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
         if (options.download) downloadLastVideo();
+
         const info = getExportMediaInfo(blob);
-        setStatus(audioAttached ? `تم تجهيز الفيديو (${info.label}) بجودة عالية ومقاس A4.` : `تم تجهيز الفيديو (${info.label}) — تحقق من CORS للصوت الخارجي.`);
+        const durText = realDur > 0 ? `${realDur.toFixed(1)}ث` : `متوقع ${totalSec.toFixed(1)}ث`;
+        if (totalSec > 6 && realDur > 0 && realDur <= 3.5) {
+          setStatus(`تنبيه: الملف خرج ${durText} فقط (${kb} KB) — التسجيل انقطع مبكراً، أعد التصدير.`);
+        } else {
+          setStatus(`تم التصدير (${info.label} • ${durText} • ${kb} KB)${audioAttached ? "" : " — تحقق من CORS للصوت"}.`);
+        }
       };
 
-      recorder.start(250);
+      recorder.start(500);
       state.exportRaf = requestAnimationFrame(renderLoop);
-      state.exportTimer = setTimeout(finishRecording, Math.ceil((totalSec + 0.8) * 1000));
+      state.exportTimer = setTimeout(finishRecording, Math.ceil((totalSec + 1.0) * 1000));
     }
 
     async function shareReel() {
-      if (!state.lastBlob) return setStatus("صدّر أو عاين الفيديو أولاً.");
+      if (state.isExporting) return setStatus("انتظر حتى ينتهي التصدير أولاً.");
+      if (!state.lastBlob || !state.lastBlob.size) return setStatus("صدّر أو عاين الفيديو أولاً.");
+
+      const realDur = await probeBlobDuration(state.lastBlob);
+      if (realDur > 0 && realDur <= 3.5) {
+        return setStatus(`تم إيقاف المشاركة: مدة الفيديو ${realDur.toFixed(1)}ث فقط. أعد التصدير أولاً.`);
+      }
+
       const shareText = buildShareMessage();
       navigator.clipboard?.writeText(shareText).catch(() => {});
       const info = getExportMediaInfo(state.lastBlob);
@@ -1642,6 +1731,9 @@
         catch (err) { if (err && err.name === "AbortError") return; }
       }
       downloadLastVideo();
+      if (info.ext === "webm") {
+        setStatus("تم حفظ WebM؛ لو واتساب رفضه مباشرة استخدم «تحويل إلى MP4» أو أرسله من المعرض.");
+      }
     }
 
     function buildShareMessage() {
