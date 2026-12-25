@@ -1553,7 +1553,7 @@
       ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
     }
 
-    // شاشة الافتتاحية: برواز أوسع مدمج بتدرّج أخضر لتقليل الفراغات الجانبية دون قص الشعار العلوي
+    // شاشة الافتتاحية: احتواء كامل (contain) لمنع أي قص للشعار العلوي
     function drawIntroFrameOnly(ctx, imgIntro) {
       ctx.save();
       const grad = ctx.createLinearGradient(0, 0, 0, 1920);
@@ -1635,7 +1635,7 @@
       ctx.restore();
     }
 
-    // شاشة المحتوى: برواز A4 مضبوط (980 × 1386)
+    // شاشة المحتوى: برواز A4 مضبوط (980 × 1386) + ثبات الفوتر ورقم التواصل
     function drawReelCanvas(ctx, imgBg, imgLogo, imgSide, subtitleText) {
       ctx.save();
       ctx.direction = "rtl";
@@ -1693,9 +1693,12 @@
       }
       if (line) ctx.fillText(line, 540, y);
 
-      ctx.fillStyle = "#d4af37";
-      ctx.font = "30px Tahoma, Arial";
-      ctx.fillText(document.getElementById("reelFooter").textContent, 540, 1862);
+      // خلفية صريحة للفوتر السفلي لضمان بقاء رقم التواصل ظاهراً في كل الآيات
+      ctx.fillStyle = "rgba(3, 26, 15, 0.98)";
+      ctx.fillRect(22, 1814, 1036, 76);
+      ctx.fillStyle = "#fff3bd";
+      ctx.font = "bold 32px Tahoma, Arial";
+      ctx.fillText(document.getElementById("reelFooter").textContent || "الولاء والانتماء • 01070025886", 540, 1864);
       ctx.restore();
     }
 
@@ -1803,6 +1806,7 @@
 
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       let audioCtx = null, audioAttached = false; const schedule = [];
+      let decodedAnyAudio = false;
 
       if (AudioCtx && sourceItems.length) {
         try {
@@ -1814,12 +1818,16 @@
           for (let i = 0; i < sourceItems.length; i++) {
             const it = sourceItems[i]; const buf = await loadAudioBufferSafe(it.audio, audioCtx, it.fallbackAudio); const sub = state.reelSubtitles[i] || state.currentSubtitle;
             if (buf) {
+              decodedAnyAudio = true;
               const offset = Math.min(trim.start, Math.max(0, buf.duration - 0.1));
               const playDur = trim.end > offset ? Math.min(trim.end - offset, buf.duration - offset) : Math.max(0.5, buf.duration - offset);
               const src = audioCtx.createBufferSource(); src.buffer = buf; src.connect(dest); src.connect(audioCtx.destination);
               src.start(audioCtx.currentTime + cursor, offset, playDur);
               schedule.push({ start: cursor, end: cursor + playDur, text: sub }); cursor += playDur; audioAttached = true;
-            } else { const d = trim.end > trim.start ? (trim.end - trim.start) : 3.5; schedule.push({ start: cursor, end: cursor + d, text: sub }); cursor += d; }
+            } else {
+              const d = trim.end > trim.start ? (trim.end - trim.start) : 1.5;
+              schedule.push({ start: cursor, end: cursor + d, text: sub }); cursor += d;
+            }
           }
           if (audioAttached && dest.stream.getAudioTracks().length) dest.stream.getAudioTracks().forEach(t => tracks.push(t));
         } catch (_) {}
@@ -1831,6 +1839,18 @@
       const desiredContentSec = getDesiredReelDurationSec();
       const audioContentSec = Math.max(0.5, (schedule.length ? schedule[schedule.length - 1].end : introSec) - introSec);
       const contentSec = desiredContentSec > 0 ? desiredContentSec : audioContentSec;
+
+      // توزيع متناسب على المقاطع إذا لم يُفك تشفير الصوت أو إذا رُبط بطول يدوي
+      if (desiredContentSec > 0 || !decodedAnyAudio) {
+        const perItem = contentSec / Math.max(1, schedule.length);
+        let c = introSec;
+        for (const item of schedule) {
+          item.start = c;
+          item.end = c + perItem;
+          c += perItem;
+        }
+      }
+
       const outroStart = introSec + contentSec;
       const totalSec = outroStart + outroSec;
 
@@ -1846,7 +1866,7 @@
       state.activeRecorder = recorder; const chunks = [];
       recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
 
-      const wallStartTime = performance.now();
+      let wallStartTime = performance.now();
       const progWrap = document.getElementById("exportProgressWrap"); const progBar = document.getElementById("exportProgressBar"); const progLbl = document.getElementById("exportProgressLabel");
       progWrap.style.display = "flex";
 
@@ -1879,6 +1899,12 @@
         state.exportRaf = requestAnimationFrame(renderLoop);
       };
 
+      recorder.onstart = () => {
+        wallStartTime = performance.now();
+        clearTimeout(state.exportTimer);
+        state.exportTimer = setTimeout(finishRecording, Math.ceil((totalSec + 0.8) * 1000));
+      };
+
       recorder.onstop = () => {
         cancelAnimationFrame(state.exportRaf); clearTimeout(state.exportTimer); progWrap.style.display = "none";
         if (audioCtx) audioCtx.close().catch(() => {});
@@ -1893,8 +1919,9 @@
         setStatus(audioAttached ? `تم تجهيز الفيديو (${info.label}) بجودة عالية ومقاس A4.` : `تم تجهيز الفيديو (${info.label}) — تحقق من CORS للصوت الخارجي.`);
       };
 
-      recorder.start(250); state.exportRaf = requestAnimationFrame(renderLoop);
-      state.exportTimer = setTimeout(finishRecording, Math.ceil((totalSec + 0.4) * 1000));
+      recorder.start(250);
+      state.exportRaf = requestAnimationFrame(renderLoop);
+      state.exportTimer = setTimeout(finishRecording, Math.ceil((totalSec + 0.8) * 1000));
     }
 
     async function shareReel() {
