@@ -755,6 +755,64 @@
     const cleanSurahName = (name) => String(name || "").replace(/^سُورَةُ\s*/u, "").trim();
     const getReciterMeta = (id) => EGYPT_RECITERS.find(r => r.id === id) || EGYPT_RECITERS[0];
 
+    function sniffBlobMime(blob) {
+      const header = String(blob?.type || "").toLowerCase();
+      if (header.includes("png")) return "image/png";
+      if (header.includes("mp4")) return "video/mp4";
+      if (header.includes("webm")) return "video/webm";
+      return "";
+    }
+
+    async function detectRealBlobMedia(blob) {
+      const fallbackMime = sniffBlobMime(blob) || String(state.lastMimeType || "").toLowerCase();
+      if (!blob || !blob.size) {
+        return { mime: "video/webm", ext: "webm", label: "WebM", isRealMp4: false };
+      }
+
+      const bytes = new Uint8Array(await blob.slice(0, 16).arrayBuffer());
+      const isPng = bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
+      if (isPng || fallbackMime.includes("png")) {
+        return { mime: "image/png", ext: "png", label: "PNG", isRealMp4: false };
+      }
+
+      const hasFtyp =
+        bytes.length >= 8 &&
+        bytes[4] === 0x66 && bytes[5] === 0x74 && bytes[6] === 0x79 && bytes[7] === 0x70;
+      if (hasFtyp) {
+        return { mime: "video/mp4", ext: "mp4", label: "MP4", isRealMp4: true };
+      }
+
+      const isWebm =
+        bytes.length >= 4 &&
+        bytes[0] === 0x1a && bytes[1] === 0x45 && bytes[2] === 0xdf && bytes[3] === 0xa3;
+      if (isWebm || fallbackMime.includes("webm") || !fallbackMime.includes("mp4")) {
+        return { mime: "video/webm", ext: "webm", label: "WebM", isRealMp4: false };
+      }
+
+      return { mime: "video/webm", ext: "webm", label: "WebM", isRealMp4: false };
+    }
+
+    function getExportMediaInfo(blob) {
+      const mime = sniffBlobMime(blob) || String(state.lastMimeType || "video/webm").toLowerCase();
+      if (mime.includes("png")) return { mime: "image/png", ext: "png", label: "PNG", isRealMp4: false };
+      if (mime.includes("mp4")) return { mime: "video/mp4", ext: "mp4", label: "MP4", isRealMp4: true };
+      return { mime: "video/webm", ext: "webm", label: "WebM", isRealMp4: false };
+    }
+
+    async function syncExportFormatUI() {
+      const btn = document.getElementById("downloadVideoBtn");
+      const convertBtn = document.getElementById("convertMp4Btn");
+      if (!state.lastBlob) {
+        if (btn) btn.textContent = "تحميل";
+        if (convertBtn) convertBtn.style.display = "none";
+        return;
+      }
+      const info = await detectRealBlobMedia(state.lastBlob);
+      state.lastMimeType = info.mime;
+      if (btn) btn.textContent = `تحميل (${info.label})`;
+      if (convertBtn) convertBtn.style.display = info.ext === "webm" ? "block" : "none";
+    }
+
     function setPreviewVideoSrc(blob) {
       const v = document.getElementById("reelPreviewVideo");
       if (state.previewObjectUrl) {
@@ -802,26 +860,6 @@
         setTimeout(() => finish(vid.duration || 0), 2500);
         vid.src = url;
       });
-    }
-
-    function getExportMediaInfo(blob) {
-      const rawType = String(blob?.type || state.lastMimeType || "video/webm").toLowerCase();
-      if (rawType.includes("mp4")) return { mime: "video/mp4", ext: "mp4", label: "MP4" };
-      if (rawType.includes("png")) return { mime: "image/png", ext: "png", label: "PNG" };
-      return { mime: "video/webm", ext: "webm", label: "WebM" };
-    }
-
-    function syncExportFormatUI() {
-      const btn = document.getElementById("downloadVideoBtn");
-      const convertBtn = document.getElementById("convertMp4Btn");
-      if (!state.lastBlob) {
-        if (btn) btn.textContent = "تحميل";
-        if (convertBtn) convertBtn.style.display = "none";
-        return;
-      }
-      const info = getExportMediaInfo(state.lastBlob);
-      if (btn) btn.textContent = `تحميل (${info.label})`;
-      if (convertBtn) convertBtn.style.display = info.ext === "webm" ? "block" : "none";
     }
 
     function openMediaDB() {
@@ -1509,8 +1547,8 @@
       const canvas = document.createElement("canvas"); canvas.width = 1080; canvas.height = 1920;
       const [imgBg, imgLogo, imgSide] = await Promise.all([loadImageSafe(state.productImages[0] || ""), loadImageSafe(document.getElementById("reelMiniLogo").src), loadImageSafe(getSideImageSrc())]);
       drawReelCanvas(canvas.getContext("2d"), imgBg, imgLogo, imgSide, state.currentSubtitle);
-      canvas.toBlob(blob => {
-        state.lastBlob = blob; state.lastMimeType = "image/png"; syncExportFormatUI();
+      canvas.toBlob(async blob => {
+        state.lastBlob = blob; state.lastMimeType = "image/png"; await syncExportFormatUI();
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a"); a.href = url; a.download = "alwalaa-reel-9x16.png"; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 4000);
@@ -1518,20 +1556,24 @@
       }, "image/png");
     }
 
-    function downloadLastVideo() {
+    async function downloadLastVideo() {
       if (!state.lastBlob) return setStatus("صدّر أو عاين الفيديو أولاً.");
-      const info = getExportMediaInfo(state.lastBlob);
-      const url = URL.createObjectURL(state.lastBlob);
+      const info = await detectRealBlobMedia(state.lastBlob);
+      const safeBlob = new Blob([state.lastBlob], { type: info.mime });
+      const url = URL.createObjectURL(safeBlob);
       const a = document.createElement("a");
-      a.href = url; a.download = `alwalaa-reel-9x16.${info.ext}`;
-      document.body.appendChild(a); a.click(); a.remove();
+      a.href = url;
+      a.download = `alwalaa-reel-9x16.${info.ext}`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
-      setStatus(info.ext === "mp4" ? "تم حفظ الفيديو بصيغة MP4." : "تم حفظ الفيديو بصيغة WebM.");
+      setStatus(`تم حفظ الملف بالامتداد الحقيقي (.${info.ext}).`);
     }
 
     async function convertLastVideoToMp4() {
       if (!state.lastBlob) return setStatus("صدّر أو عاين الفيديو أولاً.");
-      const info = getExportMediaInfo(state.lastBlob);
+      const info = await detectRealBlobMedia(state.lastBlob);
       if (info.ext === "mp4") return setStatus("الفيديو جاهز بصيغة MP4 بالفعل.");
       const workerUrl = (document.getElementById("mp4ConvertWorkerInput")?.value || localStorage.getItem("alwalaa_mp4_worker") || "").trim();
       if (!workerUrl) return setStatus("أدخل رابط Worker للتحويل في «تخصيص الافتتاحية والختامية».");
@@ -1541,9 +1583,12 @@
         const res = await fetch(workerUrl, { method: "POST", body: form });
         if (!res.ok) throw new Error("فشل التحويل");
         const mp4Blob = await res.blob();
-        state.lastBlob = mp4Blob; state.lastMimeType = mp4Blob.type || "video/mp4";
-        setPreviewVideoSrc(mp4Blob);
-        syncExportFormatUI(); setStatus("تم التحويل إلى MP4 بنجاح.");
+        const mp4Info = await detectRealBlobMedia(mp4Blob);
+        state.lastBlob = new Blob([mp4Blob], { type: mp4Info.isRealMp4 ? "video/mp4" : (mp4Blob.type || "video/mp4") });
+        state.lastMimeType = state.lastBlob.type;
+        setPreviewVideoSrc(state.lastBlob);
+        await syncExportFormatUI();
+        setStatus(mp4Info.isRealMp4 ? "تم التحويل إلى MP4 بنجاح." : "تم استلام الملف؛ تحقق من إعدادات Worker لإخراج MP4 حقيقي.");
       } catch (_) { setStatus("تعذر التحويل السحابي؛ تحقق من رابط Worker."); }
     }
 
@@ -1680,13 +1725,15 @@
         state.isExporting = false;
         setExportControlsDisabled(false);
 
-        const outMime = recorder.mimeType || mimeType || "video/webm";
-        const blob = new Blob(chunks, { type: outMime });
-        if (!blob.size || chunks.length < 2) {
+        const rawMime = recorder.mimeType || mimeType || "video/webm";
+        const rawBlob = new Blob(chunks, { type: rawMime });
+        if (!rawBlob.size || chunks.length < 2) {
           return setStatus("فشل التصدير: لم تكتمل أجزاء الفيديو (جرّب عدم تبديل التطبيق أثناء التصدير).");
         }
 
-        state.lastBlob = blob; state.lastMimeType = outMime; syncExportFormatUI();
+        const info = await detectRealBlobMedia(rawBlob);
+        const blob = new Blob([rawBlob], { type: info.mime });
+        state.lastBlob = blob; state.lastMimeType = info.mime; await syncExportFormatUI();
 
         const realDur = await probeBlobDuration(blob);
         const kb = Math.round(blob.size / 1024);
@@ -1697,12 +1744,13 @@
           document.getElementById("videoPreviewWrap").style.display = "flex";
           v.scrollIntoView({ behavior: "smooth", block: "center" });
         }
-        if (options.download) downloadLastVideo();
+        if (options.download) await downloadLastVideo();
 
-        const info = getExportMediaInfo(blob);
         const durText = realDur > 0 ? `${realDur.toFixed(1)}ث` : `متوقع ${totalSec.toFixed(1)}ث`;
         if (totalSec > 6 && realDur > 0 && realDur <= 3.5) {
           setStatus(`تنبيه: الملف خرج ${durText} فقط (${kb} KB) — التسجيل انقطع مبكراً، أعد التصدير.`);
+        } else if (!info.isRealMp4 && info.ext === "webm") {
+          setStatus(`تم التصدير بصيغة WebM الحقيقية (${durText} • ${kb} KB) — حوّله لـ MP4 قبل إرساله مباشرة لواتساب.`);
         } else {
           setStatus(`تم التصدير (${info.label} • ${durText} • ${kb} KB)${audioAttached ? "" : " — تحقق من CORS للصوت"}.`);
         }
@@ -1722,18 +1770,21 @@
         return setStatus(`تم إيقاف المشاركة: مدة الفيديو ${realDur.toFixed(1)}ث فقط. أعد التصدير أولاً.`);
       }
 
+      const info = await detectRealBlobMedia(state.lastBlob);
       const shareText = buildShareMessage();
       navigator.clipboard?.writeText(shareText).catch(() => {});
-      const info = getExportMediaInfo(state.lastBlob);
+
+      if (info.ext === "webm") {
+        await downloadLastVideo();
+        return setStatus("الملف الناتج WebM حقيقي؛ استخدم «تحويل إلى MP4 (للمشاركة المباشرة)» أولاً لتجنب رفض واتساب.");
+      }
+
       const file = new File([state.lastBlob], `alwalaa-reel-9x16.${info.ext}`, { type: info.mime });
       if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
         try { await navigator.share({ files: [file], title: "الولاء للقرآن", text: shareText }); return; }
         catch (err) { if (err && err.name === "AbortError") return; }
       }
-      downloadLastVideo();
-      if (info.ext === "webm") {
-        setStatus("تم حفظ WebM؛ لو واتساب رفضه مباشرة استخدم «تحويل إلى MP4» أو أرسله من المعرض.");
-      }
+      await downloadLastVideo();
     }
 
     function buildShareMessage() {
