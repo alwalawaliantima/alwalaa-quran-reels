@@ -715,6 +715,11 @@
               </div>
             </div>
 
+            <div>
+              <label>رابط تحويل اختياري لـ MP4 (Worker — اختياري)</label>
+              <input type="text" id="mp4ConvertWorkerInput" placeholder="https://your-worker.example/convert" oninput="localStorage.setItem('alwalaa_mp4_worker', this.value.trim())">
+            </div>
+
             <div class="btn-grid-4">
               <button type="button" class="small" onclick="triggerMedia('introImg')">صورة افتتاحية</button>
               <button type="button" class="small warn-btn" onclick="resetMedia('introImg')">حذف افتتاحية</button>
@@ -776,10 +781,11 @@
           </div>
           <video id="reelPreviewVideo" controls playsinline></video>
           <div class="btn-grid-3">
-            <button type="button" class="gold-btn" onclick="downloadLastVideo()">تحميل (WebM)</button>
+            <button type="button" class="gold-btn" id="downloadVideoBtn" onclick="downloadLastVideo()">تحميل</button>
             <button type="button" class="pill-btn" onclick="shareReel()">مشاركة</button>
             <a href="https://quicksale.site/store/315/views/categories.php" target="_blank" rel="noopener" style="text-decoration:none;"><button type="button" style="width:100%;padding:7px 5px;font-size:11.5px;">المتجر</button></a>
           </div>
+          <button type="button" class="small pill-btn" id="convertMp4Btn" style="display:none;width:100%;" onclick="convertLastVideoToMp4()">تحويل إلى MP4 (للمشاركة المباشرة)</button>
         </div>
       </div>
     </section>
@@ -946,7 +952,7 @@
       currentSubtitle: "نص الآية المسموعة سيظهر هنا أثناء التلاوة.",
       quranMode: "both", mushafPage: Number(localStorage.getItem("alwalaa_mushaf_page") || 1),
       mushafAyahs: [], ruqyahAudioItems: [], playQueue: [], playIndex: 0,
-      playContext: "reels", lastBlob: null, trimTimer: null,
+      playContext: "reels", lastBlob: null, lastMimeType: "", trimTimer: null,
       reelStudioOpen: false,
       activeRecorder: null, activeAudioCtx: null, exportTimer: null, exportRaf: 0
     };
@@ -954,6 +960,26 @@
     const setStatus = (m) => (document.getElementById("statusMsg").textContent = m);
     const cleanSurahName = (name) => String(name || "").replace(/^سُورَةُ\s*/u, "").trim();
     const getReciterMeta = (id) => EGYPT_RECITERS.find(r => r.id === id) || EGYPT_RECITERS[0];
+
+    function getExportMediaInfo(blob) {
+      const rawType = String(blob?.type || state.lastMimeType || "video/webm").toLowerCase();
+      if (rawType.includes("mp4")) return { mime: "video/mp4", ext: "mp4", label: "MP4" };
+      if (rawType.includes("png")) return { mime: "image/png", ext: "png", label: "PNG" };
+      return { mime: "video/webm", ext: "webm", label: "WebM" };
+    }
+
+    function syncExportFormatUI() {
+      const btn = document.getElementById("downloadVideoBtn");
+      const convertBtn = document.getElementById("convertMp4Btn");
+      if (!state.lastBlob) {
+        if (btn) btn.textContent = "تحميل";
+        if (convertBtn) convertBtn.style.display = "none";
+        return;
+      }
+      const info = getExportMediaInfo(state.lastBlob);
+      if (btn) btn.textContent = `تحميل (${info.label})`;
+      if (convertBtn) convertBtn.style.display = info.ext === "webm" ? "block" : "none";
+    }
 
     function openMediaDB() {
       if (!("indexedDB" in window)) return Promise.resolve(null);
@@ -1146,6 +1172,8 @@
       document.getElementById("reelDurationInput").value = localStorage.getItem("alwalaa_dur") || "0";
       document.getElementById("includeIntroCard").checked = (localStorage.getItem("alwalaa_intro") || "1") === "1";
       document.getElementById("includeOutroCard").checked = (localStorage.getItem("alwalaa_outro") || "1") === "1";
+      const workerEl = document.getElementById("mp4ConvertWorkerInput");
+      if (workerEl) workerEl.value = localStorage.getItem("alwalaa_mp4_worker") || "";
     }
 
     function toggleCardsEditor() {
@@ -1525,26 +1553,21 @@
       ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
     }
 
-    // شاشة الافتتاحية: احتواء كامل (contain) داخل برواز A4 بتدرّج أخضر لمنع قص الشعار العلوي
+    // شاشة الافتتاحية: برواز أوسع مدمج بتدرّج أخضر لتقليل الفراغات الجانبية دون قص الشعار العلوي
     function drawIntroFrameOnly(ctx, imgIntro) {
       ctx.save();
       const grad = ctx.createLinearGradient(0, 0, 0, 1920);
       grad.addColorStop(0, "#0b492b");
+      grad.addColorStop(0.5, "#052a19");
       grad.addColorStop(1, "#031a0f");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 1080, 1920);
 
-      const fx = 40, fy = 196, fw = 1000, fh = 1527;
-      const frameGrad = ctx.createLinearGradient(0, fy, 0, fy + fh);
-      frameGrad.addColorStop(0, "#083e25");
-      frameGrad.addColorStop(1, "#031b10");
-      ctx.fillStyle = frameGrad;
-      ctx.fillRect(fx, fy, fw, fh);
-
-      if (imgIntro) drawImageContain(ctx, imgIntro, fx + 8, fy + 8, fw - 16, fh - 16);
+      const fx = 24, fy = 170, fw = 1032, fh = 1580;
+      if (imgIntro) drawImageContain(ctx, imgIntro, fx + 6, fy + 6, fw - 12, fh - 12);
 
       ctx.strokeStyle = "#e0be52";
-      ctx.lineWidth = 6;
+      ctx.lineWidth = 5;
       ctx.strokeRect(fx, fy, fw, fh);
       ctx.restore();
     }
@@ -1560,14 +1583,12 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 1080, 1920);
 
-      // برواز خارجي ذهبي
       ctx.strokeStyle = "#e0be52";
       ctx.lineWidth = 8;
       ctx.strokeRect(26, 26, 1028, 1868);
       ctx.lineWidth = 3;
       ctx.strokeRect(46, 46, 988, 1828);
 
-      // شريط علوي: شعار (يمين) + نصوص (وسط) + QR (يسار) بدون تداخل
       if (logoImg) drawCircleImage(ctx, logoImg, 965, 165, 62);
 
       if (qrImg) {
@@ -1588,7 +1609,6 @@
       ctx.font = "bold 28px Tahoma, Arial";
       ctx.fillText("امسح الكود لزيارة المتجر الإلكتروني", 580, 205);
 
-      // برواز الصورة بمقاس A4 الدقيق (1000 × 1414)
       const fx = 40, fy = 285, fw = 1000, fh = 1414;
       const frameGrad = ctx.createLinearGradient(0, fy, 0, fy + fh);
       frameGrad.addColorStop(0, "#083e25");
@@ -1607,7 +1627,6 @@
       ctx.lineWidth = 6;
       ctx.strokeRect(fx, fy, fw, fh);
 
-      // سطر التواصل السفلي
       ctx.fillStyle = "#fff3bd";
       ctx.textAlign = "center";
       ctx.font = "bold 48px Tahoma, Arial";
@@ -1639,7 +1658,6 @@
       ctx.font = "bold 44px Tahoma, Arial";
       ctx.fillText(document.getElementById("reelHeader").textContent, 540, 116);
 
-      // برواز المنتج بمقاس A4 الدقيق (980 × 1386)
       const bx = 50, by = 195, bw = 980, bh = 1386;
       const frameGrad = ctx.createLinearGradient(0, by, 0, by + bh);
       frameGrad.addColorStop(0, "#083e25");
@@ -1696,9 +1714,57 @@
       const canvas = document.createElement("canvas"); canvas.width = 1080; canvas.height = 1920;
       const [imgBg, imgLogo, imgSide] = await Promise.all([loadImageSafe(state.productImages[0] || ""), loadImageSafe(document.getElementById("reelMiniLogo").src), loadImageSafe(getSideImageSrc())]);
       drawReelCanvas(canvas.getContext("2d"), imgBg, imgLogo, imgSide, state.currentSubtitle);
-      canvas.toBlob(blob => { state.lastBlob = blob; const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "alwalaa-reel-9x16.png"; a.click(); setStatus("تم حفظ بطاقة PNG."); }, "image/png");
+      canvas.toBlob(blob => {
+        state.lastBlob = blob;
+        state.lastMimeType = "image/png";
+        syncExportFormatUI();
+        const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "alwalaa-reel-9x16.png"; a.click(); setStatus("تم حفظ بطاقة PNG.");
+      }, "image/png");
     }
-    function downloadLastVideo() { if (!state.lastBlob) return setStatus("صدّر الفيديو أولاً."); const a = document.createElement("a"); a.href = URL.createObjectURL(state.lastBlob); a.download = "alwalaa-reel-9x16.webm"; a.click(); }
+
+    function downloadLastVideo() {
+      if (!state.lastBlob) return setStatus("صدّر أو عاين الفيديو أولاً.");
+      const info = getExportMediaInfo(state.lastBlob);
+      const url = URL.createObjectURL(state.lastBlob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `alwalaa-reel-9x16.${info.ext}`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      setStatus(
+        info.ext === "mp4"
+          ? "تم حفظ الفيديو بصيغة MP4 (مناسب لواتساب وفيسبوك)."
+          : "تم حفظ الفيديو بصيغة WebM؛ إذا رفضه واتساب في المشاركة المباشرة ارفعه من المعرض أو حوّله لـ MP4."
+      );
+    }
+
+    async function convertLastVideoToMp4() {
+      if (!state.lastBlob) return setStatus("صدّر أو عاين الفيديو أولاً.");
+      const info = getExportMediaInfo(state.lastBlob);
+      if (info.ext === "mp4") return setStatus("الفيديو جاهز بصيغة MP4 بالفعل.");
+      const workerUrl = (document.getElementById("mp4ConvertWorkerInput")?.value || localStorage.getItem("alwalaa_mp4_worker") || "").trim();
+      if (!workerUrl) {
+        return setStatus("أدخل رابط Worker للتحويل في «تخصيص الافتتاحية والختامية»، أو ارفع ملف WebM من المعرض.");
+      }
+      try {
+        setStatus("جاري تحويل الفيديو إلى MP4...");
+        const form = new FormData();
+        form.append("file", state.lastBlob, "alwalaa-reel-9x16.webm");
+        const res = await fetch(workerUrl, { method: "POST", body: form });
+        if (!res.ok) throw new Error("فشل التحويل");
+        const mp4Blob = await res.blob();
+        state.lastBlob = mp4Blob;
+        state.lastMimeType = mp4Blob.type || "video/mp4";
+        const v = document.getElementById("reelPreviewVideo");
+        if (v) v.src = URL.createObjectURL(mp4Blob);
+        syncExportFormatUI();
+        setStatus("تم التحويل إلى MP4 بنجاح.");
+      } catch (_) {
+        setStatus("تعذر التحويل السحابي؛ تحقق من رابط Worker أو ارفع الملف من المعرض.");
+      }
+    }
 
     function cancelExport() {
       clearTimeout(state.exportTimer); cancelAnimationFrame(state.exportRaf);
@@ -1762,14 +1828,20 @@
       const subs = state.reelSubtitles.length ? state.reelSubtitles : [state.currentSubtitle];
       if (!schedule.length) { let cursor = introSec; for (const sub of subs) { schedule.push({ start: cursor, end: cursor + 3.5, text: sub }); cursor += 3.5; } }
 
-      // توقيت مستقل تماماً: الافتتاحية ثم المحتوى ثم الختامية دون اقتطاع أي جزء من الآخر
       const desiredContentSec = getDesiredReelDurationSec();
       const audioContentSec = Math.max(0.5, (schedule.length ? schedule[schedule.length - 1].end : introSec) - introSec);
       const contentSec = desiredContentSec > 0 ? desiredContentSec : audioContentSec;
       const outroStart = introSec + contentSec;
       const totalSec = outroStart + outroSec;
 
-      const mimeType = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"].find(t => MediaRecorder.isTypeSupported(t)) || "video/webm";
+      const mimeType = [
+        "video/mp4;codecs=avc1.42E01E,mp4a.40.2",
+        "video/mp4",
+        "video/webm;codecs=vp9,opus",
+        "video/webm;codecs=vp8,opus",
+        "video/webm"
+      ].find(t => MediaRecorder.isTypeSupported(t)) || "video/webm";
+
       const recorder = new MediaRecorder(new MediaStream(tracks), { mimeType, videoBitsPerSecond: isHigh ? 6500000 : 3000000, audioBitsPerSecond: isHigh ? 128000 : 96000 });
       state.activeRecorder = recorder; const chunks = [];
       recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
@@ -1810,10 +1882,15 @@
       recorder.onstop = () => {
         cancelAnimationFrame(state.exportRaf); clearTimeout(state.exportTimer); progWrap.style.display = "none";
         if (audioCtx) audioCtx.close().catch(() => {});
-        const blob = new Blob(chunks, { type: "video/webm" }); state.lastBlob = blob;
+        const outMime = recorder.mimeType || mimeType || "video/webm";
+        const blob = new Blob(chunks, { type: outMime });
+        state.lastBlob = blob;
+        state.lastMimeType = outMime;
+        syncExportFormatUI();
         if (options.preview) { const v = document.getElementById("reelPreviewVideo"); v.src = URL.createObjectURL(blob); document.getElementById("videoPreviewWrap").style.display = "flex"; v.scrollIntoView({ behavior: "smooth", block: "center" }); }
         if (options.download) downloadLastVideo();
-        setStatus(audioAttached ? "تم تجهيز الفيديو بجودة عالية ومقاس A4." : "تم تجهيز الفيديو (تحقق من CORS للصوت الخارجي).");
+        const info = getExportMediaInfo(blob);
+        setStatus(audioAttached ? `تم تجهيز الفيديو (${info.label}) بجودة عالية ومقاس A4.` : `تم تجهيز الفيديو (${info.label}) — تحقق من CORS للصوت الخارجي.`);
       };
 
       recorder.start(250); state.exportRaf = requestAnimationFrame(renderLoop);
@@ -1822,10 +1899,15 @@
 
     async function shareReel() {
       if (!state.lastBlob) return setStatus("صدّر أو عاين الفيديو أولاً.");
-      const isVideo = String(state.lastBlob.type || "").includes("video"); const ext = isVideo ? "webm" : "png";
-      const file = new File([state.lastBlob], `alwalaa-reel-9x16.${ext}`, { type: state.lastBlob.type || (isVideo ? "video/webm" : "image/png") });
-      if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) { try { await navigator.share({ files: [file], title: "الولاء للقرآن" }); return; } catch (err) { if (err && err.name === "AbortError") return; } }
-      downloadLastVideo(); setStatus("تم تنزيل الفيديو لرفعه من المعرض في واتساب.");
+      const shareText = buildShareMessage();
+      navigator.clipboard?.writeText(shareText).catch(() => {});
+      const info = getExportMediaInfo(state.lastBlob);
+      const file = new File([state.lastBlob], `alwalaa-reel-9x16.${info.ext}`, { type: info.mime });
+      if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+        try { await navigator.share({ files: [file], title: "الولاء للقرآن", text: shareText }); return; }
+        catch (err) { if (err && err.name === "AbortError") return; }
+      }
+      downloadLastVideo();
     }
 
     function buildShareMessage() {
@@ -1892,7 +1974,7 @@
     applyCircleFit(localStorage.getItem("alwalaa_circle_fit") || "contain");
     populateReciters(); populateRuqyahSelect(); populateGovernorates();
     loadReelPrefs(); loadCardPrefs(); renderPresetProducts(); renderFavAudios();
-    onAudioSourceChange(); syncReelStudioUI(); applyMedia();
+    onAudioSourceChange(); syncReelStudioUI(); syncExportFormatUI(); applyMedia();
     initSurahs().then(async () => { await renderRuqyah(); await loadMushafPage(state.mushafPage); });
   </script>
 </body>
