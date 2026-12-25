@@ -222,6 +222,12 @@
     }
     .video-preview-wrap video { width: 100%; max-height: 420px; border-radius: 10px; background: #000; }
 
+    .video-meta-badge {
+      font-size: 11.5px; color: var(--gold-light); text-align: center;
+      background: rgba(14, 74, 45, 0.35); border: 1px solid rgba(224, 190, 82, 0.45);
+      border-radius: 8px; padding: 5px 8px;
+    }
+
     .mode-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .mode-pills button.active { outline: 2px solid var(--gold-light); }
 
@@ -513,7 +519,7 @@
             </div>
 
             <div>
-              <label>رابط تحويل اختياري لـ MP4 (Worker — اختياري)</label>
+              <label>رابط تحويل اختياري لـ MP4 (FFmpeg Worker — لمنع قصّ واتساب)</label>
               <input type="text" id="mp4ConvertWorkerInput" placeholder="https://your-worker.example/convert" oninput="localStorage.setItem('alwalaa_mp4_worker', this.value.trim())">
             </div>
 
@@ -577,12 +583,13 @@
             <button type="button" class="small warn-btn" onclick="hideVideoPreview()">إخفاء</button>
           </div>
           <video id="reelPreviewVideo" controls playsinline></video>
+          <div class="video-meta-badge" id="videoMetaBadge">المدة الفعلية: — | الحجم: —</div>
           <div class="btn-grid-3">
             <button type="button" class="gold-btn" id="downloadVideoBtn" onclick="downloadLastVideo()">تحميل</button>
             <button type="button" class="pill-btn" onclick="shareReel()">مشاركة</button>
             <a href="https://quicksale.site/store/315/views/categories.php" target="_blank" rel="noopener" style="text-decoration:none;"><button type="button" style="width:100%;padding:7px 5px;font-size:11.5px;">المتجر</button></a>
           </div>
-          <button type="button" class="small pill-btn" id="convertMp4Btn" style="display:none;width:100%;" onclick="convertLastVideoToMp4()">تحويل إلى MP4 (للمشاركة المباشرة)</button>
+          <button type="button" class="small pill-btn" id="convertMp4Btn" style="display:none;width:100%;" onclick="convertLastVideoToMp4()">تحويل إلى MP4 قياسي (للمشاركة المباشرة على واتساب)</button>
         </div>
       </div>
     </section>
@@ -746,7 +753,7 @@
       currentSubtitle: "نص الآية المسموعة سيظهر هنا أثناء التلاوة.",
       quranMode: "both", mushafPage: Number(localStorage.getItem("alwalaa_mushaf_page") || 1),
       mushafAyahs: [], ruqyahAudioItems: [], playQueue: [], playIndex: 0,
-      playContext: "reels", lastBlob: null, lastMimeType: "", previewObjectUrl: "", trimTimer: null,
+      playContext: "reels", lastBlob: null, lastMimeType: "", isStandardMp4: false, previewObjectUrl: "", trimTimer: null,
       reelStudioOpen: false, isExporting: false,
       activeRecorder: null, activeAudioCtx: null, exportTimer: null, exportRaf: 0
     };
@@ -799,6 +806,15 @@
       return { mime: "video/webm", ext: "webm", label: "WebM", isRealMp4: false };
     }
 
+    function updateVideoMetaBadge(durSec, sizeBytes, isStandardMp4) {
+      const badge = document.getElementById("videoMetaBadge");
+      if (!badge) return;
+      const kb = sizeBytes ? `${(sizeBytes / 1024).toFixed(0)} KB` : "—";
+      const dur = durSec > 0 ? `${durSec.toFixed(1)}ث` : "—";
+      const std = isStandardMp4 ? " • MP4 قياسي (متوافق مع واتساب)" : " • خام (يُفضّل التحويل لواتساب)";
+      badge.textContent = `المدة الفعلية: ${dur} | الحجم: ${kb}${std}`;
+    }
+
     async function syncExportFormatUI() {
       const btn = document.getElementById("downloadVideoBtn");
       const convertBtn = document.getElementById("convertMp4Btn");
@@ -810,7 +826,9 @@
       const info = await detectRealBlobMedia(state.lastBlob);
       state.lastMimeType = info.mime;
       if (btn) btn.textContent = `تحميل (${info.label})`;
-      if (convertBtn) convertBtn.style.display = info.ext === "webm" ? "block" : "none";
+      if (convertBtn) {
+        convertBtn.style.display = (info.ext === "webm" || !state.isStandardMp4) ? "block" : "none";
+      }
     }
 
     function setPreviewVideoSrc(blob) {
@@ -860,6 +878,15 @@
         setTimeout(() => finish(vid.duration || 0), 2500);
         vid.src = url;
       });
+    }
+
+    function getExpectedTotalDurationSec() {
+      const cardPrefs = getCardPrefs();
+      const desired = getDesiredReelDurationSec();
+      if (desired > 0) return cardPrefs.introSec + desired + cardPrefs.outroSec;
+      const previewVid = document.getElementById("reelPreviewVideo");
+      const vidDur = previewVid && Number.isFinite(previewVid.duration) ? previewVid.duration : 0;
+      return vidDur > 0 ? vidDur : 0;
     }
 
     function openMediaDB() {
@@ -1548,7 +1575,7 @@
       const [imgBg, imgLogo, imgSide] = await Promise.all([loadImageSafe(state.productImages[0] || ""), loadImageSafe(document.getElementById("reelMiniLogo").src), loadImageSafe(getSideImageSrc())]);
       drawReelCanvas(canvas.getContext("2d"), imgBg, imgLogo, imgSide, state.currentSubtitle);
       canvas.toBlob(async blob => {
-        state.lastBlob = blob; state.lastMimeType = "image/png"; await syncExportFormatUI();
+        state.lastBlob = blob; state.lastMimeType = "image/png"; state.isStandardMp4 = false; await syncExportFormatUI();
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a"); a.href = url; a.download = "alwalaa-reel-9x16.png"; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 4000);
@@ -1563,33 +1590,48 @@
       const url = URL.createObjectURL(safeBlob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `alwalaa-reel-9x16.${info.ext}`;
+      a.download = `alwalaa-reel-9x16-${Date.now()}.${info.ext}`;
       document.body.appendChild(a);
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
-      setStatus(`تم حفظ الملف بالامتداد الحقيقي (.${info.ext}).`);
+      setStatus(`تم تنزيل الملف بالامتداد الحقيقي (.${info.ext})${state.isStandardMp4 ? " — متوافق مع واتساب" : ""}.`);
     }
 
-    async function convertLastVideoToMp4() {
-      if (!state.lastBlob) return setStatus("صدّر أو عاين الفيديو أولاً.");
-      const info = await detectRealBlobMedia(state.lastBlob);
-      if (info.ext === "mp4") return setStatus("الفيديو جاهز بصيغة MP4 بالفعل.");
+    async function convertLastVideoToMp4(silent = false) {
+      if (!state.lastBlob) {
+        if (!silent) setStatus("صدّر أو عاين الفيديو أولاً.");
+        return false;
+      }
       const workerUrl = (document.getElementById("mp4ConvertWorkerInput")?.value || localStorage.getItem("alwalaa_mp4_worker") || "").trim();
-      if (!workerUrl) return setStatus("أدخل رابط Worker للتحويل في «تخصيص الافتتاحية والختامية».");
+      if (!workerUrl) {
+        if (!silent) setStatus("أدخل رابط خادم التحويل (FFmpeg Worker) في «تخصيص الافتتاحية والختامية» لضمان عدم قصّ واتساب للمدة.");
+        return false;
+      }
       try {
-        setStatus("جاري تحويل الفيديو إلى MP4...");
-        const form = new FormData(); form.append("file", state.lastBlob, "alwalaa-reel-9x16.webm");
+        if (!silent) setStatus("جاري تحويل الفيديو إلى MP4 قياسي (H.264 + AAC + faststart) لواتساب...");
+        const info = await detectRealBlobMedia(state.lastBlob);
+        const form = new FormData();
+        form.append("file", state.lastBlob, `alwalaa-reel-9x16.${info.ext || "mp4"}`);
         const res = await fetch(workerUrl, { method: "POST", body: form });
         if (!res.ok) throw new Error("فشل التحويل");
         const mp4Blob = await res.blob();
         const mp4Info = await detectRealBlobMedia(mp4Blob);
-        state.lastBlob = new Blob([mp4Blob], { type: mp4Info.isRealMp4 ? "video/mp4" : (mp4Blob.type || "video/mp4") });
-        state.lastMimeType = state.lastBlob.type;
+        if (!mp4Info.isRealMp4) throw new Error("الناتج ليس MP4 قياسي");
+
+        state.lastBlob = new Blob([mp4Blob], { type: "video/mp4" });
+        state.lastMimeType = "video/mp4";
+        state.isStandardMp4 = true;
         setPreviewVideoSrc(state.lastBlob);
+        const realDur = await probeBlobDuration(state.lastBlob);
+        updateVideoMetaBadge(realDur, state.lastBlob.size, true);
         await syncExportFormatUI();
-        setStatus(mp4Info.isRealMp4 ? "تم التحويل إلى MP4 بنجاح." : "تم استلام الملف؛ تحقق من إعدادات Worker لإخراج MP4 حقيقي.");
-      } catch (_) { setStatus("تعذر التحويل السحابي؛ تحقق من رابط Worker."); }
+        if (!silent) setStatus("تم التحويل إلى MP4 قياسي جاهز للإرسال المباشر على واتساب بدون قصّ.");
+        return true;
+      } catch (err) {
+        if (!silent) setStatus("تعذر التحويل السحابي؛ تحقق من رابط الـ Worker أو أرسل الملف المحفوظ كمستند.");
+        return false;
+      }
     }
 
     function cancelExport() {
@@ -1733,10 +1775,14 @@
 
         const info = await detectRealBlobMedia(rawBlob);
         const blob = new Blob([rawBlob], { type: info.mime });
-        state.lastBlob = blob; state.lastMimeType = info.mime; await syncExportFormatUI();
+        state.lastBlob = blob;
+        state.lastMimeType = info.mime;
+        state.isStandardMp4 = false;
 
         const realDur = await probeBlobDuration(blob);
         const kb = Math.round(blob.size / 1024);
+        updateVideoMetaBadge(realDur, blob.size, false);
+        await syncExportFormatUI();
 
         if (options.preview) {
           setPreviewVideoSrc(blob);
@@ -1766,23 +1812,34 @@
       if (!state.lastBlob || !state.lastBlob.size) return setStatus("صدّر أو عاين الفيديو أولاً.");
 
       const realDur = await probeBlobDuration(state.lastBlob);
-      if (realDur > 0 && realDur <= 3.5) {
-        return setStatus(`تم إيقاف المشاركة: مدة الفيديو ${realDur.toFixed(1)}ث فقط. أعد التصدير أولاً.`);
+      const expected = getExpectedTotalDurationSec();
+      if (realDur > 0 && (realDur <= 3.5 || (expected > 6 && realDur < expected * 0.75))) {
+        return setStatus(`تم إيقاف المشاركة: مدة الملف ${realDur.toFixed(1)}ث أقل من المتوقع (${expected.toFixed(1)}ث). أعد التصدير أولاً.`);
+      }
+
+      if (!state.isStandardMp4) {
+        const workerUrl = (document.getElementById("mp4ConvertWorkerInput")?.value || localStorage.getItem("alwalaa_mp4_worker") || "").trim();
+        if (workerUrl) {
+          const ok = await convertLastVideoToMp4(false);
+          if (!ok) return;
+        }
       }
 
       const info = await detectRealBlobMedia(state.lastBlob);
       const shareText = buildShareMessage();
       navigator.clipboard?.writeText(shareText).catch(() => {});
 
-      if (info.ext === "webm") {
-        await downloadLastVideo();
-        return setStatus("الملف الناتج WebM حقيقي؛ استخدم «تحويل إلى MP4 (للمشاركة المباشرة)» أولاً لتجنب رفض واتساب.");
-      }
-
       const file = new File([state.lastBlob], `alwalaa-reel-9x16.${info.ext}`, { type: info.mime });
       if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
-        try { await navigator.share({ files: [file], title: "الولاء للقرآن", text: shareText }); return; }
-        catch (err) { if (err && err.name === "AbortError") return; }
+        try {
+          await navigator.share({ files: [file], title: "الولاء للقرآن", text: shareText });
+          if (!state.isStandardMp4) {
+            setStatus("تمت المشاركة. تنبيه: لعدم وجود خادم تحويل MP4 قياسي، لو قصّ واتساب المدة أرسل الملف المحفوظ كمستند.");
+          }
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
       }
       await downloadLastVideo();
     }
