@@ -83,72 +83,23 @@
       box-shadow: inset 0 0 0 1px rgba(255, 243, 189, 0.14), 0 8px 22px rgba(0, 0, 0, 0.35);
     }
 
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-    }
-    .brand-heading {
-      flex: 1;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-    }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; }
+    .brand-heading { flex: 1; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; }
     .kicker { font-size: 11px; color: var(--muted); }
-    .company-name {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-    }
-    .company-title {
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--gold-light);
-      line-height: 1.25;
-      letter-spacing: 0.2px;
-    }
-    .company-sub {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #ffffff;
-      line-height: 1.35;
-    }
+    .company-name { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .company-title { font-size: 19px; font-weight: 800; color: var(--gold-light); line-height: 1.25; }
+    .company-sub { font-size: 12.5px; font-weight: 700; color: #ffffff; line-height: 1.35; }
     .net-badge {
-      display: inline-block;
-      margin-top: 4px;
-      font-size: 10.5px;
-      padding: 2px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      color: var(--gold-light);
-      background: rgba(0, 0, 0, 0.25);
+      display: inline-block; margin-top: 4px; font-size: 10.5px; padding: 2px 9px;
+      border-radius: 999px; border: 1px solid var(--border); color: var(--gold-light); background: rgba(0, 0, 0, 0.25);
     }
 
     .logo-box { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
     .logo-circle {
-      width: 76px;
-      height: 76px;
-      border-radius: 50%;
-      border: 2.5px solid var(--gold);
-      overflow: hidden;
-      background: var(--frame-bg);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: transform 0.12s;
+      width: 76px; height: 76px; border-radius: 50%; border: 2.5px solid var(--gold);
+      overflow: hidden; background: var(--frame-bg); display: grid; place-items: center; cursor: pointer;
     }
-    .logo-circle:active, .avatar:active { transform: scale(0.95); }
-
-    .logo-circle img, .avatar img, .reel-circle-img img {
-      width: 100%;
-      height: 100%;
-      background: var(--frame-bg);
-    }
+    .logo-circle img, .avatar img, .reel-circle-img img { width: 100%; height: 100%; background: var(--frame-bg); }
     body[data-circle-fit="contain"] .logo-circle img,
     body[data-circle-fit="contain"] .avatar img,
     body[data-circle-fit="contain"] .reel-circle-img img { object-fit: contain; }
@@ -156,126 +107,56 @@
     body[data-circle-fit="cover"] .avatar img,
     body[data-circle-fit="cover"] .reel-circle-img img { object-fit: cover; }
 
-    .leadership {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      padding: 8px 10px;
-      font-size: 12px;
-      text-align: center;
-    }
+    .leadership { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 10px; font-size: 12px; text-align: center; }
     .leadership .role { color: var(--muted); font-size: 10.5px; }
     .leadership .name { color: var(--gold-light); font-weight: 700; }
     .leadership .phone { direction: ltr; font-size: 11.5px; margin-top: 2px; }
 
-    .portraits {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 10px;
-      text-align: center;
-    }
+    .portraits { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 12px 10px; text-align: center; }
     .portrait-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
     .avatar {
-      width: 88px;
-      height: 88px;
-      border-radius: 50%;
-      border: 2.5px solid var(--gold);
-      overflow: hidden;
-      background: var(--frame-bg);
-      display: grid;
-      place-items: center;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--gold-light);
-      cursor: pointer;
-      transition: transform 0.12s;
+      width: 88px; height: 88px; border-radius: 50%; border: 2.5px solid var(--gold);
+      overflow: hidden; background: var(--frame-bg); display: grid; place-items: center;
+      font-size: 13px; font-weight: 700; color: var(--gold-light); cursor: pointer;
     }
     .basmala {
-      width: 76px;
-      height: 76px;
-      border-radius: 50%;
-      border: 2px solid var(--gold);
+      width: 76px; height: 76px; border-radius: 50%; border: 2px solid var(--gold);
       background: radial-gradient(circle, rgba(224,190,82,0.26) 0%, rgba(7,59,34,0.9) 75%);
-      display: grid;
-      place-items: center;
-      color: var(--gold-light);
-      font-weight: 700;
-      font-size: 13px;
-      line-height: 1.25;
-      box-shadow: 0 0 16px rgba(224, 190, 82, 0.25);
+      display: grid; place-items: center; color: var(--gold-light); font-weight: 700; font-size: 13px; line-height: 1.25;
     }
 
     .media-popover {
-      position: fixed;
-      z-index: 999;
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-      min-width: 155px;
-      padding: 8px;
-      border-radius: 14px;
-      border: 1.5px solid var(--gold);
-      background: var(--bg-panel);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      position: fixed; z-index: 999; display: none; flex-direction: column; gap: 6px;
+      min-width: 155px; padding: 8px; border-radius: 14px; border: 1.5px solid var(--gold);
+      background: var(--bg-panel); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
     }
     .media-popover.open { display: flex; }
     .media-popover-title {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--gold-light);
-      text-align: center;
-      padding-bottom: 3px;
-      border-bottom: 1px solid rgba(224, 190, 82, 0.3);
+      font-size: 11.5px; font-weight: 700; color: var(--gold-light); text-align: center;
+      padding-bottom: 3px; border-bottom: 1px solid rgba(224, 190, 82, 0.3);
     }
 
     .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .tab-btn {
-      padding: 8px 6px;
-      font-size: 12.5px;
-      border-radius: 999px;
-      background: var(--emerald-glow);
-      border: 1px solid var(--border);
-    }
+    .tab-btn { padding: 8px 6px; font-size: 12.5px; border-radius: 999px; background: var(--emerald-glow); border: 1px solid var(--border); }
     .tab-btn.active {
       background: linear-gradient(135deg, #fff0a8 0%, #d4af37 55%, #9c7414 100%);
-      color: #062113;
-      border: none;
-      font-weight: 700;
-      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+      color: #062113; border: none; font-weight: 700;
     }
 
     .panel { padding: 10px; display: none; flex-direction: column; gap: 8px; }
     .panel.active { display: flex; }
     .sub-card {
-      background: rgba(0, 0, 0, 0.22);
-      border: 1px solid rgba(224, 190, 82, 0.35);
-      border-radius: 12px;
-      padding: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(224, 190, 82, 0.35);
+      border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 6px;
     }
 
     label { font-size: 11.5px; color: var(--muted); display: block; margin-bottom: 3px; }
     select, input[type="text"], input[type="number"], button {
-      font-family: inherit;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-panel);
-      color: var(--text);
-      padding: 7px 9px;
-      font-size: 12.5px;
-      width: 100%;
+      font-family: inherit; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg-panel); color: var(--text); padding: 7px 9px; font-size: 12.5px; width: 100%;
     }
     button { cursor: pointer; font-weight: 600; width: auto; border-radius: 12px; white-space: nowrap; }
-    button.gold-btn {
-      background: linear-gradient(135deg, #fff0a8 0%, #d4af37 55%, #9c7414 100%);
-      color: #062113;
-      border: none;
-      font-weight: 700;
-    }
+    button.gold-btn { background: linear-gradient(135deg, #fff0a8 0%, #d4af37 55%, #9c7414 100%); color: #062113; border: none; font-weight: 700; }
     button.pill-btn { border-radius: 999px; background: var(--teal-btn); border-color: rgba(255, 243, 189, 0.45); }
     button.warn-btn { background: var(--danger-btn); border-color: rgba(255, 190, 175, 0.45); color: #ffece8; }
     button.small { padding: 5px 8px; font-size: 11px; border-radius: 9px; }
@@ -295,100 +176,49 @@
     .collapsible-body.collapsed { display: none; }
 
     .progress-wrap {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px;
+      display: none; flex-direction: column; gap: 5px; background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border); border-radius: 12px; padding: 8px;
     }
     .progress-track { width: 100%; height: 9px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
     .progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, #d4af37, #fff3bd); transition: width 0.2s; }
 
     .stepper {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 3px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 3px;
     }
     .stepper button { width: 32px; padding: 4px 0; font-size: 15px; font-weight: 700; }
     .stepper span { font-weight: 700; color: var(--gold-light); min-width: 24px; text-align: center; }
 
     .reel-preview {
-      aspect-ratio: 9 / 16;
-      max-height: 460px;
-      width: 100%;
-      border-radius: 14px;
-      border: 2.5px solid var(--gold);
-      box-shadow: 0 0 0 3px rgba(4, 24, 15, 0.95), 0 0 0 4.5px rgba(224, 190, 82, 0.45);
-      background: linear-gradient(180deg, #073b22 0%, #031a0f 100%);
-      padding: 6px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-align: center;
-      overflow: hidden;
-      gap: 6px;
+      aspect-ratio: 9 / 16; max-height: 460px; width: 100%; border-radius: 14px;
+      border: 2.5px solid var(--gold); background: linear-gradient(180deg, #073b22 0%, #031a0f 100%);
+      padding: 6px; display: flex; flex-direction: column; justify-content: space-between; text-align: center; overflow: hidden; gap: 6px;
     }
     .reel-header-row { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: 6px; padding: 2px 4px; }
     .reel-circle-img {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: 1.5px solid var(--gold);
-      background: var(--frame-bg);
-      display: grid;
-      place-items: center;
-      font-size: 10px;
-      color: var(--gold-light);
-      overflow: hidden;
-      cursor: pointer;
+      width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--gold);
+      background: var(--frame-bg); display: grid; place-items: center; font-size: 10px; color: var(--gold-light); overflow: hidden; cursor: pointer;
     }
     .reel-product-frame {
-      flex: 1;
-      aspect-ratio: 210 / 297;
-      margin: 0 auto;
-      max-width: 100%;
-      border: 1px solid rgba(212, 175, 55, 0.55);
-      border-radius: 8px;
+      flex: 1; aspect-ratio: 210 / 297; margin: 0 auto; max-width: 100%;
+      border: 1px solid rgba(212, 175, 55, 0.55); border-radius: 8px;
       background: linear-gradient(180deg, #083e25 0%, #031b10 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
     .reel-product-frame img { width: 100%; height: 100%; object-fit: cover; display: none; }
     .reel-placeholder { font-size: 13.5px; line-height: 1.7; color: #fffbe6; padding: 10px; }
 
     .subtitle-bar {
       background: linear-gradient(90deg, rgba(4,24,15,0.96), rgba(14,74,45,0.96), rgba(4,24,15,0.96));
-      border: 1.5px solid var(--gold);
-      border-radius: 999px;
-      padding: 8px 14px;
-      color: var(--gold-light);
-      font-size: 13.5px;
-      font-weight: 700;
-      line-height: 1.55;
-      min-height: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
+      border: 1.5px solid var(--gold); border-radius: 999px; padding: 8px 14px;
+      color: var(--gold-light); font-size: 13.5px; font-weight: 700; line-height: 1.55;
+      min-height: 48px; display: flex; align-items: center; justify-content: center; text-align: center;
     }
     .reel-caption-note { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
     .video-preview-wrap {
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-      border: 1.5px solid var(--gold);
-      border-radius: 12px;
-      padding: 8px;
-      background: rgba(2, 18, 10, 0.92);
+      display: none; flex-direction: column; gap: 6px; border: 1.5px solid var(--gold);
+      border-radius: 12px; padding: 8px; background: rgba(2, 18, 10, 0.92);
     }
     .video-preview-wrap video { width: 100%; max-height: 420px; border-radius: 10px; background: #000; }
 
@@ -396,51 +226,19 @@
     .mode-pills button.active { outline: 2px solid var(--gold-light); }
 
     .mushaf-sheet { background: #fbf8ef; color: #1b1b1b; border: 2px solid var(--gold); border-radius: 14px; padding: 12px; }
-    .mushaf-meta, .mushaf-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: #4a3f1a;
-      padding: 6px 0;
-    }
+    .mushaf-meta, .mushaf-footer { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: #4a3f1a; padding: 6px 0; }
     .mushaf-meta { border-bottom: 1px solid #d4af37; margin-bottom: 10px; }
     .mushaf-footer { border-top: 1px solid #d4af37; margin-top: 10px; }
     .mushaf-body { font-size: 21px; line-height: 2.15; text-align: justify; direction: rtl; max-height: 460px; overflow-y: auto; }
-    .mushaf-surah-banner {
-      text-align: center;
-      border: 2px solid #2b2b2b;
-      background: #f3ecd8;
-      padding: 6px 10px;
-      margin: 8px 0 12px;
-      font-size: 18px;
-      font-weight: 700;
-    }
+    .mushaf-surah-banner { text-align: center; border: 2px solid #2b2b2b; background: #f3ecd8; padding: 6px 10px; margin: 8px 0 12px; font-size: 18px; font-weight: 700; }
     .mushaf-ayah { cursor: pointer; padding: 1px 2px; border-radius: 6px; }
     .mushaf-ayah.playing { background: #efe2b0; outline: 1.5px solid #9e7b18; }
     .ayah-num-circle {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 24px;
-      height: 24px;
-      padding: 0 5px;
-      border: 1px solid #6b5b26;
-      border-radius: 50%;
-      font-size: 12px;
-      font-weight: 700;
-      margin: 0 3px;
-      color: #3a2f0d;
+      display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px;
+      padding: 0 5px; border: 1px solid #6b5b26; border-radius: 50%; font-size: 12px; font-weight: 700; margin: 0 3px; color: #3a2f0d;
     }
 
-    .ayah-item {
-      background: var(--bg-panel);
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      border-radius: 12px;
-      padding: 10px;
-      margin-bottom: 8px;
-    }
+    .ayah-item { background: var(--bg-panel); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 12px; padding: 10px; margin-bottom: 8px; }
     .ayah-item.playing { border-color: var(--gold-light); background: #12613b; }
     .ayah-text { font-size: 16.5px; line-height: 1.85; color: #fffbe6; font-weight: 600; }
     .tafsir-box { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.65; }
@@ -510,7 +308,6 @@
       <button type="button" class="tab-btn" data-tab="ruqyah" onclick="switchTab('ruqyah')">الرقية</button>
     </nav>
 
-    <!-- 1. قسم الريلز -->
     <section class="panel active" id="panel-reels">
       <div class="btn-grid-2">
         <button type="button" class="pill-btn" id="toggleReelStudioBtn" onclick="toggleReelStudio()">فتح الريلز</button>
@@ -790,7 +587,6 @@
       </div>
     </section>
 
-    <!-- 2. قسم المصحف -->
     <section class="panel" id="panel-quran">
       <div class="grid-2" style="margin-bottom:2px;">
         <div>
@@ -846,7 +642,6 @@
       </div>
     </section>
 
-    <!-- 3. قسم التفسير -->
     <section class="panel" id="panel-tafsir">
       <div class="grid-2">
         <div>
@@ -866,7 +661,6 @@
       <div id="tafsirList"></div>
     </section>
 
-    <!-- 4. قسم الرقية الشرعية -->
     <section class="panel" id="panel-ruqyah">
       <div class="grid-3">
         <div>
@@ -1553,137 +1347,87 @@
       ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
     }
 
-    // شاشة الافتتاحية: احتواء كامل (contain) لمنع أي قص للشعار العلوي
     function drawIntroFrameOnly(ctx, imgIntro) {
       ctx.save();
       const grad = ctx.createLinearGradient(0, 0, 0, 1920);
-      grad.addColorStop(0, "#0b492b");
-      grad.addColorStop(0.5, "#052a19");
-      grad.addColorStop(1, "#031a0f");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 1080, 1920);
-
+      grad.addColorStop(0, "#0b492b"); grad.addColorStop(0.5, "#052a19"); grad.addColorStop(1, "#031a0f");
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1920);
       const fx = 24, fy = 170, fw = 1032, fh = 1580;
       if (imgIntro) drawImageContain(ctx, imgIntro, fx + 6, fy + 6, fw - 12, fh - 12);
-
-      ctx.strokeStyle = "#e0be52";
-      ctx.lineWidth = 5;
-      ctx.strokeRect(fx, fy, fw, fh);
+      ctx.strokeStyle = "#e0be52"; ctx.lineWidth = 5; ctx.strokeRect(fx, fy, fw, fh);
       ctx.restore();
     }
 
-    // شاشة الختامية: برواز A4 مضبوط (1000 × 1414) + الشعار + QR + رقم التواصل
     function drawOutroWithPhotoFrame(ctx, logoImg, qrImg, photoImg, prefs) {
-      ctx.save();
-      ctx.direction = "rtl";
-
+      ctx.save(); ctx.direction = "rtl";
       const grad = ctx.createLinearGradient(0, 0, 0, 1920);
-      grad.addColorStop(0, "#0b492b");
-      grad.addColorStop(1, "#031a0f");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 1080, 1920);
+      grad.addColorStop(0, "#0b492b"); grad.addColorStop(1, "#031a0f");
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1920);
 
-      ctx.strokeStyle = "#e0be52";
-      ctx.lineWidth = 8;
-      ctx.strokeRect(26, 26, 1028, 1868);
-      ctx.lineWidth = 3;
-      ctx.strokeRect(46, 46, 988, 1828);
+      ctx.strokeStyle = "#e0be52"; ctx.lineWidth = 8; ctx.strokeRect(26, 26, 1028, 1868);
+      ctx.lineWidth = 3; ctx.strokeRect(46, 46, 988, 1828);
 
-      if (logoImg) drawCircleImage(ctx, logoImg, 965, 165, 62);
-
+      if (logoImg) drawCircleImage(ctx, logoImg, 965, 155, 60);
       if (qrImg) {
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(82, 82, 176, 176);
-        ctx.strokeStyle = "#e0be52";
-        ctx.lineWidth = 5;
-        ctx.strokeRect(82, 82, 176, 176);
-        ctx.drawImage(qrImg, 92, 92, 156, 156);
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(82, 76, 172, 172);
+        ctx.strokeStyle = "#e0be52"; ctx.lineWidth = 5; ctx.strokeRect(82, 76, 172, 172);
+        ctx.drawImage(qrImg, 92, 86, 152, 152);
       }
 
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#fff3bd";
-      ctx.font = "bold 42px Tahoma, Arial";
-      ctx.fillText(prefs.outroTitle || "زرعك في أمان مع الولاء والانتماء", 580, 145);
+      ctx.textAlign = "center"; ctx.fillStyle = "#fff3bd"; ctx.font = "bold 40px Tahoma, Arial";
+      ctx.fillText(prefs.outroTitle || "زرعك في أمان مع الولاء والانتماء", 580, 140);
+      ctx.fillStyle = "#e0be52"; ctx.font = "bold 27px Tahoma, Arial";
+      ctx.fillText("امسح الكود لزيارة المتجر الإلكتروني", 580, 198);
 
-      ctx.fillStyle = "#e0be52";
-      ctx.font = "bold 28px Tahoma, Arial";
-      ctx.fillText("امسح الكود لزيارة المتجر الإلكتروني", 580, 205);
-
-      const fx = 40, fy = 285, fw = 1000, fh = 1414;
+      // برواز مرفوع لترك مساحة آمنة لرقم التواصل فوق شريط التحكم
+      const fx = 50, fy = 268, fw = 980, fh = 1320;
       const frameGrad = ctx.createLinearGradient(0, fy, 0, fy + fh);
-      frameGrad.addColorStop(0, "#083e25");
-      frameGrad.addColorStop(1, "#031b10");
-      ctx.fillStyle = frameGrad;
-      ctx.fillRect(fx, fy, fw, fh);
+      frameGrad.addColorStop(0, "#083e25"); frameGrad.addColorStop(1, "#031b10");
+      ctx.fillStyle = frameGrad; ctx.fillRect(fx, fy, fw, fh);
 
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(fx, fy, fw, fh);
-      ctx.clip();
+      ctx.save(); ctx.beginPath(); ctx.rect(fx, fy, fw, fh); ctx.clip();
       if (photoImg) drawImageCover(ctx, photoImg, fx, fy, fw, fh);
       ctx.restore();
 
-      ctx.strokeStyle = "#e0be52";
-      ctx.lineWidth = 6;
-      ctx.strokeRect(fx, fy, fw, fh);
+      ctx.strokeStyle = "#e0be52"; ctx.lineWidth = 6; ctx.strokeRect(fx, fy, fw, fh);
 
-      ctx.fillStyle = "#fff3bd";
-      ctx.textAlign = "center";
-      ctx.font = "bold 48px Tahoma, Arial";
-      ctx.fillText(prefs.outroPhone || "تواصل: 01070025886", 540, 1810);
+      ctx.fillStyle = "rgba(3, 26, 15, 0.96)";
+      ctx.fillRect(46, 1635, 988, 128);
+      ctx.strokeStyle = "#e0be52"; ctx.lineWidth = 3; ctx.strokeRect(46, 1635, 988, 128);
 
+      ctx.fillStyle = "#fff3bd"; ctx.textAlign = "center"; ctx.font = "bold 46px Tahoma, Arial";
+      ctx.fillText(prefs.outroPhone || "تواصل: 01070025886", 540, 1715);
       ctx.restore();
     }
 
-    // شاشة المحتوى: برواز A4 مضبوط (980 × 1386) + ثبات الفوتر ورقم التواصل
     function drawReelCanvas(ctx, imgBg, imgLogo, imgSide, subtitleText) {
-      ctx.save();
-      ctx.direction = "rtl";
-
+      ctx.save(); ctx.direction = "rtl";
       const grad = ctx.createLinearGradient(0, 0, 0, 1920);
-      grad.addColorStop(0, "#073b22");
-      grad.addColorStop(1, "#031a0f");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 1080, 1920);
+      grad.addColorStop(0, "#073b22"); grad.addColorStop(1, "#031a0f");
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1920);
 
-      ctx.strokeStyle = "#d4af37";
-      ctx.lineWidth = 6;
-      ctx.strokeRect(12, 12, 1056, 1896);
-
+      ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 6; ctx.strokeRect(12, 12, 1056, 1896);
       if (imgLogo) drawCircleImage(ctx, imgLogo, 100, 102, 66);
       if (imgSide) drawCircleImage(ctx, imgSide, 980, 102, 66);
 
-      ctx.fillStyle = "#fff0a8";
-      ctx.textAlign = "center";
-      ctx.font = "bold 44px Tahoma, Arial";
+      ctx.fillStyle = "#fff0a8"; ctx.textAlign = "center"; ctx.font = "bold 44px Tahoma, Arial";
       ctx.fillText(document.getElementById("reelHeader").textContent, 540, 116);
 
       const bx = 50, by = 195, bw = 980, bh = 1386;
       const frameGrad = ctx.createLinearGradient(0, by, 0, by + bh);
-      frameGrad.addColorStop(0, "#083e25");
-      frameGrad.addColorStop(1, "#031b10");
-      ctx.fillStyle = frameGrad;
-      ctx.fillRect(bx, by, bw, bh);
+      frameGrad.addColorStop(0, "#083e25"); frameGrad.addColorStop(1, "#031b10");
+      ctx.fillStyle = frameGrad; ctx.fillRect(bx, by, bw, bh);
 
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(bx, by, bw, bh);
-      ctx.clip();
+      ctx.save(); ctx.beginPath(); ctx.rect(bx, by, bw, bh); ctx.clip();
       if (imgBg) drawImageCover(ctx, imgBg, bx, by, bw, bh);
       ctx.restore();
 
-      ctx.strokeStyle = "#d4af37";
-      ctx.lineWidth = 4;
-      ctx.strokeRect(bx, by, bw, bh);
+      ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 4; ctx.strokeRect(bx, by, bw, bh);
 
-      ctx.fillStyle = "rgba(4, 24, 15, 0.96)";
-      ctx.fillRect(22, 1602, 1036, 204);
-      ctx.strokeStyle = "#d4af37";
-      ctx.lineWidth = 4;
-      ctx.strokeRect(22, 1602, 1036, 204);
+      ctx.fillStyle = "rgba(4, 24, 15, 0.96)"; ctx.fillRect(22, 1602, 1036, 204);
+      ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 4; ctx.strokeRect(22, 1602, 1036, 204);
 
-      ctx.fillStyle = "#fff0a8";
-      ctx.font = "bold 35px Tahoma, Arial";
+      ctx.fillStyle = "#fff0a8"; ctx.font = "bold 35px Tahoma, Arial";
       const words = (subtitleText || "").split(" ");
       let line = "", y = 1672;
       for (const w of words) {
@@ -1693,11 +1437,8 @@
       }
       if (line) ctx.fillText(line, 540, y);
 
-      // خلفية صريحة للفوتر السفلي لضمان بقاء رقم التواصل ظاهراً في كل الآيات
-      ctx.fillStyle = "rgba(3, 26, 15, 0.98)";
-      ctx.fillRect(22, 1814, 1036, 76);
-      ctx.fillStyle = "#fff3bd";
-      ctx.font = "bold 32px Tahoma, Arial";
+      ctx.fillStyle = "rgba(3, 26, 15, 0.98)"; ctx.fillRect(22, 1814, 1036, 76);
+      ctx.fillStyle = "#fff3bd"; ctx.font = "bold 32px Tahoma, Arial";
       ctx.fillText(document.getElementById("reelFooter").textContent || "الولاء والانتماء • 01070025886", 540, 1864);
       ctx.restore();
     }
@@ -1718,9 +1459,7 @@
       const [imgBg, imgLogo, imgSide] = await Promise.all([loadImageSafe(state.productImages[0] || ""), loadImageSafe(document.getElementById("reelMiniLogo").src), loadImageSafe(getSideImageSrc())]);
       drawReelCanvas(canvas.getContext("2d"), imgBg, imgLogo, imgSide, state.currentSubtitle);
       canvas.toBlob(blob => {
-        state.lastBlob = blob;
-        state.lastMimeType = "image/png";
-        syncExportFormatUI();
+        state.lastBlob = blob; state.lastMimeType = "image/png"; syncExportFormatUI();
         const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "alwalaa-reel-9x16.png"; a.click(); setStatus("تم حفظ بطاقة PNG.");
       }, "image/png");
     }
@@ -1730,17 +1469,10 @@
       const info = getExportMediaInfo(state.lastBlob);
       const url = URL.createObjectURL(state.lastBlob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = `alwalaa-reel-9x16.${info.ext}`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
+      a.href = url; a.download = `alwalaa-reel-9x16.${info.ext}`;
+      document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
-      setStatus(
-        info.ext === "mp4"
-          ? "تم حفظ الفيديو بصيغة MP4 (مناسب لواتساب وفيسبوك)."
-          : "تم حفظ الفيديو بصيغة WebM؛ إذا رفضه واتساب في المشاركة المباشرة ارفعه من المعرض أو حوّله لـ MP4."
-      );
+      setStatus(info.ext === "mp4" ? "تم حفظ الفيديو بصيغة MP4." : "تم حفظ الفيديو بصيغة WebM.");
     }
 
     async function convertLastVideoToMp4() {
@@ -1748,25 +1480,17 @@
       const info = getExportMediaInfo(state.lastBlob);
       if (info.ext === "mp4") return setStatus("الفيديو جاهز بصيغة MP4 بالفعل.");
       const workerUrl = (document.getElementById("mp4ConvertWorkerInput")?.value || localStorage.getItem("alwalaa_mp4_worker") || "").trim();
-      if (!workerUrl) {
-        return setStatus("أدخل رابط Worker للتحويل في «تخصيص الافتتاحية والختامية»، أو ارفع ملف WebM من المعرض.");
-      }
+      if (!workerUrl) return setStatus("أدخل رابط Worker للتحويل في «تخصيص الافتتاحية والختامية».");
       try {
         setStatus("جاري تحويل الفيديو إلى MP4...");
-        const form = new FormData();
-        form.append("file", state.lastBlob, "alwalaa-reel-9x16.webm");
+        const form = new FormData(); form.append("file", state.lastBlob, "alwalaa-reel-9x16.webm");
         const res = await fetch(workerUrl, { method: "POST", body: form });
         if (!res.ok) throw new Error("فشل التحويل");
         const mp4Blob = await res.blob();
-        state.lastBlob = mp4Blob;
-        state.lastMimeType = mp4Blob.type || "video/mp4";
-        const v = document.getElementById("reelPreviewVideo");
-        if (v) v.src = URL.createObjectURL(mp4Blob);
-        syncExportFormatUI();
-        setStatus("تم التحويل إلى MP4 بنجاح.");
-      } catch (_) {
-        setStatus("تعذر التحويل السحابي؛ تحقق من رابط Worker أو ارفع الملف من المعرض.");
-      }
+        state.lastBlob = mp4Blob; state.lastMimeType = mp4Blob.type || "video/mp4";
+        const v = document.getElementById("reelPreviewVideo"); if (v) v.src = URL.createObjectURL(mp4Blob);
+        syncExportFormatUI(); setStatus("تم التحويل إلى MP4 بنجاح.");
+      } catch (_) { setStatus("تعذر التحويل السحابي؛ تحقق من رابط Worker."); }
     }
 
     function cancelExport() {
@@ -1786,12 +1510,8 @@
       const canvas = document.createElement("canvas"); canvas.width = 1080; canvas.height = 1920; const ctx = canvas.getContext("2d");
       const [introSrc, outroSrc] = await Promise.all([getCardImageSrc("introImg"), getCardImageSrc("outroImg")]);
       const [imgBg, imgLogo, imgSide, qrImg, imgIntro, imgOutro] = await Promise.all([
-        loadImageSafe(state.productImages[0] || ""),
-        loadImageSafe(document.getElementById("reelMiniLogo").src),
-        loadImageSafe(getSideImageSrc()),
-        getStoreQrImage(),
-        loadImageSafe(introSrc),
-        loadImageSafe(outroSrc)
+        loadImageSafe(state.productImages[0] || ""), loadImageSafe(document.getElementById("reelMiniLogo").src),
+        loadImageSafe(getSideImageSrc()), getStoreQrImage(), loadImageSafe(introSrc), loadImageSafe(outroSrc)
       ]);
       const cardPrefs = getCardPrefs();
       const introSec = cardPrefs.introSec;
@@ -1840,26 +1560,18 @@
       const audioContentSec = Math.max(0.5, (schedule.length ? schedule[schedule.length - 1].end : introSec) - introSec);
       const contentSec = desiredContentSec > 0 ? desiredContentSec : audioContentSec;
 
-      // توزيع متناسب على المقاطع إذا لم يُفك تشفير الصوت أو إذا رُبط بطول يدوي
       if (desiredContentSec > 0 || !decodedAnyAudio) {
         const perItem = contentSec / Math.max(1, schedule.length);
         let c = introSec;
-        for (const item of schedule) {
-          item.start = c;
-          item.end = c + perItem;
-          c += perItem;
-        }
+        for (const item of schedule) { item.start = c; item.end = c + perItem; c += perItem; }
       }
 
       const outroStart = introSec + contentSec;
       const totalSec = outroStart + outroSec;
 
       const mimeType = [
-        "video/mp4;codecs=avc1.42E01E,mp4a.40.2",
-        "video/mp4",
-        "video/webm;codecs=vp9,opus",
-        "video/webm;codecs=vp8,opus",
-        "video/webm"
+        "video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4",
+        "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"
       ].find(t => MediaRecorder.isTypeSupported(t)) || "video/webm";
 
       const recorder = new MediaRecorder(new MediaStream(tracks), { mimeType, videoBitsPerSecond: isHigh ? 6500000 : 3000000, audioBitsPerSecond: isHigh ? 128000 : 96000 });
@@ -1872,8 +1584,7 @@
 
       let stopped = false;
       const finishRecording = () => {
-        if (stopped) return;
-        stopped = true;
+        if (stopped) return; stopped = true;
         cancelAnimationFrame(state.exportRaf); clearTimeout(state.exportTimer);
         if (recorder.state === "recording") {
           try { recorder.requestData(); } catch (_) {}
@@ -1886,11 +1597,9 @@
         const elapsed = (now - wallStartTime) / 1000;
         const pct = Math.min(100, Math.round((elapsed / totalSec) * 100));
         progBar.style.width = `${pct}%`; progLbl.textContent = `جاري التصدير (${pct}%)...`;
-        if (introSec > 0 && elapsed < introSec) {
-          drawIntroFrameOnly(ctx, imgIntro);
-        } else if (outroSec > 0 && elapsed >= outroStart) {
-          drawOutroWithPhotoFrame(ctx, imgLogo, qrImg, imgOutro, cardPrefs);
-        } else {
+        if (introSec > 0 && elapsed < introSec) drawIntroFrameOnly(ctx, imgIntro);
+        else if (outroSec > 0 && elapsed >= outroStart) drawOutroWithPhotoFrame(ctx, imgLogo, qrImg, imgOutro, cardPrefs);
+        else {
           const active = schedule.find(s => elapsed >= s.start && elapsed < s.end) || schedule[schedule.length - 1];
           const activeSub = active ? active.text : state.currentSubtitle;
           setReelSubtitle(activeSub); drawReelCanvas(ctx, imgBg, imgLogo, imgSide, activeSub);
@@ -1910,9 +1619,7 @@
         if (audioCtx) audioCtx.close().catch(() => {});
         const outMime = recorder.mimeType || mimeType || "video/webm";
         const blob = new Blob(chunks, { type: outMime });
-        state.lastBlob = blob;
-        state.lastMimeType = outMime;
-        syncExportFormatUI();
+        state.lastBlob = blob; state.lastMimeType = outMime; syncExportFormatUI();
         if (options.preview) { const v = document.getElementById("reelPreviewVideo"); v.src = URL.createObjectURL(blob); document.getElementById("videoPreviewWrap").style.display = "flex"; v.scrollIntoView({ behavior: "smooth", block: "center" }); }
         if (options.download) downloadLastVideo();
         const info = getExportMediaInfo(blob);
