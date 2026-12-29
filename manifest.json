@@ -1,14 +1,16 @@
 {
-  "name": "الولاء والانتماء للخدمات والاستشارات الزراعية — صانع الريلز والمصحف",
-  "short_name": "الولاء والانتماء",
-  "description": "تطبيق ويب تقدمي للمصحف التفاعلي وصناعة الريلز القرآنية مع العمل أوفلاين.",
+  "name": "الولاء والانتماء — صانع الريلز القرآنية",
+  "short_name": "ريلز الولاء",
+  "description": "استوديو احترافي لصناعة الريلز القرآنية، المصحف الشريف، التفسير، والرقية الشرعية — الولاء والانتماء للخدمات والاستشارات الزراعية",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0c3b24",
-  "theme_color": "#0c3b24",
   "dir": "rtl",
   "lang": "ar",
+  "background_color": "#031c12",
+  "theme_color": "#073b22",
+  "categories": ["lifestyle", "productivity", "multimedia"],
   "icons": [
     {
       "src": "./logo.png",
@@ -24,3 +26,4 @@
     }
   ]
 }
+ 
